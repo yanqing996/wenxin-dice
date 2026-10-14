@@ -1,0 +1,354 @@
+[
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "quiz_1",
+    "isQuiz": true,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_1_a",
+        "memory": null,
+        "tag": null,
+        "text": "分他一半，免得生事"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_1_b",
+        "memory": null,
+        "tag": null,
+        "text": "是我拾的，不必分"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_1_c",
+        "memory": null,
+        "tag": null,
+        "text": "他若缺用，给他也无妨"
+      }
+    ],
+    "text": "你拾得一枚灵石，恰被同门瞧见。他笑着说「见者有份」。",
+    "textProviderId": null,
+    "title": "问心 · 其一"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "quiz_2",
+    "isQuiz": true,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_2_a",
+        "memory": null,
+        "tag": null,
+        "text": "日夜揣摩，定要悟透"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_2_b",
+        "memory": null,
+        "tag": null,
+        "text": "尽力而为，悟不透便换"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_2_c",
+        "memory": null,
+        "tag": null,
+        "text": "先问清前人如何悟的，再动手"
+      }
+    ],
+    "text": "师父传你一卷残缺功法，说「悟得多少，看你自己」。",
+    "textProviderId": null,
+    "title": "问心 · 其二"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "quiz_3",
+    "isQuiz": true,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_3_a",
+        "memory": null,
+        "tag": null,
+        "text": "打狗看主人？我打的就是狗"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_3_b",
+        "memory": null,
+        "tag": null,
+        "text": "先打听那霸的底细再说"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_3_c",
+        "memory": null,
+        "tag": null,
+        "text": "与我何干"
+      }
+    ],
+    "text": "山门外有恶犬伤人，路人求你出手，但它主人是镇上一霸。",
+    "textProviderId": null,
+    "title": "问心 · 其三"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "quiz_4",
+    "isQuiz": true,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_4_a",
+        "memory": null,
+        "tag": null,
+        "text": "陪他坐一会儿"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_4_b",
+        "memory": null,
+        "tag": null,
+        "text": "修仙之人岂能恋家——劝他看开"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "quiz_4_c",
+        "memory": null,
+        "tag": null,
+        "text": "装作睡了，免得尴尬"
+      }
+    ],
+    "text": "同寝弟子夜半哭泣，说想家了。",
+    "textProviderId": null,
+    "title": "问心 · 其四"
+  }
+]

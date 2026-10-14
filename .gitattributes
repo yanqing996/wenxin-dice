@@ -1,0 +1,41 @@
+# Unity 项目换行与合并策略（G0 基线前确立，避免多 Agent 换行抖动）
+* text=auto
+
+# C# 与文本
+*.cs text diff=csharp
+*.shader text
+*.cginc text
+*.json text
+*.md text
+*.ps1 text
+*.py text
+*.yaml text
+*.yml text
+*.xml text
+*.html text
+*.js text
+*.csv text
+*.tsv text
+*.txt text
+
+# Unity YAML（文本，可用 SmartMerge；无自定义合并驱动时按普通文本处理）
+*.unity text merge=unityyamlmerge
+*.prefab text merge=unityyamlmerge
+*.mat text merge=unityyamlmerge
+*.asset text merge=unityyamlmerge
+*.meta text
+*.controller text
+*.playable text
+
+# 二进制（禁止换行转换）
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
+*.m4a binary
+*.mp3 binary
+*.ogg binary
+*.dll binary
+*.exe binary
+*.bin binary
+*.dat binary

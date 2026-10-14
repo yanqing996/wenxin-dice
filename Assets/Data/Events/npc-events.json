@@ -1,0 +1,450 @@
+[
+  {
+    "id": "ne_sun7_xujiu",
+    "actorId": "sun7",
+    "title": "孙七叙旧",
+    "text": "孙七在田埂边放下锄头，招呼你喝水。\n坐会儿？渠、药草、近来的日子，总有些话可聊。\n你慢慢说。我也说说自己的近况。\n不替你定下一步，咱们先把见过的事说清。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "坐下与他叙旧",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          }
+        ],
+        "memory": {
+          "text": "孙七与你坐在田埂边叙旧",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 2
+          }
+        },
+        "reply": "那就坐这儿。水有些凉了，别嫌弃。你说，我听着。"
+      },
+      {
+        "id": "ne_b",
+        "text": "寒暄几句便走",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "你与孙七寒暄了几句",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "成，你先忙。下回从田埂过，再叫我一声。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "孙七在田埂边放下锄头，招呼你喝水。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "坐会儿？渠、药草、近来的日子，总有些话可聊。"
+      },
+      {
+        "speaker": "player",
+        "text": "你慢慢说。我也说说自己的近况。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "不替你定下一步，咱们先把见过的事说清。"
+      }
+    ]
+  },
+  {
+    "id": "ne_sun7_zhongzi",
+    "actorId": "sun7",
+    "title": "代购灵谷种",
+    "text": "坊市有一批灵谷种，我想托你捎来。先把三份灵谷交给你，不能叫你垫。\n我得留出半日余力。种子带回来，这笔委托就算办完？\n对，只这一回；不是叫你反复替我领工钱。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "替孙七代购种子 · 1行动，孙七支付灵谷3份，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "resource",
+            "key": "lingGu",
+            "delta": -3
+          }
+        ],
+        "memory": {
+          "text": "孙七托你代购灵谷种",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "debt": 2,
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "playerAp": 1,
+        "once": true,
+        "reply": "三份灵谷交给你了。这批种子办完，咱们把账也结清。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "sun7",
+        "text": "坊市有一批灵谷种，我想托你捎来。先把三份灵谷交给你，不能叫你垫。"
+      },
+      {
+        "speaker": "player",
+        "text": "我得留出半日余力。种子带回来，这笔委托就算办完？"
+      },
+      {
+        "speaker": "sun7",
+        "text": "对，只这一回；不是叫你反复替我领工钱。"
+      }
+    ]
+  },
+  {
+    "id": "ne_liqing_qingjiao",
+    "actorId": "liqing",
+    "title": "李青请教",
+    "text": "这卷功法里有一段，我怎么练都不顺。你能陪我理一理吗？\n先讲你卡在哪里，再试一遍。光点头不算学会。\n要花半日。我想弄清方法，不是听一句突破包成。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "为他讲解半日 · 1行动，仅一次方法进展",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          },
+          {
+            "kind": "cultivation",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "你指点过李青修行",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "debt": 3,
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "playerAp": 1,
+        "once": true,
+        "reply": "原来卡在这一句。我照着试过一遍，终于知道哪里用错了劲。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "liqing",
+        "text": "这卷功法里有一段，我怎么练都不顺。你能陪我理一理吗？"
+      },
+      {
+        "speaker": "player",
+        "text": "先讲你卡在哪里，再试一遍。光点头不算学会。"
+      },
+      {
+        "speaker": "liqing",
+        "text": "要花半日。我想弄清方法，不是听一句突破包成。"
+      }
+    ]
+  },
+  {
+    "id": "ne_chenmo_lundao",
+    "actorId": "chenmo",
+    "title": "陈墨论道",
+    "text": "茶还热。近来修行顺不顺？\n有收获，也有得不偿失的地方。你呢？\n我也算不过所有账。坐下聊聊，别急着替谁下结论。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "与他论道",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "你与陈墨论过道",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 2,
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "倒也不全是顺风顺水。坐下，咱们先把这壶茶喝完。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "chenmo",
+        "text": "茶还热。近来修行顺不顺？"
+      },
+      {
+        "speaker": "player",
+        "text": "有收获，也有得不偿失的地方。你呢？"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "我也算不过所有账。坐下聊聊，别急着替谁下结论。"
+      }
+    ]
+  },
+  {
+    "id": "ne_zhouyan_shidao",
+    "actorId": "zhouyan",
+    "title": "周砚释道",
+    "text": "功课里有什么不明白，先讲自己的理解。\n我能说，但未必说得对。\n错处才值得整理。半日一起试练，方法有进展，不代表凭空涨境界。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "一起整理领悟 · 1行动，仅一次方法进展",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          },
+          {
+            "kind": "cultivation",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "周砚考较过你的道法，你坦诚以对",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 1,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "playerAp": 1,
+        "once": true,
+        "reply": "你已经找到了关节，往后照着练。今日先到这里。"
+      },
+      {
+        "id": "ne_b",
+        "text": "谦逊推辞，不敢妄言",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "周砚考较道法，你谦逊推辞了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "不急着答也好。回去想想，想明白了再来。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "zhouyan",
+        "text": "功课里有什么不明白，先讲自己的理解。"
+      },
+      {
+        "speaker": "player",
+        "text": "我能说，但未必说得对。"
+      },
+      {
+        "speaker": "zhouyan",
+        "text": "错处才值得整理。半日一起试练，方法有进展，不代表凭空涨境界。"
+      }
+    ]
+  },
+  {
+    "id": "ne_wushuang_zengcao",
+    "actorId": "wushuang",
+    "title": "吴霜赠草",
+    "text": "脸色不太好。这株翠谷草给你泡水，提神。\n收下它，你自己的药材就少一株。\n我知道，所以只送这一株。愿意收就道谢，不必编个回报承诺。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "郑重收下，道谢 · 实际获赠1件，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          }
+        ],
+        "memory": {
+          "text": "吴霜赠过你一株翠谷草",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 2,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "giftItem": "cuigu_cao",
+        "once": true,
+        "reply": "这株给你了。药是药，休息也得休息，别一味硬撑。"
+      },
+      {
+        "id": "ne_b",
+        "text": "婉言谢绝",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "吴霜好心赠草，你婉言谢绝了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "那我收回去。真熬不住的时候，别不好意思开口。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "wushuang",
+        "text": "脸色不太好。这株翠谷草给你泡水，提神。"
+      },
+      {
+        "speaker": "player",
+        "text": "收下它，你自己的药材就少一株。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "我知道，所以只送这一株。愿意收就道谢，不必编个回报承诺。"
+      }
+    ]
+  },
+  {
+    "id": "ne_qinxiaoman_douqu",
+    "actorId": "qinxiaoman",
+    "title": "小满斗趣",
+    "text": "瞧我的宝物！别光看，说说怎么样？\n先看清来历。你从哪儿得的？\n这就问得细了……你是帮我掌眼，还是觉得我在瞎得意？",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "捧场夸赞",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          }
+        ],
+        "memory": {
+          "text": "秦小满向你炫耀过她的「宝物」，你捧场夸了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 2
+          }
+        },
+        "reply": "你也觉得像宝贝吧？我就知道！回头再查查它的来历。"
+      },
+      {
+        "id": "ne_b",
+        "text": "半信半疑，帮她掌掌眼",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "秦小满向你炫耀「宝物」，你认真帮她掌了眼",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 1,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "好啦，让你看仔细。我可不想抱着个破玩意儿得意半天。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "qinxiaoman",
+        "text": "瞧我的宝物！别光看，说说怎么样？"
+      },
+      {
+        "speaker": "player",
+        "text": "先看清来历。你从哪儿得的？"
+      },
+      {
+        "speaker": "qinxiaoman",
+        "text": "这就问得细了……你是帮我掌眼，还是觉得我在瞎得意？"
+      }
+    ]
+  }
+]

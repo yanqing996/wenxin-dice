@@ -1,0 +1,368 @@
+[
+  {
+    "id": "ne_liqing_huanqin",
+    "actorId": "liqing",
+    "title": "李青还琴谱",
+    "text": "多亏你那日帮我。手抄的清心谱借你看看，别嫌旧。\n我可以收下研读，也可以坦白自己不擅音律。\n都行。这是这一次回礼，别为客套勉强。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "郑重接过，约定切磋 · 实际获赠1件，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          }
+        ],
+        "memory": {
+          "text": "李青借过你一卷手抄《清心谱》",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 2,
+            "trust": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 2
+          }
+        },
+        "giftItem": "qingxin_pu",
+        "once": true,
+        "reply": "谱子交给你了。哪天有空，咱们试着合一段。"
+      },
+      {
+        "id": "ne_b",
+        "text": "婉谢：我于音律一窍不通",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 0
+          }
+        ],
+        "memory": {
+          "text": "李青想借你琴谱，你婉谢了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "那我先收着。听曲也是好事，不必人人都学弹。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "liqing",
+        "text": "多亏你那日帮我。手抄的清心谱借你看看，别嫌旧。"
+      },
+      {
+        "speaker": "player",
+        "text": "我可以收下研读，也可以坦白自己不擅音律。"
+      },
+      {
+        "speaker": "liqing",
+        "text": "都行。这是这一次回礼，别为客套勉强。"
+      }
+    ]
+  },
+  {
+    "id": "ne_chenmo_bafeng",
+    "actorId": "chenmo",
+    "title": "陈墨把风",
+    "text": "今夜出一趟货，你替我在巷口把风一炷香，成了分你两份灵谷。\n占半日余力，工钱从你手里出。还有什么没说清？\n先看你愿不愿意。顾着闭关就拒绝，别应了又不来。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "替他把风 · 1行动，领取灵谷2份，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "你替陈墨把过风，他那一趟货出得顺利",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 2,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "payLingGu": 2,
+        "once": true,
+        "playerAp": 1,
+        "reply": "这一趟收好了，两份灵谷给你。咱们这笔账清了。"
+      },
+      {
+        "id": "ne_b",
+        "text": "推说近日要闭关",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 0
+          }
+        ],
+        "memory": {
+          "text": "陈墨寻你把风，你推了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "那就顾好你的关口。这一趟我另找人。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "chenmo",
+        "text": "今夜出一趟货，你替我在巷口把风一炷香，成了分你两份灵谷。"
+      },
+      {
+        "speaker": "player",
+        "text": "占半日余力，工钱从你手里出。还有什么没说清？"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "先看你愿不愿意。顾着闭关就拒绝，别应了又不来。"
+      }
+    ]
+  },
+  {
+    "id": "ne_zhouyan_cishu",
+    "actorId": "zhouyan",
+    "title": "周砚赐书",
+    "text": "早年的吐纳心得，你拿去。不必还。\n我会留待研读。接过书也不能算已经学完。\n知道这一点就好。真正的功课还是自己做。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "收下吐纳心得，留待研读 · 实际获赠1件，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "周砚赠过你一册亲抄的吐纳心得",
+          "importance": 3,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 2,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 2
+          }
+        },
+        "giftItem": "tuna_notes",
+        "once": true,
+        "reply": "书归你。困住时翻翻，别为了赶进度把气息逼乱。"
+      },
+      {
+        "id": "ne_b",
+        "text": "惶恐推辞：前辈厚赐不敢受",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 0
+          }
+        ],
+        "memory": {
+          "text": "周砚要赐书，你惶恐推辞了",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "不收也好。有什么疑处，照样能来问。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "zhouyan",
+        "text": "早年的吐纳心得，你拿去。不必还。"
+      },
+      {
+        "speaker": "player",
+        "text": "我会留待研读。接过书也不能算已经学完。"
+      },
+      {
+        "speaker": "zhouyan",
+        "text": "知道这一点就好。真正的功课还是自己做。"
+      }
+    ]
+  },
+  {
+    "id": "ne_wushuang_wenlu",
+    "actorId": "wushuang",
+    "title": "吴霜问路",
+    "text": "去后山采药，东涧近还是西坡稳？两张旧舆图画得不一样。\n我熟悉的路可以画给你，不熟的地方不能猜着保证。\n愿意详细指路，要占你半日；不熟就直说，我再问别人。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "详细指路，画个草图 · 1行动，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "你给吴霜指过后山的路",
+          "importance": 2,
+          "type": "npc_event",
+          "relationEffect": {
+            "trust": 1,
+            "familiarity": 2
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "playerAp": 1,
+        "once": true,
+        "reply": "图记下了，谢谢。没走过的那一段，我会另找人确认。"
+      },
+      {
+        "id": "ne_b",
+        "text": "坦言：我也不熟后山",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "memory": {
+          "text": "吴霜问路，你坦言不知",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "你直说就好，总比我照一条猜出来的路走要强。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "wushuang",
+        "text": "去后山采药，东涧近还是西坡稳？两张旧舆图画得不一样。"
+      },
+      {
+        "speaker": "player",
+        "text": "我熟悉的路可以画给你，不熟的地方不能猜着保证。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "愿意详细指路，要占你半日；不熟就直说，我再问别人。"
+      }
+    ]
+  },
+  {
+    "id": "ne_qinxiaoman_huili",
+    "actorId": "qinxiaoman",
+    "title": "小满回礼",
+    "text": "最后一颗饴糖！上次的事谢你啦。\n你自己也舍不得吧？\n舍不得才算回礼。收下或者让我留着，都由你说。",
+    "targetId": "player",
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "ne_a",
+        "text": "笑着收下，道谢 · 实际获赠1件，仅一次",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 2
+          }
+        ],
+        "memory": {
+          "text": "秦小满谢过你，塞给你一颗饴糖",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 2,
+            "trust": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 2
+          }
+        },
+        "giftItem": "xiaoman_candy",
+        "once": true,
+        "reply": "给你啦。你慢慢吃，别一口就没了。"
+      },
+      {
+        "id": "ne_b",
+        "text": "让她自己留着吃",
+        "conditionStatic": null,
+        "effects": [
+          {
+            "kind": "mood",
+            "delta": 0
+          }
+        ],
+        "memory": {
+          "text": "小满要送你糖，你没要",
+          "importance": 1,
+          "type": "npc_event",
+          "relationEffect": {
+            "familiarity": 1
+          },
+          "playerRelationEffect": {
+            "familiarity": 1
+          }
+        },
+        "reply": "那我就不客气了！等下回买到，再给你留一颗。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "qinxiaoman",
+        "text": "最后一颗饴糖！上次的事谢你啦。"
+      },
+      {
+        "speaker": "player",
+        "text": "你自己也舍不得吧？"
+      },
+      {
+        "speaker": "qinxiaoman",
+        "text": "舍不得才算回礼。收下或者让我留着，都由你说。"
+      }
+    ]
+  }
+]

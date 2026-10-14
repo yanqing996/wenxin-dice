@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>问心镜 · 人格引擎实验 v0.6-F</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1e; color: #d8d3c3; font-family: "Microsoft YaHei", serif; display: flex; justify-content: center; padding: 24px; }
+  #app { width: 780px; }
+  h1 { font-size: 22px; color: #c9a959; letter-spacing: 8px; text-align: center; margin-bottom: 4px; }
+  .sub { text-align: center; color: #7a756a; font-size: 12px; margin-bottom: 20px; letter-spacing: 2px; }
+  .card { background: #232228; border: 1px solid #3a3742; border-radius: 6px; padding: 24px 28px; margin-bottom: 16px; }
+  .stage { color: #8b7d5a; font-size: 12px; letter-spacing: 3px; margin-bottom: 10px; }
+  .title { font-size: 18px; color: #e8e2d0; margin-bottom: 12px; }
+  .text { font-size: 14px; line-height: 1.9; color: #b8b2a2; margin-bottom: 18px; white-space: pre-wrap; }
+  .opt { display: block; width: 100%; text-align: left; cursor: pointer; background: #2b2a31; color: #d8d3c3; border: 1px solid #46424e; border-radius: 4px; padding: 12px 16px; margin-bottom: 10px; font-size: 14px; line-height: 1.6; transition: all .15s; }
+  .opt:hover { background: #35333d; border-color: #c9a959; }
+  .opt .tag { font-size: 11px; color: #6f6a5e; margin-left: 8px; }
+  .mirror { border-left: 3px solid #c9a959; background: #26241f; padding: 10px 14px; margin: 14px 0; font-size: 13px; color: #c9b988; line-height: 1.8; }
+  .whisper { border-left: 3px solid #a05c5c; background: #2a2224; padding: 10px 14px; margin: 14px 0; font-size: 13px; color: #c98a8a; line-height: 1.8; }
+  .dice { border: 1px dashed #8b7d5a; background: #26241f; padding: 10px 14px; margin: 14px 0; font-size: 13px; color: #d8c98a; line-height: 1.8; }
+  .log { font-size: 12px; color: #6f6a70; line-height: 1.8; max-height: 260px; overflow-y: auto; background: #1e1d22; border: 1px solid #33303a; border-radius: 4px; padding: 12px 16px; }
+  .log b { color: #9a9484; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 6px; font-size: 12px; }
+  .bar-label { width: 130px; color: #9a9484; }
+  .bar-track { flex: 1; height: 8px; background: #2b2a31; border-radius: 4px; position: relative; }
+  .bar-fill { position: absolute; height: 100%; background: #7a6a45; border-radius: 4px; }
+  .bar-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #46424e; }
+  .bar-val { width: 150px; text-align: right; color: #7a756a; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab { cursor: pointer; font-size: 13px; padding: 6px 14px; border: 1px solid #3a3742; border-radius: 4px; color: #9a9484; background: #232228; }
+  .tab.on { color: #c9a959; border-color: #c9a959; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #3a3742; padding: 8px 10px; text-align: left; line-height: 1.6; }
+  th { color: #c9a959; background: #26241f; font-weight: normal; }
+  td { color: #b8b2a2; }
+  .end-title { font-size: 20px; text-align: center; margin: 14px 0; }
+  .hidden { display: none; }
+  .restart { background: none; border: 1px solid #c9a959; color: #c9a959; padding: 8px 22px; border-radius: 4px; cursor: pointer; font-size: 13px; display: block; margin: 18px auto 0; }
+  .restart:hover { background: #c9a959; color: #1a1a1e; }
+  .npc-card { background: #1e1d22; border: 1px solid #3a3742; border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+  .npc-name { color: #c9a959; font-size: 14px; margin-bottom: 6px; }
+  .npc-info { font-size: 12px; color: #9a9484; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>问 心 镜</h1>
+  <div class="sub">人格引擎实验 v0.6-D —— 修仙成长闭环（REALMS 有序境界表 · cultivation/realm 统一 effect · 突破进统一 Result · 封顶阻止增长 · 失败可重试） · 资源/地点/物品（v0.6-C）· 事件数据系统（v0.6-B）· PlayerState/WorldState（v0.6-A）· 三轴人格（冻结）· 四地基（冻结）· NPCReaction · CurrentAction · Goal/Action · WorldTick · NPC-NPC/信息传播（v0.5 FREEZE）</div>
+
+  <div class="tabs">
+    <div class="tab on" data-v="play">试炼</div>
+    <div class="tab" data-v="state">后台数据</div>
+    <div class="tab" data-v="npc">NPC</div>
+    <div class="tab" data-v="b6">B-6 压测</div>
+    <div class="tab" data-v="rules">规则表</div>
+  </div>
+
+  <div id="view-play"></div>
+
+  <div id="view-state" class="hidden">
+    <div class="card">
+      <div class="title">后台数据（Debug 模式，玩家看不到）</div>
+      <div class="text" style="margin-bottom:10px">
+        三维属性：根骨 <b id="st-gen" style="color:#9ab8c9">10</b> ｜ 神识 <b id="st-shen" style="color:#9ab8c9">10</b> ｜ 悟性 <b id="st-wu" style="color:#9ab8c9">10</b><br>
+        灵根：<b style="color:#9a9484">中品普通</b> ｜ 修为：<b id="st-cult" style="color:#c9a959">炼气九层</b> ｜ 心境：<b id="st-mood" style="color:#b8845c">100</b> ｜ 心魔：<b id="st-demon" style="color:#a05c5c">0</b>
+      </div>
+      <div class="text" style="margin-bottom:10px">
+        <b style="color:#c9a959">世界时间：</b><span id="st-time">1年1月1日</span>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="advanceTime(1);renderState();renderNPC()">推进1天</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="advanceTime(7);renderState();renderNPC()">推进7天</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="advanceTime(CFG.time.daysPerMonth);renderState();renderNPC()">推进1月</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="advanceTime(CFG.time.daysPerYear);renderState();renderNPC()">推进1年</button>
+        <span style="font-size:11px;color:#6f6a5e">（时间推进：心境恢复、记忆当前权重衰减、关系由记忆重算；不改变 T/C/demon）</span>
+      </div>
+      <div class="title">人格三轴（T + C + established）</div>
+      <div id="state-bars"></div>
+      <div class="text" style="margin-top:10px">自我矛盾轴：<b id="st-conf" style="color:#a05c5c">无</b></div>
+      <div class="title" style="margin-top:18px">玩家状态（v0.6-B 接入 identity/记忆/关系 · v0.6-C 接入 资源/地点/物品 · v0.6-D 接入 境界/突破）</div>
+      <div class="text" id="st-player"></div>
+      <div class="text" style="margin-top:10px">
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="evtSelfCheckPanel()">0.6-D 成长闭环自检</button>
+        <span style="font-size:11px;color:#6f6a5e">（在临时世界上运行，结束后恢复当前世界）</span>
+      </div>
+      <div id="st-selfcheck" style="font-size:12px"></div>
+      <div class="text" style="margin-top:10px">
+        <b style="color:#c9a959">存档（v0.6-E · localStorage 3 档 · RNG 不入档）：</b><span id="st-save"></span>
+        <div style="font-size:11px;color:#6f6a5e;margin-top:2px">版本不符 / JSON 损坏 / 结构非法 → 拒绝加载（blocked），当前世界不变 ｜ 「查」为 F-3 只读检查器，不修改存档</div>
+        <div id="st-save-inspect" style="font-size:12px;margin-top:4px"></div>
+      </div>
+      <div class="title" style="margin-top:18px">EvidenceRecord 台账</div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div id="view-npc" class="hidden">
+    <div class="card">
+      <div class="title">NPC 面板（玩家版）</div>
+      <div id="npc-player"></div>
+      <div class="title" style="margin-top:18px">NPC 面板（Debug 全信息）</div>
+      <div id="npc-debug"></div>
+    </div>
+  </div>
+
+  <div id="view-b6" class="hidden">
+    <div class="card">
+      <div class="title">v0.5-B-6 世界模拟压力测试（验证器 · 不新增任何游戏系统）</div>
+      <div class="text" style="color:#9a9484;margin-bottom:6px">v0.5 FREEZE 已生效：人格核心 / WorldTime / MemorySystem / RelationshipSystem / NPCState / NPCReaction / Goal-Action Selection / CurrentAction / WorldTick / NPC-NPC 信息传播 全部冻结。B-6.1 仅修复交易执行语义（blocked/failed 不伪造成功）。</div>
+      <div class="text" style="margin-bottom:10px">
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6Panel(30)">模拟30天</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6Panel(90)">模拟90天</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6Panel(360)">模拟360天</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6BatchPanel(30)">批量≡逐天(30)</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6BatchPanel(90)">批量≡逐天(90)</button>
+        <button class="opt" style="display:inline;padding:4px 10px;margin:0 4px;width:auto" onclick="b6TradePanel()">交易回归(B-6.1)</button>
+      </div>
+      <div class="text" id="b6-summary" style="color:#9a9484;margin-bottom:10px">（点击上方按钮开始模拟：全新世界 → 推进 N 天，全程无玩家参与）</div>
+      <div id="b6-out" style="font-size:12px"></div>
+      <div class="title" style="margin-top:18px">单个 NPC 的简化轨迹 + 可解释性追溯</div>
+      <div class="text" style="margin-bottom:8px">选择 NPC：<select id="b6-select" style="background:#2b2a31;color:#d8d3c3;border:1px solid #46424e;padding:4px 8px"></select></div>
+      <div class="log" id="b6-trace"></div>
+      <div class="title" style="margin-top:12px">为什么是这个行动？（Goal → 评分 → 状态 → 关系 → 记忆）</div>
+      <pre class="log" id="b6-explain" style="white-space:pre-wrap;font-family:inherit"></pre>
+    </div>
+  </div>
+
+  <div id="view-rules" class="hidden">
+    <div class="card">
+      <div class="title">规则表（人格核心 v0.4 冻结 · 四地基 v0.5-A 冻结 · v0.5 FREEZE · v0.6-A 结构统一 · v0.6-B 事件数据系统 · v0.6-C 资源/地点/物品 · v0.6-D 修仙成长闭环 · v0.6-E Save/Load · v0.6-F 开发工具(只读)）</div>
+      <table>
+        <tr><th>模块</th><th>规则</th></tr>
+        <tr><td>人格轴</td><td>三轴：慈悲/谨慎/世故。删执着（→独立 AttachmentState 执念）</td></tr>
+        <tr><td>证据强度 E（情境改加法）</td><td>E = 基础w + 情境加值总和，封顶+5保底-5。情境六因子：代价/风险/信息/关系/社会压力/不可逆性（加值表见 CFG.ctxAdd）</td></tr>
+        <tr><td>连续冲突公式（复用v0.3）</td><td>wc=(C-45)/50；心魔+=(1.5+10.5wc)×min(1,E/6)；心境+=2+8wc×min(1,E/6)；可信-=5+13wc；T位移k=0.5-0.3wc；重新认识增益=E×2×(1-wc)封顶20</td></tr>
+        <tr><td>道心波动→心境</td><td>旧 turb 删除，改 mood（心境短期扰动）。每事件自然回落。心境是当前状态，不是人格</td></tr>
+        <tr><td>心魔定位</td><td>心魔不直接进突破成功率。链条：self_conflict→心魔→心境→突破读心境</td></tr>
+        <tr><td>突破四层评分</td><td>评分=基础50% + (修为-门槛)×bonus + 心境修正(≥90+15/60-89+0/30-59-10/＜30-25) + 骰子(d20映射-15~+15)。≥70清净/40-69带瑕/＜40失败。＜40不直接等于走火入魔</td></tr>
+        <tr><td>能力属性</td><td>三维：根骨/神识/悟性。判定只读其一，不读人格/心境/心魔/关系/修为</td></tr>
+        <tr><td>多骰子</td><td>RollCheck 支持 d4/d6/d8/d10/d12/d20/d100/XdY。事件3用d20（根骨），其余事件按需要</td></tr>
+        <tr><td>NPC</td><td>静态人格（无T/C/self_conflict）+ 记忆驱动关系。本轮只建结构+面板，不实现自主行动</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-A 新增（外围模块，不触碰人格核心）——</td></tr>
+        <tr><td>WorldTime</td><td>天级：{year, month, day}，30天/月·12月/年·360天/年。advanceTime(days) 触发心境恢复、记忆权重衰减、关系重算。不做小时级</td></tr>
+        <tr><td>MemorySystem</td><td>全局事实层 S.world.memory={eventMemories[], worldMemories[]}。EventMemory 含 importance（永久不变）+ relationEffect（作者声明，不猜）。当前权重=importance×时间衰减，由 getMemoryWeight 动态计算</td></tr>
+        <tr><td>RelationshipSystem</td><td>六维：attitude/trust/familiarity/debt/grievance/keyMemoryIds。由 EventMemory 的 relationEffect × 当前权重 派生。<b>无独立时间衰减</b>，关系随记忆权重变化重算</td></tr>
+        <tr><td>NPCState</td><td>嵌套结构：identity/ability/cultivation/innateTraits/personality/mood/life/goals/resources/memory(存ID引用)/relationships/currentAction(对象，0.5-A恒为idle)</td></tr>
+        <tr><td>神识观察</td><td>玩家神识决定 NPC 状态描述深度（低→"有心事"，高→具体线索），不新增洞察属性</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B 新增（NPCReaction，只读四地基，不写）——</td></tr>
+        <tr><td>NPCReaction</td><td>npcReact(npcId, context) 只读，不修改任何底层状态。输出 attitude/willingness/tone/conceal/text + breakdown（关系/人格/心境/helpScore/dice）。骰子 d20 仅影响 tone，不改变 attitude/willingness</td></tr>
+        <tr><td>attitude</td><td>由 RelationshipState.attitude 决定（关系长期态）：&gt;30 warm / &gt;0 neutral / &gt;-30 cold / else hostile。<b>骰子不参与</b></td></tr>
+        <tr><td>willingness</td><td>helpScore = trust×0.45 + debt×0.25 - grievance×0.45 + 慈悲×3 + (mood-50)×0.1。&gt;25 help / &lt;-15 refuse / else condition。<b>骰子不参与</b>。直接取 trust/debt/grievance，不经过 attitude，避免重复计算</td></tr>
+        <tr><td>conceal</td><td>由 trust 决定（CFG.npcReaction 参数）：≥50 honest / ≥25 reserved / else hidden</td></tr>
+        <tr><td>tone</td><td>骰子 d20：≥17 爽快地 / ≤4 犹豫了一下 / 其余无 tone 词。<b>骰子唯一影响项</b></td></tr>
+        <tr><td>缓存机制</td><td>refreshCurrentNpcReaction() 在 choose(step++后)/advanceTime/reset/阶段切换 时调用，写入 S.currentNpcReaction。<b>render 只读此缓存，不计算不掷骰</b></td></tr>
+        <tr><td>context 参数</td><td>npcReact 第二参数仅为接口预留，本轮不参与评分，不新增变量</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-2 新增（CurrentActionSystem：执行已有行动，不做选择）——</td></tr>
+        <tr><td>CurrentAction 结构</td><td>{type, status:"idle"|"active", targetId, locationId, startedAt, endsAt, data:{}, result:null}。status 为显式状态字段，不用 null 承载多义</td></tr>
+        <tr><td>固定行动（无 AI）</td><td>cultivate 7天→修为+1；gather 3天→灵谷+5；travel 2天→抵达；rest 1天→心境+15。由 startNpcAction 显式调用，NPC 不自己选</td></tr>
+        <tr><td>startNpcAction</td><td>startNpcAction(npcId, {type, duration?, data?}) 设置 startedAt=now, endsAt=now+duration, status=active</td></tr>
+        <tr><td>updateNpcActions</td><td>advanceTime 内调用，检查所有 active 行动：toDays(now) &gt;= toDays(endsAt) 则完成。不决定下一步做什么</td></tr>
+        <tr><td>completeNpcAction</td><td>应用效果→写 EventMemory(relationEffect 由 data 声明)→重置 idle。<b>不直接写 trust/debt/grievance</b>，关系由 deriveRelationship 派生</td></tr>
+        <tr><td>无骰子</td><td>第一版 100% 完成，无成功率判定。先验证"时间→进度→完成→状态变化"链路</td></tr>
+        <tr><td>连续=单次</td><td>advanceTime(7) 与 advanceTime(1)×7 对最终行动状态结果一致（状态机只依赖 toDays 比较）</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-3 新增（Goal/Action 选择：NPC 的"大脑"，只决策不执行）——</td></tr>
+        <tr><td>Goal ≠ Action</td><td>Goal={id,type,priority,target}（想达成什么）；Action=cultivate/gather/rest/visit（具体做什么）。Action 通过 actionGoalMap 服务于 Goal</td></tr>
+        <tr><td>选择函数链</td><td>chooseNpcAction → getCandidateActions → canStartNpcAction → scoreNpcAction → startNpcAction。<b>只有 startNpcAction 修改 CurrentAction</b></td></tr>
+        <tr><td>评分公式</td><td>score = 目标priority + 人格×权重 + (mood-50)×moodW + 资源需求 + 关系信任 - 最近同行动惩罚</td></tr>
+        <tr><td>人格是倾向</td><td>personality 改变评分（如 谨慎+→cultivate+），不写硬规则（不"谨慎>5则不冒险"）</td></tr>
+        <tr><td>心境是倾向</td><td>mood 改变评分（低 mood→rest+、cultivate-），不写硬门控（不"mood<30则不能修炼"）</td></tr>
+        <tr><td>反死循环</td><td>上一行动==当前行动时扣 recentActionPenalty(35)，避免 NPC 永远只做同一件事</td></tr>
+        <tr><td>无骰子</td><td>选择为确定性评分，无随机。骰子只在 B-1 NPCReaction 的 tone 中出现</td></tr>
+        <tr><td>闭环</td><td>advanceTime 内：updateNpcActions（完成）→ decideNpcActions（为idle者选下一步）→ deriveRelationship</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-4 新增（WorldTick 调度器：批量≡逐天）——</td></tr>
+        <tr><td>命名</td><td>advanceTime(days) = 时间接口，循环调用 worldTick()；worldTick() = 一次世界运转（单日）</td></tr>
+        <tr><td>铁律</td><td>advanceTime(N) ≡ 连续 N 次单日 worldTick，在 NPC 状态/行动链/资源/记忆/关系上完全等价</td></tr>
+        <tr><td>worldTick 阶段（固定顺序）</td><td>①推进时间1天 ②玩家心境 ③NPC心境 ④updateNpcActions ⑤deriveRelationship ⑥processNpcNpcEvents(B-5) ⑦decideNpcActions</td></tr>
+        <tr><td>同日生效</td><td>行动完成→记忆→关系重算→当天决策即生效（关系变化不延迟到下一 Tick）</td></tr>
+        <tr><td>调度器不是新系统</td><td>B-4 不新增人格/关系/评分/记忆/反应逻辑，只把已有模块按日调度</td></tr>
+        <tr><td>等价性来源</td><td>所有阶段在 worldTick 内按固定顺序执行，无"循环外一次性"操作，故批量=逐天</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-5 新增（NPC-NPC / 信息传播：发生≠知道）——</td></tr>
+        <tr><td>三种互动</td><td>visit（拜访·familiarity+）/ trade（交易·灵谷转移·debt+）/ share_info（传讯·记忆共享）</td></tr>
+        <tr><td>发生≠知道</td><td>EventMemory.involved = 参与者；EventMemory.knownBy = 知道者（默认=involved，经share_info扩展）</td></tr>
+        <tr><td>信息传播链</td><td>A行动→EventMemory→knownBy→B获得memoryId→B关系重算→B决策变化</td></tr>
+        <tr><td>记忆不直接写关系</td><td>互动产生 relationEffect，经 deriveRelationship 派生 trust/familiarity/debt，不直接改数字</td></tr>
+        <tr><td>社交行动选目标</td><td>chooseNpcAction 对 visit/trade/share_info 遍历其他 NPC，选 (action,target) 最高分组合</td></tr>
+        <tr><td>关系遍历</td><td>worldTick 重算所有 NPC 对的关系（不限已有 key），NPC-NPC 关系自动派生</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-6 新增（世界模拟压力测试：验证器，不新增游戏系统）——</td></tr>
+        <tr><td>B-6 定位</td><td>只验证"已有模块组合后能否稳定产生一个持续运转、会记忆、结果可追溯的世界"。不新增人格/关系/评分/记忆/反应逻辑，不新增经济/政治/战斗/情感/随机人格</td></tr>
+        <tr><td>规模</td><td>13 个 NPC，可推进 30 / 90 / 360 天（全程无玩家参与）</td></tr>
+        <tr><td>简化轨迹</td><td>npcTrace(npcId,kind,detail) 只追加记录，不参与任何计算。kind = decision / complete / relation / learn</td></tr>
+        <tr><td>可解释性</td><td>explainAction(npcId) 还原最近一次决策：Goal → 评分分项(目标/人格/心境/资源/关系/惩罚) → 当时资源·心境·修为·记忆数 → 关系 → 记忆来源。NPC 不是黑箱</td></tr>
+        <tr><td>评分分项</td><td>scoreNpcActionParts() 拆出明细，总分与 scoreNpcAction 完全一致（并行不悖，仅用于追溯）</td></tr>
+        <tr><td>信息传播观察</td><td>b6Propagation() 统计每个事件的 knownBy 广度；broadcast = 被全部 NPC 知晓的事件数，用于判断传播是否会无边界爆炸</td></tr>
+        <tr><td>轨迹分化</td><td>b6Dominant() 统计各 NPC 主导行动，用于判断是否退化为人人"修炼↔采集"（若同质化，问题在 CFG.npcSelection 评分参数，非 bug）</td></tr>
+        <tr><td>批量等价</td><td>b6BatchTest(days) 对比 advanceTime(N) 与 N×advanceTime(1) 的完整快照（修为/心境/灵谷/记忆/全部关系/当前行动/轨迹）</td></tr>
+        <tr><td>性能适配器</td><td>MEM_INDEX：id→EventMemory 索引，仅供 O(n)→O(1) 查找加速（取到同一对象），不改变任何判定语义</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.5-B-6.1 新增（交易执行语义修复：blocked/failed 不伪造成功）——</td></tr>
+        <tr><td>result.status</td><td>result 显式区分 success / blocked / failed。success=效果已发生；blocked=前置条件不满足（灵谷不足）；failed=执行对象不存在（社交目标缺失）</td></tr>
+        <tr><td>blocked 语义</td><td>交易资源不足时不转移灵谷、不写记忆、不产生关系影响，也不记为"完成"，只留 blocked 轨迹。修复前：静默跳过却仍按"完成"记一天 = 伪造成功</td></tr>
+        <tr><td>分层不变</td><td>只改 Execution（completeNpcAction）与 Result（result 对象），Goal/Action 选择（B-3）与 CurrentAction 执行（B-2）职责边界不变</td></tr>
+        <tr><td>反重复惩罚不变</td><td>blocked/failed 仍写入 result.type，故"上一行动==当前行动"的 recentActionPenalty 语义不变</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-A 新增（PlayerState / WorldState 统一：纯结构重构，零行为变化）——</td></tr>
+        <tr><td>S.player</td><td>玩家成为与 NPCState 同构的真实实体（identity/ability/cultivation/innateTraits/personality/mood/life/goals/resources/memory/relationships/currentAction），不再是散落在 S 顶层的扁平字段</td></tr>
+        <tr><td>S.world</td><td>WorldState 容器：time（世界时间）/ memory（全局事实层）/ actors（自治行动者注册表）。NPCS 与 S.world.actors 指向同一对象（非副本）</td></tr>
+        <tr><td>玩家专有扩展</td><td>NPC 的人格是静态三轴数值；玩家的人格是"观察出来的"——personality 下保留 axes{T,C,doubt} + demon + conflicted，人格核心算法一字未改</td></tr>
+        <tr><td>字段路径迁移</td><td>S.axes→player.personality.axes ｜ S.demon/S.conflicted→player.personality.* ｜ S.cultivation→player.cultivation.level ｜ S.genGu/S.shenShi/S.wuXing→player.ability.* ｜ S.spiritRoot→player.innateTraits.spiritRoot ｜ S.memory→world.memory ｜ S.worldTime→world.time</td></tr>
+        <tr><td>等价性验证</td><td>同一模拟分别跑在 v0.5 封版文件与 v0.6-A 文件上，30/90/360 天完整快照 SHA256 <b>完全一致</b> → 证明零行为变化</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-B 新增（正式事件数据系统：事件与代码解耦）——</td></tr>
+        <tr><td>验收线</td><td><b>以后新增一个事件，只写事件数据，不改人格 / NPC / 时间 / 记忆 / 关系等核心代码。</b>自检第 ⑥ 项即为此而设</td></tr>
+        <tr><td>EventData</td><td>{ id, title, text, npc, condition, check, options[] }。每个事件与选项都有稳定 id，供存档 / 调试 / 追溯</td></tr>
+        <tr><td>OptionData</td><td>{ id, text, tag, condition, ctx/ctxFn, check, effects[], memory }。旧字段 e / ctx / mem / npcMem 已全部删除</td></tr>
+        <tr><td>Effect（声明式）</td><td>evidence（人格证据，唯一触达人格核心）/ flag（玩家标记）/ mood（心境）/ resource（资源，0.6-C 启用）。新增种类 = 在 applyEventEffect 加一个 case，事件数据不动</td></tr>
+        <tr><td>check</td><td>事件级 { dice, dc, ability, label }；选项写 check:true 使用它，写对象则覆盖（含判定后的 success / fail 叙述）</td></tr>
+        <tr><td>统一 Result</td><td>makeActionResult(source, type, at, actorId) → { source, actorId, type, optionId, status, reason, check, effects, memoryIds, at }。玩家事件与 NPC 行动<b>共用同一结构</b></td></tr>
+        <tr><td>result.status</td><td>success=效果已发生 ｜ blocked=前置条件不满足（效果完全不发生，流程不推进）｜ failed=判定未通过（效果照旧执行）</td></tr>
+        <tr><td>判定失败≠行为不存在</td><td>check 未通过 → status=failed，但人格证据仍写入。这是 v0.4 铁律：选择已经发生，世界后果可以不同，行为证据不能被抹掉</td></tr>
+        <tr><td>玩家接入</td><td>identity / memory.eventMemoryIds（共有事件记忆的引用）/ relationships（player→NPC）。<b>只接入状态，不参与任何判定</b></td></tr>
+        <tr><td>关系视角</td><td>relationEffect = 对方对玩家的感受；playerRelationEffect = 玩家对对方的感受。trust/debt/grievance 视角绑定不镜像，只有 familiarity 天然对称（缺省只继承它）</td></tr>
+        <tr><td>relationEffect 归属</td><td>作为 memory 的字段，不做独立顶层字段 —— 否则会允许"有关系效果却无记忆"的状态，破坏"关系只能由记忆派生"这条 v0.5 铁律</td></tr>
+        <tr><td>事件 condition</td><td>事件级 condition=false → 不进入本轮流程；选项级 condition=false → 该选项置灰，点击返回 blocked 且不推进流程</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-C 新增（资源 / 地点 / 物品：资源开始参与游戏循环）——</td></tr>
+        <tr><td>数据表（纯数据）</td><td>RESOURCES / LOCATIONS / ITEMS 三张表登记 id→名称·单位·描述。<b>新增一种资源/物品/地点 = 加一行数据</b>，执行器不动</td></tr>
+        <tr><td>Effect 扩展</td><td>resource{key,delta}（delta&lt;0 为消耗）/ item{id,delta} / location{id}。仍是"在 applyEventEffect 加一个 case"的同一套声明式机制</td></tr>
+        <tr><td>原子生效</td><td>runEventOption 先做全量"效果可行性预检"（dry-run 影子账本），再有任一消耗不足 → status=blocked、effects 清空、流程不推进。绝不留下"扣了一半"的副作用</td></tr>
+        <tr><td>blocked 记 reason</td><td>如「灵谷不足（需 2，现有 1）」。与交易执行语义（B-6.1）同源：资源不足不得伪造成成功</td></tr>
+        <tr><td>玩家容器</td><td>player.resources（{资源id:数量}）/ player.items（{物品id:数量}）/ player.location（locationId）。均由 PLAYER_INIT 初始化（Prototype Parameter）</td></tr>
+        <tr><td>本轮边界</td><td>资源仅玩家侧获得/消耗（不做玩家↔NPC 转移）；地点仅玩家 currentLocation + 数据表（<b>不做地图寻路</b>）；物品仅 itemId/quantity（<b>不做装备/品质/词条</b>）</td></tr>
+        <tr><td>未触达</td><td>不改人格核心、Memory/Relationship 核心、NPC Goal/Action、WorldTick、交易执行；不调 familiarity 饱和 / social target 集中 / 境界成长三项 backlog</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-D 新增（修仙成长闭环：资源/物品 → 修炼投入 → 修为 → 门槛 → 突破）——</td></tr>
+        <tr><td>REALMS 有序境界表</td><td>数组从低到高（炼气 1-9 层 · gate=8 · next=筑基）。value→realm <b>只许按序扫描 / 按 id 索引</b>，禁止字典迭代推断境界。后续加境界 = 表末加一行</td></tr>
+        <tr><td>统一修为效果</td><td>cultivation{delta}：唯一的加修为通道；realm{id}：只允许跳到当前境界的 next，写错显式 blocked。无事件专用加修为代码</td></tr>
+        <tr><td>封顶策略（开工前锁定）</td><td><b>阻止增长</b>：炼气九层圆满后任何正增量在预检阶段 blocked（reason 明确，整条原子不生效、投入资源不扣）。不转准备度、不溢出储存</td></tr>
+        <tr><td>突破触发</td><td>达门槛 8 层后由选项 <b>显式发起</b>（condition 卡门槛）；check 用注册名 {type:"breakthrough"}，四层评分公式/阈值沿用 v0.4 冻结值</td></tr>
+        <tr><td>突破统一 Result</td><td>success 内分 tier=clear 清净(≥70) / flaw 带瑕(≥40)；failed(&lt;40) 火候未到。<b>心魔不直接进评分</b>（仍走 self_conflict→心魔→心境→突破读心境）；终局 finalDemon 覆盖（走火入魔）为人格核心冻结段</td></tr>
+        <tr><td>分支效果</td><td>effects 恒生效（人格证据）｜ effectsOnSuccess 仅成功（realm 跃迁）｜ effectsOnFail 仅失败（心境 -15，Prototype Parameter）。三组同入全量预检，仍保原子</td></tr>
+        <tr><td>失败语义</td><td>留在原境、修为无损、心境打击、写玩家记忆，<b>可再次发起</b>（真闭环，非终局化）</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-E 新增（Save / Load：纯状态搬运，不碰任何冻结模块）——</td></tr>
+        <tr><td>序列化入口</td><td>serializeWorld() → JSON（含 SAVE_VERSION）；S.world.actors 与 NPCS 同一引用，<b>只序列化一次</b>，读档后重新绑定</td></tr>
+        <tr><td>加载流程</td><td>loadWorld(json) → 版本校验 → 结构校验（缺字段/类型错误）→ <b>整体替换</b> S/NPCS/LOG/MEM_INDEX，禁止增量合并</td></tr>
+        <tr><td>拒绝语义</td><td>版本不符 / JSON 损坏 / 结构非法 → blocked（reason 明确），<b>当前世界不变</b>；空档位同样 blocked</td></tr>
+        <tr><td>RNG 不入档</td><td>读档后随机序列自然继续（读档前后世界演化不保证逐字节可比）</td></tr>
+        <tr><td>验收线</td><td><b>save → load → b6Snapshot() 与 save 时刻快照同 SHA256</b>（round-trip 等价）；localStorage 3 档；JSON 导出/导入文件进 backlog</td></tr>
+        <tr style="background:#26241f"><td colspan="2" style="color:#c9a959">—— v0.6-F 新增（开发期只读工具：不新增玩法/数值/状态字段，不改任何冻结模块）——</td></tr>
+        <tr><td>F-1 数据引用校验</td><td>validateDataRefs() 扫描 QUIZ/EVENTS/REALMS/PLAYER_INIT：resource/item/location/npc/realm/check 注册名 + REALMS.next 断链。<b>只读报错，不自动修复</b></td></tr>
+        <tr><td>F-2 一键总回归</td><td>freeze-parity + B-6/B-6.1 回归 + Save/Load round-trip → 统一 ALL PASS / FAILED，失败项列原因（.trae/skills/freeze-parity-check/scripts/run-all.js）</td></tr>
+        <tr><td>F-3 存档检查器</td><td>inspectSlot(i) 纯只读：版本/时间/NPC数/记忆数/人格概览/境界/资源/物品。<b>不写 localStorage，不改当前世界</b></td></tr>
+        <tr><td>F-4 冻结门禁</td><td>vs v0.6-E-FREEZE 等价 ALL PASS + F-1/2/3 PASS + v0.4 回归值不变 → 登记 SHA256 → 生成最终不可变快照，方可宣布 Framework FREEZE</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+ * v0.4-FREEZE 人格核心冻结区（以下模块逐字符不可改）
+ *   - CFG 人格参数段（quizW / demonBase / moodBase / resolve / ...）
+ *   - CFG.ctxAdd 情境加值表
+ *   - CFG.breakthrough 突破四层评分
+ *   - AXES 三轴定义
+ *   - applyEvidence 连续冲突公式（T/C/demon/mood/credibility）
+ *   - rollCheck / ctxAddSum 核心工具
+ *   - renderBreakthrough / renderEnding 突破与接纳否认
+ *   - EvidenceRecord（LOG）格式
+ * v0.5-A-FREEZE 四地基冻结（结构不可改，只可新增外围模块）
+ *   - WorldTime（S.world.time / advanceTime）
+ *   - MemorySystem（S.world.memory.eventMemories / getMemoryWeight / relationEffect）
+ *   - RelationshipSystem（六维派生，无独立衰减）
+ *   - NPCState（嵌套结构 / currentAction 容器）
+ * 发现问题一律走外围适配器，不改核心与四地基。
+ * v0.5-B 新增：NPCReaction（只读四地基，不写）
+ * ========================================================================== */
+
+/* ================= 参数表（Prototype Parameter 全部在此，转 Unity 即 PersonalityConfig） ================= */
+const CFG = {
+  // 人格核心（复用 v0.3）
+  quizW: 0.6, quizCFloor: 25,
+  doubtMult: 1.3, doubtLen: 2,
+  stableE: 3, healAmt: 2,
+  conflictGateC: 45, wcSpan: 50,
+  demonBase: 1.5, demonSlope: 10.5,
+  moodBase: 2, moodSlope: 8,
+  cDropBase: 5, cDropSlope: 13,
+  kTBase: 0.5, kTSlope: 0.3,
+  regainPerE: 2, regainCap: 20,
+  strongDemon: 9, midDemon: 4,
+  lowE: 1,
+  establishC: 50, flipMinQuiz: 0.5,
+  resolve: { same: 2.0, accept: 0.3, dontknow: 0.8, forced: 1.2 },
+  depthBase: 15, depthPerC: 0.1, acceptClear: 10,
+  endT1: 55, endT2: 30,
+  // 情境加值表（v0.4 改加法）
+  ctxAdd: {
+    cost: { 无:0, 低:1, 中:2, 高:3 },
+    risk: { 无:0, 中:1, 高:2 },
+    info: { 全:0, 不全:-1 },
+    relation: { 陌生:0, 熟人:1, 恩人:2 },
+    social: { 无:0, 有人:-1, 权威:-2 },
+    irreversible: { 可逆:0, 不可逆:2 }
+  },
+  eMax: 5, eMin: -5,
+  // 突破四层评分（公式/阈值为 v0.4 冻结值，v0.6-D 只包进统一 Result，不改数字）
+  breakthrough: {
+    baseRate: 50,
+    gate: 8,                 // 炼气九层 = 修为 9，门槛 8
+    cultivationBonus: 3,
+    moodBonus: [[90,15],[60,0],[30,-10],[0,-25]],
+    diceMap: [-15, 15],      // d20 1→-15, 20→+15
+    tierClear: 70, tierFlaw: 40,
+    failMood: -15            // v0.6-D（Prototype Parameter）：突破失败的心境打击；不损修为、可重试
+  },
+  // ===== v0.5-A 新增：世界时间 / 记忆 / 关系（外围，不影响人格核心） =====
+  time: {
+    daysPerMonth: 30,
+    monthsPerYear: 12,
+    daysPerYear: 360,
+    moodRecoverPerDay: 1,      // 玩家心境每日恢复
+    npcMoodRecoverPerDay: 1,   // NPC 心境每日恢复
+    memoryDecayRate: 0.002,    // 记忆当前权重每日衰减
+    memoryDecayFloor: 0.1      // 权重最低保留 10%
+  },
+  npc: {
+    keyMemoryImportance: 2,    // 重要度≥2 进入 keyMemories
+    attitudeTrustW: 1.0,
+    attitudeDebtW: 0.3,
+    attitudeGrievanceW: 0.5
+  },
+  // ===== v0.5-B-2 新增：CurrentActionSystem 固定行动定义（Prototype Parameter，可调） =====
+  npcAction: {
+    // 第一版：100% 完成，无骰子。duration 单位：天。effect 为完成后的世界状态变化
+    cultivate: { duration: 7, effect: { cultivation: 1 } },        // 炼气层 +1
+    gather:    { duration: 3, effect: { lingGu: 5 } },             // 灵谷 +5
+    travel:    { duration: 2, effect: { location: "arrived" } },   // 抵达目的地
+    rest:      { duration: 1, effect: { mood: 15 } },              // 心境 +15
+    visit:     { duration: 1, effect: {} },                        // 社交拜访（B-3 用于验证关系→决策链路）
+    // ===== v0.5-B-5 新增：NPC-NPC 互动 =====
+    trade:     { duration: 1, effect: {} },                        // 交易：A 灵谷-3，B 灵谷+3（由 data.direction 决定方向）
+    share_info:{ duration: 1, effect: {} }                         // 传递信息：A 把一条记忆告诉 B
+  },
+  // ===== v0.5-B-3 新增：Goal/Action 选择评分参数（Prototype Parameter，可调） =====
+  npcSelection: {
+    // 行动→目标类型映射（Goal 不是 Action，Action 服务于 Goal）
+    actionGoalMap: { cultivate:"cultivation", gather:"resource", rest:"recovery", visit:"social", trade:"resource", share_info:"social" },
+    // 最近同行动惩罚（避免死循环）：上一行动 == 当前行动时扣分
+    // 需足够大以打破高优先级目标的垄断（如 cultivate 基础分~97，gather~64，故 penalty>33）
+    recentActionPenalty: 35,
+    // 人格倾向权重（人格是"倾向"，不是硬规则：改变评分，不强制）
+    personality: {
+      cultivate: { 谨慎: 2.0 },              // 谨慎的人更倾向修炼保底
+      gather:    { 世故: 1.5 },              // 世故的人更会积攒资源
+      rest:      {},
+      visit:     { 慈悲: 2.0, 世故: 1.0 },   // 慈悲/世故的人更倾向社交
+      trade:     { 世故: 2.5 },              // 世故的人更会交易
+      share_info:{ 慈悲: 1.5, 世故: 1.0 }    // 慈悲/世故的人更愿分享信息
+    },
+    // 心境倾向权重（mood-50 为基准差；负值表示心境低时加分）
+    mood: {
+      cultivate: 0.2,    // 心境好更愿修炼
+      gather:    0.1,
+      rest:     -0.5,    // 心境差更愿休息
+      visit:     0.15,
+      trade:     0.1,
+      share_info:0.1
+    },
+    // 资源需求：灵谷低于阈值时，采集加分
+    lingGuThreshold: 10,
+    gatherResourceBonus: 3.0,    // 每缺1点灵谷，采集+3分
+    // 关系倾向：信任越高，拜访意愿越高（被欺骗→信任低→不拜访）
+    visitTrustWeight: 0.3,
+    // ===== v0.5-B-5 新增：NPC-NPC 互动评分参数 =====
+    socialFamiliarityW: 0.4,    // 社交行动（visit/trade）受目标 familiarity 加成
+    tradeDebtW: 0.2,            // 交易受目标 debt 加成（欠债的人更愿交易还债）
+    shareInfoTrustW: 0.5,       // 传讯只对信任的人（信任越高越愿分享）
+    socialGoalBonus: 20         // NPC 有 social 目标时，社交行动加分
+  },
+  // ===== v0.5-B 新增：NPCReaction（Prototype Parameter，可调） =====
+  npcReaction: {
+    // attitude 阈值（由 RelationshipState.attitude 决定，骰子不参与）
+    attitudeWarm: 30, attitudeCold: -30,
+    // helpScore 系数（直接取 trust/debt/grievance，不经过 attitude，避免重复计算）
+    helpTrustW: 0.45, helpDebtW: 0.25, helpGrievanceW: 0.45,
+    helpCompassionW: 3.0, helpMoodW: 0.1,
+    helpThreshold: 25, refuseThreshold: -15,
+    // conceal 三档（trust 阈值，Prototype Parameter）
+    concealTrustHigh: 50,  // >= 坦诚 honest
+    concealTrustMid: 25,   // >= 保留 reserved
+    concealTrustLow: 0     // <  隐瞒 hidden
+  }
+};
+
+const AXES = ["慈悲", "谨慎", "世故"];
+
+/* ============================================================================
+ * v0.6-C：资源 / 地点 / 物品（纯数据表）
+ *   定位：把"世界里有什么"从代码里拿出来。新增一种资源/物品/地点 = 在此加一行，
+ *         事件数据用 effects 引用其 id；核心执行器（applyEventEffect）不加事件专用代码。
+ *   范围（本轮边界）：资源仅玩家侧获得/消耗；地点仅玩家 currentLocation + 数据表，
+ *         不做地图寻路；物品仅 itemId/quantity 容器，不做装备/品质/词条。
+ * ========================================================================== */
+const RESOURCES = {
+  lingGu:      { id:"lingGu",      name:"灵谷", unit:"斗", desc:"宗门月供的口粮，也是外门最通用的硬通货" },
+  spiritStone: { id:"spiritStone", name:"灵石", unit:"枚", desc:"修仙界通用货币，用于交易、布阵与购药" }
+};
+const LOCATIONS = {
+  qingxuan_outer: { id:"qingxuan_outer", name:"青玄宗·外门", type:"sect", desc:"外门弟子的居所与灵田所在" },
+  qingxuan_hou:   { id:"qingxuan_hou",   name:"青玄宗·后山", type:"wild", desc:"宗门后山，药草与妖兽出没之地" },
+  duanjianya:     { id:"duanjianya",     name:"断剑崖",       type:"wild", desc:"采药队常经之地，崖高风急，狼群出没" }
+};
+const ITEMS = {
+  cuigu_cao: { id:"cuigu_cao", name:"淬骨草", stackable:true,  desc:"炼体圣药，市价二百灵石" },
+  zhuji_dan: { id:"zhuji_dan", name:"筑基丹", stackable:false, desc:"有价无市，服下筑基几成定局" }
+};
+// 玩家初始资源 / 地点 / 物品（Prototype Parameter，可调；reset 时读取）
+const PLAYER_INIT = {
+  location:  "qingxuan_outer",
+  resources: { lingGu: 3, spiritStone: 15 },
+  items:     {}
+};
+// 名称解析（未登记 id 原样回显；供提示文案与 UI 使用）
+const resName  = k => RESOURCES[k] ? RESOURCES[k].name : k;
+const itemName = k => ITEMS[k] ? ITEMS[k].name : k;
+const locName  = k => LOCATIONS[k] ? LOCATIONS[k].name : k;
+
+/* ============================================================================
+ * v0.6-D：境界（有序阈值表）+ 修仙成长闭环
+ *   定位： cultivation 增量 / 境界跃迁都是声明式效果（kind:"cultivation" / kind:"realm"），
+ *         突破判定产出统一 Result（attemptBreakthrough）。不写事件专用加修为代码。
+ *   【铁律】REALMS 是有序数组（从低到高）。value→realm 只允许按序扫描 / 按 id 索引，
+ *         禁止用字典迭代顺序推断境界（迭代序不确定，跨环境会产生不同判定）。
+ *   本轮范围：只打通 炼气(1-9层) → 筑基 一段；后续加境界 = 在表末加一行数据。
+ * ========================================================================== */
+const REALMS = [
+  // 炼气：九层圆满；达到 gate(8) 即具备突破资格，由玩家显式发起
+  { id:"lianqi", name:"炼气", maxLevel:9, next:"zhuji", gate:8, breakName:"筑基" },
+  // 筑基：本轮不做层级与再突破（gate/next 留空）
+  { id:"zhuji", name:"筑基", maxLevel:null, next:null, gate:null, breakName:null }
+];
+const CULT_NUM_CN = ["一","二","三","四","五","六","七","八","九","十"];
+function realmById(id) { return REALMS.find(r => r.id === id) || null; }
+// cultivation 显示串：有层级的境界显示「炼气八层」，无层级的只显示境界名「筑基」
+function cultDisplay(c) {
+  const rm = realmById(c.realmId);
+  if (!rm) return c.realm || "未知境界";
+  return rm.maxLevel != null && c.level != null
+    ? `${rm.name}${CULT_NUM_CN[c.level - 1] || c.level}层`
+    : rm.name;
+}
+
+let S, LOG, NPCS;
+// v0.5-B-6 性能适配器：id→EventMemory 索引，仅供查找加速（O(n)→O(1)），
+// 不改变任何判定语义（取到的仍是同一个对象）。长时/多 NPC 模拟必需。
+let MEM_INDEX = {};
+function getMemById(id) { return MEM_INDEX[id] || S.world.memory.eventMemories.find(m => m.id === id); }
+
+/* ================= v0.5-B-6 新增：NPC 工厂（仅用于批量生成压测 NPC，结构与既有 NPC 完全一致） ================= */
+function makeNpc(c) {
+  return {
+    identity: c.identity,
+    ability: c.ability || { genGu:5, shenShi:5, wuXing:5 },
+    cultivation: c.cultivation || { realm:"炼气三层", level:3 },
+    innateTraits: c.innateTraits || { spiritRoot:"下品杂灵根", specialTraits:[] },
+    personality: c.personality,
+    mood: c.mood,
+    life: c.life || { age:30, lifespan:100 },
+    goals: c.goals,
+    resources: c.resources || { lingGu:0, spiritStone:0 },
+    memory: { eventMemoryIds: [], knownWorldMemoryIds: [] },
+    relationships: { player: { attitude:0, trust:0, familiarity:0, debt:0, grievance:0, keyMemoryIds:[] } },
+    currentAction: { type:"idle", status:"idle", targetId:null, locationId:null, startedAt:null, endsAt:null, data:{}, result:null },
+    trajectory: []   // v0.5-B-6：简化轨迹（可解释性验证，只记录不参与计算）
+  };
+}
+
+function reset() {
+  // v0.6-A：PlayerState / WorldState 正式统一。
+  // 纯结构重构——人格核心算法一字未改，只调整字段路径；模拟行为应与 v0.5 封版逐字节一致。
+  //   S.player：玩家是一个与 NPCState 同构的真实实体（不再散落在 S 顶层）
+  //   S.world ：世界全局数据（时间 / 全局事实层记忆 / 行动者注册表）
+  S = {
+    // —— 流程 / UI 状态（不属于任何实体）——
+    step: 0, phase: "quiz",
+    feedback: null, diceResult: null,
+    choiceConflict: false, choiceHeal: false,
+    currentNpcReaction: null,
+
+    // —— PlayerState：与 NPCState 同构 ——
+    player: {
+      // v0.6-B：玩家正式接入 identity（此前是全 null 的空壳）
+      identity:      { name: "（玩家）", gender: "未知", faction: "青玄宗", occupation: "外门弟子" },
+      ability:       { genGu: 10, shenShi: 10, wuXing: 10 },
+      cultivation:   { realmId: "lianqi", realm: "炼气九层", level: 9 },   // v0.6-D：realmId 指向 REALMS，realm 为派生显示串
+      innateTraits:  { spiritRoot: "中品普通", specialTraits: [] },
+      // 玩家特有扩展：NPC 的人格是静态三轴数值；玩家的人格是"观察出来的"，含 T/C/doubt 与人格核心输出
+      personality:   { axes: {}, demon: 0, conflicted: {} },
+      mood: 100,
+      life:          { age: null, lifespan: null },       // 0.6-C 填充
+      goals:         { primary: null, secondary: [] },    // 0.6-D 修仙成长闭环启用
+      resources:     { ...PLAYER_INIT.resources },         // v0.6-C：启动即持有资源
+      location:      PLAYER_INIT.location,                 // v0.6-C：玩家当前所在地点（locationId）
+      items:         { ...PLAYER_INIT.items },             // v0.6-C：物品容器 { itemId: quantity }
+      memory:        { eventMemoryIds: [], knownWorldMemoryIds: [] },  // v0.6-B 已接入：记共有事件记忆的 id
+      relationships: {},                                   // v0.6-B 已接入：player → NPC，由 playerRelationEffect 派生
+      currentAction: { type:"idle", status:"idle", targetId:null, locationId:null, startedAt:null, endsAt:null, data:{}, result:null },
+      flags: {},                                           // 玩家行为标记（供事件文本读取）
+      quizT: {},                                           // 问心初始假设（初始化策略产物）
+      breakthrough: null, finalDemon: 0, transformed: 0, acceptAns: null
+    },
+
+    // —— WorldState ——
+    world: {
+      time:   { year: 1, month: 1, day: 1 },
+      memory: { eventMemories: [], worldMemories: [] },    // 全局事实层（发生 ≠ 知道）
+      actors: null                                         // 自治行动者注册表；由下方 NPCS 填充（同一引用，非副本）
+    }
+  };
+  AXES.forEach(a => S.player.personality.axes[a] = { T: 0, C: 0, doubt: 0 });
+  LOG = [];
+  MEM_INDEX = {};
+  NPCS = {
+    sun7: {
+      identity:    { name:"孙七", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:     { genGu:7, shenShi:6, wuXing:8 },
+      cultivation: { realm:"炼气八层", level:8 },
+      innateTraits:{ spiritRoot:"下品杂灵根", specialTraits:[] },
+      personality: { 慈悲:6, 谨慎:5, 世故:-3 },   // 原生静态人格，无 T/C
+      mood: 85,
+      life:        { age:32, lifespan:120 },
+      goals: {
+        primary:   { id:"keep_identity",  type:"cultivation", priority:80, target:null },
+        secondary: [
+          { id:"cure_cough",         type:"recovery",    priority:45, target:null },
+          { id:"gather_resources",   type:"resource",    priority:35, target:null }
+        ]
+      },
+      resources:   { lingGu:0, spiritStone:12 },
+      memory:      { eventMemoryIds: [], knownWorldMemoryIds: [] },
+      relationships: { player: { attitude:0, trust:0, familiarity:0, debt:0, grievance:0, keyMemoryIds:[] } },
+      currentAction: { type:"idle", status:"idle", targetId:null, locationId:null, startedAt:null, endsAt:null, data:{}, result:null }
+    },
+    // v0.5-B-4 新增测试 NPC（用于多 NPC 同时推进验证）
+    liqing: {
+      identity:    { name:"李青", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:     { genGu:6, shenShi:7, wuXing:6 },
+      cultivation: { realm:"炼气六层", level:6 },
+      innateTraits:{ spiritRoot:"中品普通", specialTraits:[] },
+      personality: { 慈悲:2, 谨慎:4, 世故:7 },   // 世故高，倾向采集
+      mood: 70,
+      life:        { age:28, lifespan:110 },
+      goals: {
+        primary:   { id:"gather", type:"resource", priority:70, target:null },
+        secondary: [{ id:"cultivate", type:"cultivation", priority:40, target:null }]
+      },
+      resources:   { lingGu:0, spiritStone:5 },
+      memory:      { eventMemoryIds: [], knownWorldMemoryIds: [] },
+      relationships: { player: { attitude:0, trust:0, familiarity:0, debt:0, grievance:0, keyMemoryIds:[] } },
+      currentAction: { type:"idle", status:"idle", targetId:null, locationId:null, startedAt:null, endsAt:null, data:{}, result:null }
+    },
+    wang5: {
+      identity:    { name:"王五五", gender:"男", faction:"青玄宗", occupation:"杂役" },
+      ability:     { genGu:4, shenShi:3, wuXing:5 },
+      cultivation: { realm:"炼气三层", level:3 },
+      innateTraits:{ spiritRoot:"下品杂灵根", specialTraits:[] },
+      personality: { 慈悲:3, 谨慎:6, 世故:1 },   // 谨慎高，倾向修炼保底
+      mood: 40,    // 心境偏低，倾向休息
+      life:        { age:45, lifespan:90 },
+      goals: {
+        primary:   { id:"rest", type:"recovery", priority:75, target:null },
+        secondary: [{ id:"cultivate", type:"cultivation", priority:30, target:null }]
+      },
+      resources:   { lingGu:0, spiritStone:2 },
+      memory:      { eventMemoryIds: [], knownWorldMemoryIds: [] },
+      relationships: { player: { attitude:0, trust:0, familiarity:0, debt:0, grievance:0, keyMemoryIds:[] } },
+      currentAction: { type:"idle", status:"idle", targetId:null, locationId:null, startedAt:null, endsAt:null, data:{}, result:null }
+    },
+
+    /* ===== v0.5-B-6 新增：长期模拟压测 NPC（10 个，故意覆盖四类主导目标，用于检验轨迹是否会分化） ===== */
+    // 修炼型（高谨慎·低世故）
+    zhao3: makeNpc({
+      identity:{ name:"赵铁牛", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:9, shenShi:4, wuXing:6 }, cultivation:{ realm:"炼气五层", level:5 },
+      personality:{ 慈悲:-1, 谨慎:7, 世故:-4 }, mood:60, life:{ age:35, lifespan:110 },
+      goals:{ primary:{ id:"breakthrough", type:"cultivation", priority:85, target:null },
+              secondary:[{ id:"heal", type:"recovery", priority:20, target:null }] },
+      resources:{ lingGu:0, spiritStone:3 }
+    }),
+    zhouyan: makeNpc({
+      identity:{ name:"周砚", gender:"男", faction:"青玄宗", occupation:"内门弟子" },
+      ability:{ genGu:5, shenShi:9, wuXing:9 }, cultivation:{ realm:"炼气八层", level:8 },
+      personality:{ 慈悲:5, 谨慎:8, 世故:-5 }, mood:55, life:{ age:26, lifespan:130 },
+      goals:{ primary:{ id:"enlighten", type:"cultivation", priority:90, target:null },
+              secondary:[{ id:"heal", type:"recovery", priority:30, target:null }] },
+      resources:{ lingGu:0, spiritStone:20 }
+    }),
+    qinxiaoman: makeNpc({
+      identity:{ name:"秦小满", gender:"女", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:6, shenShi:6, wuXing:7 }, cultivation:{ realm:"炼气四层", level:4 },
+      personality:{ 慈悲:3, 谨慎:-2, 世故:1 }, mood:90, life:{ age:19, lifespan:120 },
+      goals:{ primary:{ id:"grow", type:"cultivation", priority:75, target:null },
+              secondary:[{ id:"friends", type:"social", priority:35, target:null }] },
+      resources:{ lingGu:0, spiritStone:1 }
+    }),
+    // 资源型（高世故）
+    chenmo: makeNpc({
+      identity:{ name:"陈墨", gender:"男", faction:"青玄宗", occupation:"坊市管事" },
+      ability:{ genGu:5, shenShi:7, wuXing:7 }, cultivation:{ realm:"炼气七层", level:7 },
+      personality:{ 慈悲:0, 谨慎:3, 世故:9 }, mood:75, life:{ age:41, lifespan:115 },
+      goals:{ primary:{ id:"profit", type:"resource", priority:90, target:null },
+              secondary:[{ id:"network", type:"social", priority:40, target:null }] },
+      resources:{ lingGu:12, spiritStone:40 }
+    }),
+    hejiu: makeNpc({
+      identity:{ name:"何九", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:7, shenShi:5, wuXing:5 }, cultivation:{ realm:"炼气四层", level:4 },
+      personality:{ 慈悲:2, 谨慎:5, 世故:8 }, mood:65, life:{ age:33, lifespan:100 },
+      goals:{ primary:{ id:"stockpile", type:"resource", priority:85, target:null },
+              secondary:[{ id:"cultivate", type:"cultivation", priority:20, target:null }] },
+      resources:{ lingGu:0, spiritStone:6 }
+    }),
+    luosan: makeNpc({
+      identity:{ name:"罗三娘", gender:"女", faction:"青玄宗", occupation:"丹房杂役" },
+      ability:{ genGu:4, shenShi:6, wuXing:6 }, cultivation:{ realm:"炼气三层", level:3 },
+      personality:{ 慈悲:1, 谨慎:6, 世故:9 }, mood:60, life:{ age:38, lifespan:95 },
+      goals:{ primary:{ id:"save", type:"resource", priority:80, target:null },
+              secondary:[{ id:"gossip", type:"social", priority:45, target:null }] },
+      resources:{ lingGu:5, spiritStone:10 }
+    }),
+    // 社交型（高慈悲）
+    wushuang: makeNpc({
+      identity:{ name:"吴霜", gender:"女", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:5, shenShi:7, wuXing:6 }, cultivation:{ realm:"炼气五层", level:5 },
+      personality:{ 慈悲:9, 谨慎:2, 世故:6 }, mood:80, life:{ age:24, lifespan:115 },
+      goals:{ primary:{ id:"bond", type:"social", priority:85, target:null },
+              secondary:[{ id:"survive", type:"resource", priority:30, target:null }] },
+      resources:{ lingGu:0, spiritStone:4 }
+    }),
+    fengyuan: makeNpc({
+      identity:{ name:"冯远", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:6, shenShi:5, wuXing:5 }, cultivation:{ realm:"炼气四层", level:4 },
+      personality:{ 慈悲:8, 谨慎:6, 世故:2 }, mood:50, life:{ age:30, lifespan:105 },
+      goals:{ primary:{ id:"belong", type:"social", priority:70, target:null },
+              secondary:[{ id:"heal", type:"recovery", priority:50, target:null }] },
+      resources:{ lingGu:0, spiritStone:3 }
+    }),
+    xuqinghe: makeNpc({
+      identity:{ name:"许清和", gender:"男", faction:"青玄宗", occupation:"外门弟子" },
+      ability:{ genGu:6, shenShi:6, wuXing:6 }, cultivation:{ realm:"炼气五层", level:5 },
+      personality:{ 慈悲:4, 谨慎:4, 世故:4 }, mood:70, life:{ age:29, lifespan:110 },
+      goals:{ primary:{ id:"steady", type:"cultivation", priority:50, target:null },
+              secondary:[{ id:"stock", type:"resource", priority:45, target:null },
+                         { id:"ties", type:"social", priority:40, target:null }] },
+      resources:{ lingGu:0, spiritStone:8 }
+    }),
+    // 恢复型（低心境）
+    zhengliu: makeNpc({
+      identity:{ name:"郑六", gender:"男", faction:"青玄宗", occupation:"杂役" },
+      ability:{ genGu:5, shenShi:4, wuXing:4 }, cultivation:{ realm:"炼气二层", level:2 },
+      personality:{ 慈悲:1, 谨慎:1, 世故:3 }, mood:30, life:{ age:48, lifespan:85 },
+      goals:{ primary:{ id:"getby", type:"recovery", priority:60, target:null },
+              secondary:[{ id:"cultivate", type:"cultivation", priority:25, target:null }] },
+      resources:{ lingGu:0, spiritStone:1 }
+    })
+  };
+
+  // v0.5-B-6：为全部 NPC（含既有 3 个）初始化简化轨迹
+  for (const id in NPCS) { if (!NPCS[id].trajectory) NPCS[id].trajectory = []; }
+
+  // v0.6-A：自治行动者注册表挂到 WorldState 下。
+  // NPCS 与 S.world.actors 指向同一个对象（非副本），reset() 是唯一赋值点，不存在双份真相。
+  S.world.actors = NPCS;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const r1 = v => Math.round(v * 10) / 10;
+
+/* 多骰子接口 */
+function rollDie(sides) { return 1 + Math.floor(Math.random() * sides); }
+function rollCheck(expr) {
+  // expr: "d20", "2d6", "d100"
+  const m = expr.match(/^(\d*)d(\d+)$/);
+  if (!m) return 0;
+  const n = m[1] ? parseInt(m[1]) : 1, s = parseInt(m[2]);
+  let sum = 0;
+  for (let i = 0; i < n; i++) sum += rollDie(s);
+  return sum;
+}
+
+/* 情境加法 */
+function ctxAddSum(ctx) {
+  let sum = 0;
+  for (const k in ctx) {
+    const tbl = CFG.ctxAdd[k];
+    if (tbl && ctx[k] in tbl) sum += tbl[ctx[k]];
+  }
+  return sum;
+}
+
+/* ================= 核心：证据 → 画像 → 冲突（连续公式，复用 v0.3） ================= */
+function applyEvidence(axis, dir, w, ctx, label, isQuiz) {
+  const a = S.player.personality.axes[axis];
+  let doubtNote = "";
+  if (a.doubt > 0) { a.doubt--; doubtNote = `｜怀疑期×1.3(余${a.doubt})`; }
+  const doubtMult = (a.doubt+1 < CFG.doubtLen+1 && doubtNote) ? CFG.doubtMult : 1;
+  let E;
+  if (isQuiz) {
+    E = r1(w * CFG.quizW);
+  } else {
+    const add = ctxAddSum(ctx) * (doubtNote ? CFG.doubtMult : 1);
+    E = clamp(w + add, CFG.eMin, CFG.eMax);
+  }
+  const same = (a.T * dir >= 0) || Math.abs(a.T) < 2;
+  let note, fb = null;
+
+  if (same) {
+    a.T = clamp(a.T + dir * E * 0.5, -10, 10);
+    a.C = clamp(a.C + E * 6, 0, 100);
+    note = `一致/新建`;
+    if (!S.choiceConflict && E >= CFG.stableE && S.player.personality.demon > 0) {
+      S.player.personality.demon = r1(Math.max(0, S.player.personality.demon - CFG.healAmt));
+      S.choiceHeal = true;
+      note += `｜心魔-${CFG.healAmt}（安定感）`;
+    }
+  } else if (E < CFG.lowE) {
+    a.T = clamp(a.T + dir * E * 0.5, -10, 10);
+    note = `低证据反向：仅记录，不构成冲突`;
+  } else {
+    const wc = a.C < CFG.conflictGateC ? 0 : clamp((a.C - CFG.conflictGateC) / CFG.wcSpan, 0, 1);
+    const eCap = Math.min(1, E / 6);
+    const dDemon = r1((CFG.demonBase + CFG.demonSlope * wc) * eCap);
+    const dMood = r1(CFG.moodBase + CFG.moodSlope * wc * eCap);
+    const dC = r1(CFG.cDropBase + CFG.cDropSlope * wc);
+    const kT = CFG.kTBase - CFG.kTSlope * wc;
+    const cAt = a.C;
+    S.player.personality.demon = clamp(r1(S.player.personality.demon + dDemon), 0, 100);
+    S.player.mood = clamp(r1(S.player.mood - dMood), 0, 100);
+    a.T = clamp(a.T + dir * E * kT, -10, 10);
+    let cAfter = clamp(a.C - dC, 0, 100);
+    const regain = r1(E * CFG.regainPerE * (1 - wc));
+    if (regain > 0.5) cAfter = clamp(cAfter + Math.min(regain, CFG.regainCap), 0, 100);
+    a.C = cAfter;
+    S.player.personality.conflicted[axis] = Math.round(cAt);
+    S.choiceConflict = true;
+    const tier = dDemon >= CFG.strongDemon ? "强烈" : dDemon >= CFG.midDemon ? "中度" : "轻度";
+    if (tier === "强烈") a.doubt = CFG.doubtLen;
+    note = `<b style="color:${tier === "强烈" ? "#a05c5c" : "#b8845c"}">${tier}自我矛盾</b>：心魔+${dDemon} 心境-${dMood} 可信-${dC}` +
+           (regain > 0.5 ? `｜重新认识+${Math.min(regain, CFG.regainCap)}` : "") +
+           (tier === "强烈" ? "｜进入怀疑期" : "");
+    fb = tier === "轻度" ? { type: "旁白", text: "你发现自己这一次的选择，与过去有些不同。" }
+       : tier === "中度" ? { type: "NPC", text: "孙七看着你，欲言又止：「我记得你以前……不会这么做。」" }
+       : { type: "心魔", text: "「你说自己不在乎。」一个声音在你识海里笑，「可你的手，刚才停了三次。」" };
+  }
+  const ctxStr = isQuiz ? "问卷(弱权重)" : Object.entries(ctx).map(([k,v])=>k+":"+v).join(" ");
+  LOG.push(`【${label}】${axis} ${dir > 0 ? "+" : "-"}向｜E${E}（${ctxStr}）${doubtNote}｜${note}｜现 T${r1(a.T)} C${Math.round(a.C)}%`);
+  if (fb) S.feedback = fb;
+}
+
+/* ================= v0.5-A 新增模块（外围适配器，不触碰人格核心） ================= */
+
+/* ---------- MemorySystem：全局事实层 ---------- */
+// importance 永久不变；当前有效权重由 getMemoryWeight 动态计算
+function getMemoryWeight(mem, now) {
+  const daysSince = daysBetween(mem.time, now);
+  const decay = Math.max(CFG.time.memoryDecayFloor, 1 - CFG.time.memoryDecayRate * daysSince);
+  return r1(mem.importance * decay);
+}
+function daysBetween(t1, t2) {
+  const d1 = t1.year * CFG.time.daysPerYear + (t1.month - 1) * CFG.time.daysPerMonth + t1.day;
+  const d2 = t2.year * CFG.time.daysPerYear + (t2.month - 1) * CFG.time.daysPerMonth + t2.day;
+  return Math.max(0, d2 - d1);
+}
+// v0.5-B-5：knownBy = 知道该事件的人。默认 = involved（参与者当然知道），
+// 通过 share_info 可扩展，实现"发生"与"知道"分离。
+function addEventMemory(text, importance, involved, type, relationEffect, knownBy, playerRelationEffect) {
+  const mem = {
+    id: "em_" + S.world.memory.eventMemories.length + "_" + Date.now(),
+    time: { year: S.world.time.year, month: S.world.time.month, day: S.world.time.day },
+    text, importance: importance || 1, involved: involved || [], type: type || "event",
+    knownBy: knownBy || (involved ? [...involved] : []),
+    relationEffect: relationEffect || null,   // 事件作者显式声明；null 表示不猜
+    // v0.6-B：玩家视角的关系语义。仅在"玩家-某NPC 共有记忆"上有意义；
+    // 缺省 null（不猜）。trust/debt/grievance 是视角绑定的，不能镜像 relationEffect。
+    playerRelationEffect: playerRelationEffect || null
+  };
+  S.world.memory.eventMemories.push(mem);
+  MEM_INDEX[mem.id] = mem;   // v0.5-B-6 性能适配器
+  return mem;
+}
+
+/* ---------- RelationshipSystem：六维由记忆派生，无独立时间衰减 ---------- */
+/* v0.6-B：新增 effectKey 参数（缺省 "relationEffect"，即原行为，一字未改）。
+ * 玩家侧派生时传 "playerRelationEffect" —— 同一套算法，只换读取哪个视角的关系语义。
+ * 因为 trust/debt/grievance 是视角绑定的（"孙七信任你" ≠ "你信任孙七"），不能共用一份。
+ */
+function deriveRelationship(actor, targetId, effectKey) {
+  const key = effectKey || "relationEffect";
+  const rel = actor.relationships[targetId] || { attitude:0, trust:0, familiarity:0, debt:0, grievance:0, keyMemoryIds:[] };
+  let trust=0, familiarity=0, debt=0, grievance=0;
+  const keyIds = [];
+  actor.memory.eventMemoryIds.forEach(id => {
+    const mem = getMemById(id);   // v0.5-B-6：等价查找（原 .find），仅加速
+    const eff = mem && mem[key];
+    if (!eff) return;
+    const w = getMemoryWeight(mem, S.world.time);
+    trust       += (eff.trust || 0) * w;
+    familiarity += (eff.familiarity || 0) * w;
+    debt        += (eff.debt || 0) * w;
+    grievance   += (eff.grievance || 0) * w;
+    if (mem.importance >= CFG.npc.keyMemoryImportance) keyIds.push(mem.id);
+  });
+  rel.trust = clamp(trust, 0, 100);
+  rel.familiarity = clamp(familiarity, 0, 100);
+  rel.debt = clamp(debt, 0, 100);
+  rel.grievance = clamp(grievance, 0, 100);
+  rel.attitude = clamp(
+    rel.trust * CFG.npc.attitudeTrustW
+    + rel.debt * CFG.npc.attitudeDebtW
+    - rel.grievance * CFG.npc.attitudeGrievanceW, -100, 100);
+  rel.keyMemoryIds = keyIds;
+  actor.relationships[targetId] = rel;
+  return rel;
+}
+
+/* ---------- WorldTime：天级推进 ---------- */
+/* v0.5-B-4：advanceTime = 时间接口；worldTick = 一次世界运转（单日）。
+ * 铁律：advanceTime(N) ≡ 连续执行 N 次单日 worldTick，在 NPC 状态/行动链/资源/记忆/关系上完全等价。
+ * 实现：advanceTime 只循环调用 worldTick，所有阶段按固定顺序在 worldTick 内执行。
+ */
+function advanceTime(days) {
+  for (let i = 0; i < days; i++) {
+    worldTick();
+  }
+  const e = S.world.time;
+  LOG.push(`【时间】推进 ${days} 天 → ${e.year}年${e.month}月${e.day}日（worldTick×${days}，批量≡逐天）`);
+  refreshCurrentNpcReaction();
+}
+
+// v0.5-B-4（B-5 序调整）：一次世界运转（单日）。阶段固定顺序，保证批量推进与逐天推进等价
+// 设计决策：先结算今天发生了什么 → 刷新世界状态 → NPC 再根据最新状态决定下一步。
+// 即行动完成产生的记忆→关系重算→当天决策就生效，不再延迟到下一 Tick。
+function worldTick() {
+  // 1. 推进 WorldTime 1 天
+  S.world.time.day++;
+  if (S.world.time.day > CFG.time.daysPerMonth) {
+    S.world.time.day = 1;
+    S.world.time.month++;
+    if (S.world.time.month > CFG.time.monthsPerYear) {
+      S.world.time.month = 1;
+      S.world.time.year++;
+    }
+  }
+  // 2. 玩家心境恢复（不碰 T/C/demon）
+  S.player.mood = clamp(r1(S.player.mood + CFG.time.moodRecoverPerDay), 0, 100);
+  // 3. NPC 心境恢复
+  for (const id in NPCS) {
+    NPCS[id].mood = clamp(r1(NPCS[id].mood + CFG.time.npcMoodRecoverPerDay), 0, 100);
+  }
+  // 4. 驱动已有 CurrentAction（B-2：完成到期行动，产生结果+记忆）
+  updateNpcActions();
+  // 5. 关系由记忆当前权重重算（含行动完成新写入的记忆）—— 先于决策，使当天关系变化即生效
+  // 遍历所有 NPC 对（B-5：NPC-NPC 关系也需重算，不限已有 key）
+  for (const id in NPCS) {
+    for (const tid in NPCS) {
+      if (tid !== id) deriveRelationship(NPCS[id], tid);
+    }
+    deriveRelationship(NPCS[id], "player");
+  }
+  // 6. NPC-NPC / 世界事件处理（B-5：信息传播、互动结算）—— 在决策前刷新世界
+  processNpcNpcEvents();
+  // 7. 为 idle 的 NPC 决策下一步（B-3：基于最新状态决策）
+  decideNpcActions();
+}
+
+// v0.5-B-5 占位：NPC-NPC / 世界事件处理（信息传播、互动结算）
+// B-5 开工前留空，确保 worldTick 阶段顺序完整。
+function processNpcNpcEvents() {
+  // TODO(v0.5-B-5)：实现 NPC-NPC 互动与信息传播
+}
+
+/* ================= v0.5-B 新增：NPCReaction（只读四地基，不写） ================= */
+/* 六条铁律：
+ * 1. npcReact 只读，不修改 WorldTime/Memory/Relationship/NPCState
+ * 2. render 不执行骰子和反应计算，只显示 S.currentNpcReaction
+ * 3. 长期关系决定 attitude，骰子不得改变 attitude
+ * 4. relationship/personality/mood 决定 willingness，骰子不得改变 willingness
+ * 5. 骰子只影响 tone / 临场表达
+ * 6. 本模块只验证"历史行为→关系→当前反应"
+ */
+
+function npcReact(npcId, context) {
+  const n = NPCS[npcId];
+  if (!n) return null;
+  const rel = n.relationships.player || { attitude:0, trust:0, debt:0, grievance:0, familiarity:0 };
+  const R = CFG.npcReaction;
+
+  // ---- attitude（由关系决定，骰子不参与）----
+  let attitude;
+  if (rel.attitude > R.attitudeWarm) attitude = "warm";
+  else if (rel.attitude > 0) attitude = "neutral";
+  else if (rel.attitude > R.attitudeCold) attitude = "cold";
+  else attitude = "hostile";
+
+  // ---- helpScore（直接取 trust/debt/grievance，不经过 attitude，避免重复计算）----
+  const helpScore = r1(
+    rel.trust * R.helpTrustW
+    + rel.debt * R.helpDebtW
+    - rel.grievance * R.helpGrievanceW
+    + n.personality.慈悲 * R.helpCompassionW
+    + (n.mood - 50) * R.helpMoodW
+  );
+  let willingness;
+  if (helpScore > R.helpThreshold) willingness = "help";
+  else if (helpScore < R.refuseThreshold) willingness = "refuse";
+  else willingness = "condition";
+
+  // ---- conceal（trust 三档，CFG 参数）----
+  let conceal;
+  if (rel.trust >= R.concealTrustHigh) conceal = "honest";
+  else if (rel.trust >= R.concealTrustMid) conceal = "reserved";
+  else conceal = "hidden";
+
+  // ---- 骰子（仅 tone，不影响 attitude/willingness/conceal）----
+  const d = rollCheck("d20");
+  let tone = "";
+  if (d >= 17) tone = "爽快地";
+  else if (d <= 4) tone = "犹豫了一下，";
+
+  // ---- 自然语言 ----
+  const name = n.identity.name;
+  const texts = {
+    warm:      { help: `${name}见你来，脸上露出喜色：「你来了，快坐。」`, condition: `${name}想了想：「你的事，我能帮就帮。」`, neutral: `${name}点头致意。`, refuse: `${name}面露难色。` },
+    neutral:   { help: `${name}沉吟片刻：「说说看，什么事？」`, condition: `${name}不置可否：「看情况吧。」`, neutral: `${name}神色平淡地点了点头。`, refuse: `${name}摇了摇头。` },
+    cold:      { help: `${name}勉强开口：「……说吧。」`, condition: `${name}语气冷淡：「我帮你可以，但你要记得。」`, neutral: `${name}只是看了你一眼，没说话。`, refuse: `${name}别过脸：「我没什么好说的。」` },
+    hostile:   { help: `${name}的手按在剑柄上，冷冷道：「你还敢来。」`, condition: `${name}怒极反笑：「凭什么？」`, neutral: `${name}眼神不善地盯着你。`, refuse: `${name}挡在门前：「滚。」` }
+  };
+  const text = texts[attitude][willingness];
+
+  // ---- breakdown（可追溯"为什么他这么反应"）----
+  const breakdown = {
+    relationship: { trust: r1(rel.trust), debt: r1(rel.debt), grievance: r1(rel.grievance), familiarity: r1(rel.familiarity), attitude: r1(rel.attitude) },
+    personality: { 慈悲: n.personality.慈悲, 谨慎: n.personality.谨慎, 世故: n.personality.世故 },
+    mood: r1(n.mood),
+    helpScore,
+    dice: { type: "d20", result: d }
+  };
+
+  return { attitude, willingness, tone, conceal, text, breakdown };
+}
+
+// 刷新当前事件的 NPC 反应缓存（render 只读此缓存，不计算）
+function refreshCurrentNpcReaction() {
+  const ev = activeSeq()[S.step];   // v0.6-B：与 render 使用同一生效序列
+  if (ev && ev.npc) {
+    S.currentNpcReaction = npcReact(ev.npc, { type: "encounter" });
+  } else {
+    S.currentNpcReaction = null;
+  }
+}
+
+/* ================= v0.5-B-2 新增：CurrentActionSystem（执行已有行动，不做选择） ================= */
+/* 职责边界：
+ * - 只执行已经存在的 CurrentAction，不决定下一步做什么
+ * - 行动完成 → 产生结果 → 写 EventMemory → 关系由 RelationshipSystem 派生
+ * - 行动不得直接写 trust/debt/grievance（必须走 relationEffect → deriveRelationship）
+ * - 第一版 100% 完成，无骰子
+ */
+
+// 时间辅助：{year,month,day} → 年内第几天（可跨年比较）
+function toDays(t) {
+  return t.year * CFG.time.daysPerYear + (t.month - 1) * CFG.time.daysPerMonth + t.day;
+}
+// 时间辅助：在某时间点上加 N 天，处理月/年进位
+function addDays(time, days) {
+  let d = time.day + days, m = time.month, y = time.year;
+  while (d > CFG.time.daysPerMonth) {
+    d -= CFG.time.daysPerMonth;
+    m++;
+    if (m > CFG.time.monthsPerYear) { m = 1; y++; }
+  }
+  return { year: y, month: m, day: d };
+}
+
+/* ---------- v0.5-B-6：简化轨迹（验证器，非新系统。只追加记录，不参与任何计算/判定） ---------- */
+// 目的：为每个 NPC 留一份"第X天做了什么/学到什么/关系怎么变"的可读轨迹，
+// 使任意一次关键行动都能顺着 Goal→评分→资源→心境→关系→记忆 追溯原因。
+function npcTrace(npcId, kind, detail) {
+  const n = NPCS[npcId];
+  if (!n) return;
+  if (!n.trajectory) n.trajectory = [];
+  n.trajectory.push({
+    day: `${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日`,
+    absDay: toDays(S.world.time),
+    kind, detail
+  });
+}
+// 轨迹 → 可读文本
+function traceText(t) {
+  const d = t.detail || {};
+  if (t.kind === "decision") return `${t.day}：决定 ${actionText({type:d.action})}${d.targetName ? "（目标：" + d.targetName + "）" : ""}｜评分 ${JSON.stringify(d.scores)}`;
+  if (t.kind === "complete") return `${t.day}：完成 ${actionText({type:d.action})} → ${JSON.stringify(d.effects)}`;
+  if (t.kind === "relation") return `${t.day}：与 ${d.targetName} 的关系变化 ${JSON.stringify(d.effect)}`;
+  if (t.kind === "learn") return `${t.day}：从 ${d.fromName} 处得知「${d.text}」`;
+  if (t.kind === "blocked") return `${t.day}：${actionText({type:d.action})}受阻（${d.reason || "条件不满足"}）——未产生任何效果`;
+  if (t.kind === "failed") return `${t.day}：${actionText({type:d.action})}失败（${d.reason || "执行对象不存在"}）——未产生任何效果`;
+  return `${t.day}：${JSON.stringify(d)}`;
+}
+
+// 开始一个行动（调用方决定 type，本模块不决策）
+function startNpcAction(npcId, actionDef) {
+  const n = NPCS[npcId];
+  if (!n) return;
+  const cfg = CFG.npcAction[actionDef.type];
+  if (!cfg) return;
+  const now = { year: S.world.time.year, month: S.world.time.month, day: S.world.time.day };
+  const duration = actionDef.duration || cfg.duration;
+  n.currentAction = {
+    type: actionDef.type,
+    status: "active",
+    targetId: actionDef.targetId || null,
+    locationId: actionDef.locationId || null,
+    startedAt: now,
+    endsAt: addDays(now, duration),
+    data: actionDef.data || {},
+    result: null
+  };
+  LOG.push(`【行动开始】${n.identity.name} 开始${actionText(n.currentAction)}，预计 ${duration} 天后完成（${now.year}年${now.month}月${now.day}日 → ${n.currentAction.endsAt.year}年${n.currentAction.endsAt.month}月${n.currentAction.endsAt.day}日）`);
+}
+
+// 推进时间时调用：检查所有 active 行动是否到期，到期则完成
+function updateNpcActions() {
+  const now = S.world.time;
+  for (const id in NPCS) {
+    const n = NPCS[id];
+    const ca = n.currentAction;
+    if (ca.status !== "active" || !ca.endsAt) continue;
+    // 只比较天数，到达 endsAt 当天即完成
+    if (toDays(now) >= toDays(ca.endsAt)) {
+      completeNpcAction(id);
+    }
+  }
+}
+
+// 完成行动：应用效果 → 写 EventMemory → 重置为 idle
+// 注意：不直接写关系数字，relationEffect 由行动定义声明，经 deriveRelationship 派生
+function completeNpcAction(npcId) {
+  const n = NPCS[npcId];
+  const ca = n.currentAction;
+  if (ca.status !== "active") return;
+  const cfg = CFG.npcAction[ca.type];
+  // v0.5-B-6.1：result.status 显式区分 成功/受阻/失败，禁止把"没做成"记为成功
+  //   success = 效果已发生；blocked = 前置条件不满足（如灵谷不足），效果不发生；
+  //   failed  = 执行对象已不存在（如社交目标缺失），效果不发生。
+  //   blocked / failed 一律不写成功记忆、不产生关系影响——关系只能由真实发生的互动派生。
+  // v0.6-B：改用统一 Result 工厂（与玩家事件共用同一结构），字段语义不变
+  const result = makeActionResult("npcAction", ca.type, { ...S.world.time }, npcId);
+
+  // 应用效果（世界状态变化）
+  const eff = cfg.effect || {};
+  if (eff.cultivation) {
+    n.cultivation.level = Math.min(9, n.cultivation.level + eff.cultivation);
+    result.effects.cultivation = eff.cultivation;
+  }
+  if (eff.lingGu) {
+    n.resources.lingGu += eff.lingGu;
+    result.effects.lingGu = eff.lingGu;
+  }
+  if (eff.mood) {
+    n.mood = clamp(n.mood + eff.mood, 0, 100);
+    result.effects.mood = eff.mood;
+  }
+  if (eff.location) {
+    ca.locationId = eff.location;
+    result.effects.location = eff.location;
+  }
+
+  // 写 EventMemory。社交互动（visit/trade/share_info）涉及双方，记忆双方共有，knownBy=involved
+  const socialTypes = ["visit", "trade", "share_info"];
+  if (socialTypes.includes(ca.type) && ca.targetId && NPCS[ca.targetId]) {
+    const target = NPCS[ca.targetId];
+    if (ca.type === "visit") {
+      // 拜访：双方 familiarity+，产生共有记忆
+      const mem = addEventMemory(
+        `${n.identity.name}拜访了${target.identity.name}`,
+        2, [npcId, ca.targetId], "npc_visit",
+        { familiarity: 5 }
+      );
+      n.memory.eventMemoryIds.push(mem.id);
+      target.memory.eventMemoryIds.push(mem.id);
+      result.memoryIds.push(mem.id);
+      LOG.push(`【拜访】${n.identity.name} 拜访 ${target.identity.name}（双方熟悉度+）`);
+      npcTrace(npcId, "relation", { targetName: target.identity.name, effect: { familiarity: 5 } });
+      npcTrace(ca.targetId, "relation", { targetName: n.identity.name, effect: { familiarity: 5 } });
+    } else if (ca.type === "trade") {
+      // 交易：A 灵谷-3，B 灵谷+3，产生共有记忆（debt+，familiarity+）
+      const amount = 3;
+      if (n.resources.lingGu < amount) {
+        // 资源不足 → blocked：不转移灵谷、不写记忆、不产生关系影响，也不记为"完成"
+        // （修复前：静默跳过却仍按"完成"记一天，等于伪造成功）
+        result.status = "blocked";
+        result.reason = `灵谷不足（需 ${amount}，现有 ${n.resources.lingGu}）`;
+        LOG.push(`【交易受阻】${n.identity.name} 欲向 ${target.identity.name} 购买 ${amount} 灵谷，但${result.reason}，交易未发生`);
+        npcTrace(npcId, "blocked", { action: ca.type, targetName: target.identity.name, reason: result.reason });
+      } else {
+        n.resources.lingGu -= amount;
+        target.resources.lingGu += amount;
+        result.effects.lingGu = -amount;
+        const mem = addEventMemory(
+          `${n.identity.name}向${target.identity.name}购买了${amount}灵谷`,
+          2, [npcId, ca.targetId], "npc_trade",
+          { debt: 3, familiarity: 2 }
+        );
+        n.memory.eventMemoryIds.push(mem.id);
+        target.memory.eventMemoryIds.push(mem.id);
+        result.memoryIds.push(mem.id);
+        LOG.push(`【交易】${n.identity.name} → ${target.identity.name}：${amount}灵谷`);
+        npcTrace(npcId, "relation", { targetName: target.identity.name, effect: { debt: 3, familiarity: 2, lingGu: -amount } });
+        npcTrace(ca.targetId, "relation", { targetName: n.identity.name, effect: { debt: 3, familiarity: 2, lingGu: amount } });
+      }
+    } else if (ca.type === "share_info") {
+      // 传递信息：A 把自己最新的一条记忆告诉 B，B 获得该 memoryId，knownBy 加入 B
+      const shareable = n.memory.eventMemoryIds.slice(-1)[0];
+      if (shareable) {
+        const mem = S.world.memory.eventMemories.find(m => m.id === shareable);
+        if (!target.memory.eventMemoryIds.includes(shareable)) {
+          target.memory.eventMemoryIds.push(shareable);
+        }
+        if (mem && !mem.knownBy.includes(ca.targetId)) {
+          mem.knownBy.push(ca.targetId);
+        }
+        result.effects.sharedMemory = shareable;
+        LOG.push(`【传讯】${n.identity.name} 告诉 ${target.identity.name}：${mem ? mem.text : "(未知)"}`);
+        npcTrace(ca.targetId, "learn", { fromName: n.identity.name, text: mem ? mem.text : "(未知)", memoryId: shareable });
+      }
+    }
+  } else if (socialTypes.includes(ca.type) && ca.targetId) {
+    // 社交行动的目标已不存在 → failed：不写记忆、不产生关系影响，也不记为"完成"
+    result.status = "failed";
+    result.reason = `目标不存在（${ca.targetId}）`;
+    LOG.push(`【行动失败】${n.identity.name} 的${actionText(ca)}未能执行：${result.reason}`);
+    npcTrace(npcId, "failed", { action: ca.type, reason: result.reason });
+  } else {
+    // 非社交行动：写通用记忆（relationEffect 由 data 声明，默认 null）
+    const relationEffect = ca.data.relationEffect || null;
+    const mem = addEventMemory(
+      `${n.identity.name}完成了${actionText(ca)}`,
+      1, [npcId], "npc_action", relationEffect
+    );
+    n.memory.eventMemoryIds.push(mem.id);
+    result.memoryIds.push(mem.id);
+  }
+
+  ca.result = result;
+  // 只有真正成功才记"完成"；blocked / failed 已在各自分支留下受阻/失败记录
+  if (result.status === "success") {
+    LOG.push(`【行动完成】${n.identity.name} 完成${actionText(ca)}，效果：${JSON.stringify(result.effects)}`);
+    npcTrace(npcId, "complete", { action: ca.type, targetName: ca.targetId && NPCS[ca.targetId] ? NPCS[ca.targetId].identity.name : null, effects: result.effects });
+  }
+
+  // 重置为 idle，保留 result 供面板展示
+  n.currentAction = {
+    type: "idle", status: "idle", targetId: null,
+    locationId: ca.locationId, startedAt: null, endsAt: null, data: {}, result: result
+  };
+}
+
+/* ================= v0.5-B-3 新增：Goal/Action 选择（NPC 的"大脑"，只决策不执行） ================= */
+/* 职责边界：
+ * - 只决定"做什么"，不执行。执行由 startNpcAction（B-2）负责
+ * - 只有 startNpcAction 真正修改 CurrentAction；本模块所有函数只读
+ * - 评分 = 目标权重 + 人格倾向 + 资源需求 + 心境倾向 + 关系倾向 - 最近同行动惩罚
+ * - 确定性评分，无骰子（B-3 不加随机）
+ * - Goal 与 Action 分离：Goal 是"想达成什么"，Action 是"具体做什么"
+ */
+
+// 获取 NPC 所有目标（primary + secondary 合并）
+function getNpcGoals(n) {
+  const g = n.goals || {};
+  const list = [];
+  if (g.primary) list.push(g.primary);
+  if (g.secondary) list.push(...g.secondary);
+  return list;
+}
+
+// 生成可用行动候选（当前版本：所有已定义的行动类型）
+function getCandidateActions(npcId) {
+  return Object.keys(CFG.npcAction);
+}
+
+// 过滤不满足条件的行动（B-3 第一版无硬门控，条件通过评分倾向表达）
+function canStartNpcAction(npcId, actionType) {
+  return !!CFG.npcAction[actionType];
+}
+
+// 计算单个行动的评分（只读 NPC 状态，不写）
+// v0.5-B-5：社交行动（visit/trade/share_info）需传 targetId，评分考虑与目标的关系
+// v0.5-B-6：拆出"分项明细"版本，供可解释性追溯；总分与旧版逐步相加完全一致。
+function scoreNpcActionParts(npcId, actionType, targetId) {
+  const n = NPCS[npcId];
+  if (!n) return { total: -Infinity };
+  const SEL = CFG.npcSelection;
+  const goals = getNpcGoals(n);
+  const goalType = SEL.actionGoalMap[actionType];
+  const socialTypes = ["visit", "trade", "share_info"];
+
+  // 社交行动必须有目标 NPC
+  if (socialTypes.includes(actionType) && !targetId) return { total: -Infinity };
+
+  const parts = { goal:0, personality:0, mood:0, resource:0, relation:0, penalty:0 };
+
+  // 1. 目标权重：该行动服务的目标的 priority 之和
+  goals.forEach(g => { if (g.type === goalType) parts.goal += g.priority; });
+
+  // 2. 人格倾向（只读 personality，改评分不强制）
+  const pWeights = SEL.personality[actionType] || {};
+  for (const axis in pWeights) {
+    parts.personality += (n.personality[axis] || 0) * pWeights[axis];
+  }
+
+  // 3. 心境倾向（mood-50 为差，权重可正可负）
+  const moodW = SEL.mood[actionType] || 0;
+  parts.mood += (n.mood - 50) * moodW;
+
+  // 4. 资源需求（灵谷不足时采集加分）
+  if (actionType === "gather") {
+    const deficit = Math.max(0, SEL.lingGuThreshold - n.resources.lingGu);
+    parts.resource += deficit * SEL.gatherResourceBonus;
+  }
+
+  // 5. 关系倾向
+  if (actionType === "visit") {
+    // 与玩家关系：信任越高越愿拜访玩家（向后兼容）
+    const pRel = n.relationships.player || { trust:0 };
+    parts.relation += pRel.trust * SEL.visitTrustWeight;
+  }
+  // v0.5-B-5：NPC-NPC 社交行动的目标关系加成
+  if (socialTypes.includes(actionType) && targetId) {
+    const tRel = n.relationships[targetId] || { trust:0, familiarity:0, debt:0 };
+    parts.relation += tRel.familiarity * SEL.socialFamiliarityW;   // 越熟越愿社交
+    if (actionType === "trade") {
+      parts.relation += tRel.debt * SEL.tradeDebtW;                // 欠债的人更愿交易
+    }
+    if (actionType === "share_info") {
+      parts.relation += tRel.trust * SEL.shareInfoTrustW;          // 只对信任的人传讯
+      // 没有可分享的记忆时重罚
+      if (n.memory.eventMemoryIds.length === 0) parts.relation -= 100;
+    }
+  }
+
+  // 6. 最近同行动惩罚（避免死循环）
+  const lastType = n.currentAction.result && n.currentAction.result.type;
+  if (lastType === actionType) parts.penalty -= SEL.recentActionPenalty;
+
+  parts.total = r1(parts.goal + parts.personality + parts.mood + parts.resource + parts.relation + parts.penalty);
+  return parts;
+}
+
+// 计算单个行动的评分（只读 NPC 状态，不写）
+function scoreNpcAction(npcId, actionType, targetId) {
+  return scoreNpcActionParts(npcId, actionType, targetId).total;
+}
+
+// 选择行动：候选 → 过滤 → 评分 → 最高分 → startNpcAction
+// 只有 status==="idle" 时才选择；不修改 CurrentAction，只调用 startNpcAction
+// v0.5-B-5：社交行动遍历所有其他 NPC 作为目标，选 (action, target) 最高分组合
+function chooseNpcAction(npcId) {
+  const n = NPCS[npcId];
+  if (!n || n.currentAction.status !== "idle") return null;
+  const candidates = getCandidateActions(npcId).filter(a => canStartNpcAction(npcId, a));
+  if (candidates.length === 0) return null;
+  const socialTypes = ["visit", "trade", "share_info"];
+  const otherIds = Object.keys(NPCS).filter(id => id !== npcId);
+
+  let best = candidates[0], bestScore = -Infinity, bestTarget = null;
+  const scores = {};
+  for (const a of candidates) {
+    if (socialTypes.includes(a)) {
+      // 遍历所有其他 NPC 作为目标
+      let bestTS = -Infinity, bestT = null;
+      for (const tid of otherIds) {
+        const s = scoreNpcAction(npcId, a, tid);
+        if (s > bestTS) { bestTS = s; bestT = tid; }
+      }
+      scores[a] = bestTS;
+      if (bestTS > bestScore) { bestScore = bestTS; best = a; bestTarget = bestT; }
+    } else {
+      const s = scoreNpcAction(npcId, a);
+      scores[a] = s;
+      if (s > bestScore) { bestScore = s; best = a; bestTarget = null; }
+    }
+  }
+  LOG.push(`【决策】${n.identity.name} 选择 ${actionText({type:best})}${bestTarget?("(目标:"+NPCS[bestTarget].identity.name+")"):""}（评分：${JSON.stringify(scores)}）`);
+
+  // v0.5-B-6：固化本次决策的可解释快照（只读记录，供 explainAction 追溯）
+  n.lastDecision = {
+    day: `${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日`,
+    action: best, targetId: bestTarget,
+    targetName: bestTarget ? NPCS[bestTarget].identity.name : null,
+    scores, parts: scoreNpcActionParts(npcId, best, bestTarget),
+    mood: r1(n.mood), lingGu: n.resources.lingGu, cultivation: n.cultivation.level,
+    memoryCount: n.memory.eventMemoryIds.length,
+    lastAction: n.currentAction.result && n.currentAction.result.type,
+    goals: getNpcGoals(n).map(g => ({ type: g.type, priority: g.priority })),
+    relations: Object.keys(n.relationships).filter(k => k !== "player")
+      .map(k => ({ who: NPCS[k] ? NPCS[k].identity.name : k, ...n.relationships[k] }))
+      .filter(r => r.trust || r.familiarity || r.debt || r.grievance)
+  };
+  npcTrace(npcId, "decision", { action: best, targetName: n.lastDecision.targetName, scores });
+
+  startNpcAction(npcId, { type: best, targetId: bestTarget });
+  return best;
+}
+
+// v0.5-B-6：把最近一次决策还原成可读的因果链
+// Goal → Action 评分明细 → 当时资源/心境/修为 → 关系 → 记忆来源
+function explainAction(npcId) {
+  const n = NPCS[npcId];
+  const L = [];
+  if (!n) return "无此 NPC";
+  L.push(`【可解释性追溯】${n.identity.name}`);
+  const d = n.lastDecision;
+  if (!d) { L.push("（尚无决策记录）"); return L.join("\n"); }
+  L.push(`最近决策：${d.day} → ${actionText({type:d.action})}${d.targetName ? "（目标：" + d.targetName + "）" : ""}`);
+  L.push(`① Goal（想达成什么）：` + d.goals.map(g => `${g.type}(priority=${g.priority})`).join("、"));
+  L.push(`② Action 评分（分数从哪来）：`);
+  const p = d.parts;
+  L.push(`   ${r1(p.goal)}(目标) + ${r1(p.personality)}(人格) + ${r1(p.mood)}(心境) + ${r1(p.resource)}(资源) + ${r1(p.relation)}(关系) - ${Math.abs(r1(p.penalty))}(重复惩罚) = ${p.total}`);
+  L.push(`   各行动总分：` + Object.entries(d.scores).map(([k, v]) => `${k}=${v}`).join("  "));
+  L.push(`③ 当时状态（为什么是这个分数）：`);
+  L.push(`   心境${d.mood} ｜ 灵谷${d.lingGu} ｜ 修为${d.cultivation}层 ｜ 已有记忆${d.memoryCount}条 ｜ 上一行动：${d.lastAction ? actionText({type:d.lastAction}) : "无"}`);
+  if (d.relations.length) d.relations.forEach(r => L.push(`   与${r.who}：信任${r1(r.trust)} 熟悉${r1(r.familiarity)} 欠情${r1(r.debt)} 怨恨${r1(r.grievance)}`));
+  L.push(`④ 记忆来源（关系从哪来）：`);
+  const relMems = n.memory.eventMemoryIds.map(getMemById).filter(m => m && m.relationEffect);
+  if (!relMems.length) L.push("   （无带关系语义的记忆）");
+  else relMems.slice(-4).forEach(m => L.push(`   「${m.text}」→ ${JSON.stringify(m.relationEffect)}`));
+  return L.join("\n");
+}
+
+// 批量决策：为所有 idle 的 NPC 选择下一步行动（B-4 WorldTick 的雏形）
+function decideNpcActions() {
+  for (const id in NPCS) {
+    if (NPCS[id].currentAction.status === "idle") {
+      chooseNpcAction(id);
+    }
+  }
+}
+
+/* ============================================================================
+ * v0.5-B-6：世界模拟压力测试（验证器）
+ * 定位：只"观察"已有模块组合后的长期表现，不新增任何游戏系统。
+ *   - 不新增人格/关系/评分/记忆/反应逻辑
+ *   - 不新增经济/政治/战斗/情感/随机人格
+ *   - 只读 + 统计 + 输出可解释轨迹
+ * ========================================================================== */
+
+// 每个 NPC 的行动完成计数（由轨迹派生）
+function b6ActionCounts(n) {
+  const c = {};
+  n.trajectory.forEach(t => { if (t.kind === "complete") c[t.detail.action] = (c[t.detail.action] || 0) + 1; });
+  return c;
+}
+function b6Stats() {
+  return Object.keys(NPCS).map(id => {
+    const n = NPCS[id];
+    const counts = b6ActionCounts(n);
+    // 空转行动：完成了但没有任何世界效果——B-6 观察项（B-6.1 修复后，受阻交易不再混入此项）
+    const noop = n.trajectory.filter(t => t.kind === "complete" && t.detail.effects
+      && Object.keys(t.detail.effects).length === 0
+      && ["gather", "cultivate", "trade", "share_info"].includes(t.detail.action)).length;
+    // v0.5-B-6.1：受阻/失败计数（不产生效果、不写记忆的那部分行动）
+    const blocked = n.trajectory.filter(t => t.kind === "blocked").length;
+    const failed = n.trajectory.filter(t => t.kind === "failed").length;
+    return { id, name: n.identity.name, level: n.cultivation.level, lingGu: n.resources.lingGu,
+             mood: r1(n.mood), memory: n.memory.eventMemoryIds.length, counts, noop, blocked, failed,
+             actionCount: Object.values(counts).reduce((a, b) => a + b, 0),
+             current: n.currentAction.status === "active" ? actionText(n.currentAction) : "闲置",
+             currentStatus: n.currentAction.status };
+  });
+}
+// 主导行动（次数最多）——用于判断轨迹是否同质化
+function b6Dominant(stats) {
+  const out = {};
+  (stats || b6Stats()).forEach(s => {
+    let best = "(无)", bc = 0;
+    for (const k in s.counts) if (s.counts[k] > bc) { bc = s.counts[k]; best = k; }
+    out[s.name] = bc ? `${actionText({ type: best })}×${bc}` : "(无)";
+  });
+  return out;
+}
+// 信息传播广度：是否有事件"无边界"地传到所有 NPC
+function b6Propagation() {
+  const sizes = S.world.memory.eventMemories.map(m => m.knownBy.length);
+  const npcCount = Object.keys(NPCS).length;
+  const dist = {};
+  sizes.forEach(s => dist[s] = (dist[s] || 0) + 1);
+  return {
+    total: sizes.length, npcCount,
+    maxKnown: sizes.length ? Math.max(...sizes) : 0,
+    broadcast: sizes.filter(s => s >= npcCount).length,   // 被全部 NPC 知道的事件数
+    avgKnown: sizes.length ? r1(sizes.reduce((a, b) => a + b, 0) / sizes.length) : 0,
+    dist
+  };
+}
+// 归一化快照（不含时间戳 id，便于逐天/批量对比）
+function b6Snapshot() {
+  const npcs = {};
+  for (const id in NPCS) {
+    const n = NPCS[id];
+    npcs[id] = {
+      level: n.cultivation.level, mood: r1(n.mood), lingGu: n.resources.lingGu,
+      mem: n.memory.eventMemoryIds.length,
+      rel: Object.keys(n.relationships).sort().map(k => [k, r1(n.relationships[k].trust), r1(n.relationships[k].familiarity), r1(n.relationships[k].debt), r1(n.relationships[k].grievance)]),
+      action: n.currentAction.type, status: n.currentAction.status,
+      ends: n.currentAction.endsAt ? toDays(n.currentAction.endsAt) : null,
+      // 轨迹归一化：sharedMemory 只比较"分享了"这一事实（其 id 含 Date.now() 时间戳，属元数据而非世界状态）
+      traj: n.trajectory.map(t => {
+        const d = t.detail || {};
+        let sig = d.effects || d.scores || d.effect || d.text || d.reason || "";
+        if (d.effects && d.effects.sharedMemory) sig = Object.assign({}, d.effects, { sharedMemory: true });
+        return `${t.absDay}|${t.kind}|${d.action || ""}|${JSON.stringify(sig)}`;
+      })
+    };
+  }
+  return { time: `${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日`,
+           memTotal: S.world.memory.eventMemories.length, playerStep: S.step, npcs };
+}
+// 批量推进 ≡ 逐天推进
+function b6BatchTest(days) {
+  reset(); advanceTime(days);               const A = b6Snapshot();
+  reset(); for (let i = 0; i < days; i++) advanceTime(1); const B = b6Snapshot();
+  return { days, identical: JSON.stringify(A) === JSON.stringify(B), A, B };
+}
+/* v0.5-B-6.1：交易执行语义针对性回归（验证器，只读，不新增游戏系统）
+ * 目的：确认"资源不足"不会被伪造成成功——不转移灵谷、不写记忆、不产生关系影响。
+ * 隔离手法：直接驱动 Execution 单元（startNpcAction → completeNpcAction），
+ *           再显式调用 deriveRelationship 检查关系层，避免 worldTick 中其他 NPC 的噪声。 */
+function b6TradeRegression() {
+  const out = [];
+  const A = "sun7", B = "liqing";
+  const relAB = () => JSON.stringify(NPCS[A].relationships[B] || null);
+  const tradeMemCount = () => S.world.memory.eventMemories.filter(m =>
+    m.type === "npc_trade" && m.involved.includes(A) && m.involved.includes(B)).length;
+  const trajKinds = () => NPCS[A].trajectory.map(t => t.kind);
+
+  // ---------- 场景1：灵谷不足 → blocked ----------
+  reset();
+  NPCS[A].resources.lingGu = 0;
+  deriveRelationship(NPCS[A], B); deriveRelationship(NPCS[B], A);   // 建立关系基线
+  const b1 = {
+    ga: NPCS[A].resources.lingGu, gb: NPCS[B].resources.lingGu,
+    memTotal: S.world.memory.eventMemories.length, tradeMem: tradeMemCount(),
+    memA: NPCS[A].memory.eventMemoryIds.length, memB: NPCS[B].memory.eventMemoryIds.length,
+    relAB: relAB()
+  };
+  startNpcAction(A, { type: "trade", targetId: B });
+  completeNpcAction(A);
+  const r1st = NPCS[A].currentAction.result;
+  deriveRelationship(NPCS[A], B);   // 关系层即使重算，也不应发生变化
+  const a1 = {
+    ga: NPCS[A].resources.lingGu, gb: NPCS[B].resources.lingGu,
+    memTotal: S.world.memory.eventMemories.length, tradeMem: tradeMemCount(),
+    memA: NPCS[A].memory.eventMemoryIds.length, memB: NPCS[B].memory.eventMemoryIds.length,
+    relAB: relAB()
+  };
+  out.push({ name: "①资源不足 → result.status = blocked", pass: r1st.status === "blocked", note: `reason=${r1st.reason || "-"}` });
+  out.push({ name: "②blocked 不转移灵谷、无任何 effects",
+    pass: a1.ga === b1.ga && a1.gb === b1.gb && Object.keys(r1st.effects).length === 0,
+    note: `A ${b1.ga}→${a1.ga}，B ${b1.gb}→${a1.gb}，effects=${JSON.stringify(r1st.effects)}` });
+  out.push({ name: "③blocked 不写任何记忆（全局/双方/npc_trade 均不变）",
+    pass: a1.memTotal === b1.memTotal && a1.memA === b1.memA && a1.memB === b1.memB && a1.tradeMem === b1.tradeMem,
+    note: `全局记忆 ${b1.memTotal}→${a1.memTotal}，npc_trade 记忆 ${b1.tradeMem}→${a1.tradeMem}，A ${b1.memA}→${a1.memA}，B ${b1.memB}→${a1.memB}` });
+  out.push({ name: "④blocked 不产生关系影响", pass: a1.relAB === b1.relAB, note: `A→B 关系：${b1.relAB}` });
+  out.push({ name: "⑤blocked 不记为 complete，只留 blocked 轨迹",
+    pass: trajKinds().includes("blocked") && !trajKinds().includes("complete"),
+    note: `轨迹类型：${trajKinds().join(" / ") || "(空)"}` });
+  out.push({ name: "⑥blocked 仍保留 result.type（反重复惩罚语义不变）", pass: r1st.type === "trade", note: `result.type=${r1st.type}` });
+
+  // ---------- 场景2：灵谷充足 → success（对照组）----------
+  reset();
+  NPCS[A].resources.lingGu = 10;
+  deriveRelationship(NPCS[A], B);
+  const b2 = { ga: NPCS[A].resources.lingGu, gb: NPCS[B].resources.lingGu,
+               memTotal: S.world.memory.eventMemories.length, tradeMem: tradeMemCount(),
+               relFam: (NPCS[A].relationships[B] || { familiarity: 0 }).familiarity };
+  startNpcAction(A, { type: "trade", targetId: B });
+  completeNpcAction(A);
+  const r2nd = NPCS[A].currentAction.result;
+  deriveRelationship(NPCS[A], B);
+  const a2 = { ga: NPCS[A].resources.lingGu, gb: NPCS[B].resources.lingGu,
+               memTotal: S.world.memory.eventMemories.length, tradeMem: tradeMemCount(),
+               relFam: (NPCS[A].relationships[B] || { familiarity: 0 }).familiarity };
+  out.push({ name: "⑦资源充足 → result.status = success", pass: r2nd.status === "success", note: `effects=${JSON.stringify(r2nd.effects)}` });
+  out.push({ name: "⑧success 正常转移灵谷（±3）", pass: a2.ga === b2.ga - 3 && a2.gb === b2.gb + 3,
+    note: `A ${b2.ga}→${a2.ga}，B ${b2.gb}→${a2.gb}` });
+  out.push({ name: "⑨success 写入共有记忆", pass: a2.memTotal === b2.memTotal + 1 && a2.tradeMem === b2.tradeMem + 1,
+    note: `全局记忆 ${b2.memTotal}→${a2.memTotal}，npc_trade 记忆 ${b2.tradeMem}→${a2.tradeMem}` });
+  out.push({ name: "⑩success 关系确实被派生（familiarity 上升）", pass: a2.relFam > b2.relFam,
+    note: `A→B 熟悉度 ${r1(b2.relFam)}→${r1(a2.relFam)}` });
+
+  return { checks: out, allPass: out.every(c => c.pass) };
+}
+// 压力测试：全新世界 → 推进 N 天（全程无玩家参与）
+function b6Run(days) {
+  reset();
+  const before = b6Snapshot();
+  advanceTime(days);
+  return { days, before, after: b6Snapshot(), stats: b6Stats(), dominant: b6Dominant(), prop: b6Propagation() };
+}
+// 5 项验证（可解释性/等价性/回归单独做）
+function b6Verify(days) {
+  let trade, run, err = null;
+  // 先跑交易语义回归（会 reset 世界），再跑长时模拟，保证最终世界状态留给面板展示
+  try { trade = b6TradeRegression(); run = b6Run(days); } catch (e) { err = String(e); }
+  if (err) return { days, crash: err, checks: [{ name: "①长时间推进不崩", pass: false, note: err }] };
+  const st = run.stats, prop = run.prop;
+  const checks = [];
+  checks.push({ name: "①长时间推进不崩", pass: true, note: `推进 ${days} 天，世界时间 ${run.after.time}` });
+  checks.push({ name: "②NPC 能持续行动", pass: st.every(s => s.actionCount > 0),
+    note: `完成行动总数 ${st.reduce((a, s) => a + s.actionCount, 0)}，最少者 ${Math.min(...st.map(s => s.actionCount))}` });
+  const domSet = new Set(Object.values(run.dominant));
+  checks.push({ name: "③NPC 形成差异轨迹", pass: domSet.size >= 3,
+    note: `${domSet.size} 种主导行动：${[...domSet].join("、")}` });
+  checks.push({ name: "④记忆持续积累", pass: run.after.memTotal > 0 && st.every(s => s.memory > 0),
+    note: `全局记忆 ${run.after.memTotal} 条，人均 ${r1(st.reduce((a, s) => a + s.memory, 0) / st.length)} 条` });
+  const relNonZero = Object.values(run.after.npcs).some(n => n.rel.some(r => r[1] || r[2] || r[3] || r[4]));
+  checks.push({ name: "⑤关系持续变化", pass: relNonZero, note: relNonZero ? "存在非零 NPC-NPC 关系" : "关系全为零" });
+  checks.push({ name: "⑥信息传播不爆炸", pass: prop.broadcast === 0,
+    note: `单事件最大知情数 ${prop.maxKnown}/${prop.npcCount}，被全部知晓的事件 ${prop.broadcast} 个` });
+  checks.push({ name: "⑦玩家缺席世界照常运转", pass: run.after.playerStep === 0 && st.some(s => s.actionCount > 0),
+    note: `玩家未做任何选择（step=${run.after.playerStep}），世界仍产生 ${run.after.memTotal} 条记忆` });
+  const expl = explainAction(st[0].id);
+  checks.push({ name: "⑧关键行动可追溯", pass: expl.indexOf("评分") > 0,
+    note: "explainAction 能还原 Goal→评分→资源→心境→关系→记忆" });
+  // v0.5-B-6.1：交易执行语义针对性回归
+  checks.push({ name: "⑨交易执行语义（blocked/failed 不伪造成功）", pass: trade.allPass,
+    note: `${trade.checks.filter(c => c.pass).length}/${trade.checks.length} 项针对性回归通过（不转移灵谷/不写记忆/不产生关系影响）` });
+  return { days, run, checks, allPass: checks.every(c => c.pass) };
+}
+// 渲染
+function b6TableHtml(stats, dominant) {
+  const rows = stats.map(s => `<tr><td>${s.name}</td><td>${s.level}层</td><td>${s.lingGu}</td><td>${s.mood}</td><td>${s.memory}</td>
+    <td>${Object.entries(s.counts).map(([k, v]) => `${actionText({ type: k })}×${v}`).join(" ") || "—"}</td>
+    <td>${dominant[s.name]}</td><td style="color:${s.noop > s.actionCount * 0.5 ? "#c98a8a" : "#b8b2a2"}">${s.noop}/${s.blocked}/${s.actionCount}</td><td>${s.current}</td></tr>`).join("");
+  return `<table><tr><th>NPC</th><th>修为</th><th>灵谷</th><th>心境</th><th>记忆</th><th>行动分布</th><th>主导行动</th><th>空转/受阻/总</th><th>当前</th></tr>${rows}</table>`;
+}
+function b6CheckHtml(checks) {
+  return checks.map(c => `<div style="color:${c.pass ? "#8ab88a" : "#c98a8a"}">${c.pass ? "✅" : "❌"} ${c.name} —— ${c.note}</div>`).join("");
+}
+function b6ShowNpc(npcId) {
+  const n = NPCS[npcId];
+  if (!n) {
+    document.getElementById("b6-trace").textContent = "（未选择 NPC）";
+    document.getElementById("b6-explain").textContent = "";
+    return;
+  }
+  document.getElementById("b6-trace").textContent =
+    (n.trajectory.map(traceText).join("\n")) || "（暂无轨迹）";
+  document.getElementById("b6-explain").textContent = explainAction(npcId);
+}
+function b6Panel(days) {
+  let v;
+  try { v = b6Verify(days); }
+  catch (e) { document.getElementById("b6-out").innerHTML = `<div style="color:#c98a8a">运行异常：${e}</div>`; return; }
+  if (v.crash) { document.getElementById("b6-out").innerHTML = `<div style="color:#c98a8a">${v.crash}</div>`; return; }
+  const prop = v.run.prop;
+  document.getElementById("b6-summary").innerHTML =
+    `模拟 ${days} 天 → ${v.run.after.time} ｜ NPC ${prop.npcCount} 个 ｜ 全局记忆 ${prop.total} 条 ｜ 单事件最大知情 ${prop.maxKnown}/${prop.npcCount} ｜ 全员知晓事件 ${prop.broadcast} 个`;
+  document.getElementById("b6-out").innerHTML =
+    `<div style="font-size:13px;line-height:1.9;margin-bottom:10px">${b6CheckHtml(v.checks)}</div>` +
+    b6TableHtml(v.run.stats, v.run.dominant);
+  const ids = Object.keys(NPCS);
+  const sel = document.getElementById("b6-select");
+  sel.innerHTML = ids.map(id => `<option value="${id}">${NPCS[id].identity.name}</option>`).join("");
+  sel.value = ids[0];
+  sel.onchange = () => b6ShowNpc(sel.value);
+  b6ShowNpc(ids[0]);
+  renderState(); renderNPC();
+}
+// v0.5-B-6.1：交易执行语义针对性回归面板（只读验证，不新增游戏系统）
+function b6TradePanel() {
+  const r = b6TradeRegression();
+  document.getElementById("b6-summary").innerHTML =
+    `交易执行语义针对性回归：${r.allPass ? "✅ 全部通过" : "❌ 存在失败项"}（${r.checks.filter(c => c.pass).length}/${r.checks.length}）`;
+  document.getElementById("b6-out").innerHTML =
+    `<div style="font-size:13px;line-height:1.9">${b6CheckHtml(r.checks)}</div>` +
+    `<div style="font-size:12px;color:#9a9484;margin-top:8px">说明：直接驱动 Execution 单元（startNpcAction → completeNpcAction），再显式调用 deriveRelationship 检查关系层，避免其他 NPC 噪声。<br>blocked / failed 不转移资源、不写记忆、不产生关系影响，只保留 result.type 以维持"反重复惩罚"语义。<br>该回归会在独立的新世界中进行（会重置当前世界），如需查看长期轨迹请重新点击"模拟 N 天"。</div>`;
+  // 回归重置了世界，同步刷新下方轨迹区，避免残留旧选项
+  const ids = Object.keys(NPCS);
+  const sel = document.getElementById("b6-select");
+  sel.innerHTML = ids.map(id => `<option value="${id}">${NPCS[id].identity.name}</option>`).join("");
+  sel.value = ids[0];
+  sel.onchange = () => b6ShowNpc(sel.value);
+  b6ShowNpc(ids[0]);
+  renderState(); renderNPC();
+}
+function b6BatchPanel(days) {
+  const r = b6BatchTest(days);
+  document.getElementById("b6-summary").innerHTML = `批量≡逐天 校验（${days} 天）：${r.identical ? "✅ 完全一致" : "❌ 存在差异"}`;
+  document.getElementById("b6-out").innerHTML =
+    `<div style="font-size:12px;color:#9a9484">比较项：NPC 修为/心境/灵谷/记忆数/全部关系/当前行动/完整轨迹 ｜ 世界时间 ｜ 全局记忆总数</div>` +
+    (r.identical ? "" : `<details><summary>差异详情</summary><pre style="font-size:11px;white-space:pre-wrap">A=${JSON.stringify(r.A).slice(0, 3000)}\n\nB=${JSON.stringify(r.B).slice(0, 3000)}</pre></details>`);
+}
+
+/* ================= v0.6-B：正式事件数据系统（EventData） =================
+ * 【唯一目标】以后新增一个事件，只写数据，不改核心逻辑。
+ *
+ *   事件数据 → 归一化 → 统一 Result → 玩家 / 世界状态 → Memory / Relationship
+ *
+ * EventData
+ * {
+ *   id:        string                    事件唯一 id（稳定，供存档 / 调试 / 追溯）
+ *   title:     string
+ *   text:      string | () => string     正文（只读 S.player.*，禁止写入）
+ *   npc:       string | null             关联 NPC；选项未写 memory.target 时的默认目标
+ *   condition: () => boolean | 缺省       事件是否进入本轮流程
+ *   check:     CheckSpec | null          该事件使用的判定定义（选项可覆盖）
+ *   options:   OptionData[]
+ * }
+ * CheckSpec = { dice:"d20", dc:13, ability:"genGu", label:"根骨判定" }
+ *
+ * OptionData
+ * {
+ *   id:        string                    选项唯一 id
+ *   text:      string
+ *   tag:       string                    展示用标签
+ *   condition: () => boolean | 缺省       前置条件；false → 该选项 blocked（效果完全不发生）
+ *   ctx / ctxFn:                          情境因子（供人格证据计算；ctxFn 用于需读当前状态的场合）
+ *   check:     true | { success?, fail?, dice?, dc?, ability?, label? } | { type }
+ *                                         true = 使用事件级 check；对象 = 覆盖（success/fail 为判定后叙述）
+ *                                         { type:"breakthrough" } = 命名复合判定（v0.6-D，从 CHECKS 注册表取）
+ *   effects:   Effect[]                  共有效果（无论成败都执行；人格证据走这里）
+ *   effectsOnSuccess: Effect[]           v0.6-D：仅判定成功执行（如 realm 跃迁）
+ *   effectsOnFail:    Effect[]           v0.6-D：仅判定失败执行（如突破失败心境打击）
+ *   memory:    MemorySpec | null         一条共有记忆（玩家 + target NPC）
+ * }
+ *
+ * Effect（声明式；新增效果种类只需在 applyEventEffect 加一个 case，事件数据不动）
+ *   { kind:"evidence", axis, dir, w }    人格证据（唯一会触达人格核心的效果）
+ *   { kind:"flag",     key, value }      玩家行为标记
+ *   { kind:"mood",     delta }           玩家心境
+ *   { kind:"resource", key, delta }      玩家资源，delta<0 为消耗（v0.6-C 启用）
+ *   { kind:"item",     id,  delta }      玩家物品，delta<0 为消耗（v0.6-C 新增）
+ *   { kind:"location", id }              玩家移动到某地点（v0.6-C 新增，id 须在 LOCATIONS 中）
+ *   { kind:"cultivation", delta }        修为增长（v0.6-D）；当前境界圆满时正增量 → blocked
+ *   { kind:"realm", id }                 境界跃迁（v0.6-D）；只允许 REALMS.next，否则 blocked
+ *
+ * 【Core Rule】整条选项原子生效（v0.6-C 建立 · v0.6-D 扩至三组效果）：
+ *   任一效果预检不可行（消耗不足 / 修为圆满 / 非法跃迁 / 未知地点）→ 整条 status=blocked，
+ *   先做全量预检再应用，绝不留下半途副作用。
+ *
+ * MemorySpec
+ *   { target?, text, importance, relationEffect?, playerRelationEffect? }
+ *   relationEffect       = 记忆持有者（默认 target NPC）对玩家的感受
+ *   playerRelationEffect = 玩家对该 NPC 的感受；缺省只继承对称的 familiarity
+ *
+ * 【Core Rule】relationEffect 归属 memory，不做独立顶层字段：
+ *   关系只能由记忆派生（v0.5 冻结的 RelationshipSystem）。独立成顶层字段会允许
+ *   "有关系效果却无记忆"的状态，直接破坏这条铁律。
+ * 【Core Rule】trust / debt / grievance 视角绑定，不自动镜像：
+ *   "孙七信任你" ≠ "你信任孙七"；只有 familiarity 天然对称。
+ * 【Core Rule】判定失败 ≠ 行为不存在（v0.4）：
+ *   check 未通过时 Result.status = failed，但人格证据照旧写入 —— 选择已经发生。
+ */
+
+/* ---------- 判定解析：选项级 true 表示"使用事件级 check" ----------
+ * v0.6-D：check 支持两种形态：
+ *   1) 骰点判定 { dice, dc, ability?, label?, success?, fail? }（v0.6-B 既有）
+ *   2) 命名复合判定 { type:"breakthrough" } → 从 CHECKS 注册表取判定函数产出统一 Result
+ *      （四层评分这类"多因子评分"无法用 dice≥dc 表达，但仍是数据引用，不是事件专用代码）
+ */
+const CHECKS = {
+  // 筑基突破判定（v0.6-D）：产出统一 Result；评分公式/阈值沿用 v0.4 冻结值
+  breakthrough: () => attemptBreakthrough()
+};
+function resolveCheck(ev, opt) {
+  const o = opt.check;
+  if (!o) return null;
+  if (o === true) return ev.check ? Object.assign({}, ev.check) : null;
+  if (typeof o === "object") {
+    if (o.type) return { kind: o.type };                 // 命名复合判定
+    return Object.assign({}, ev.check || {}, o);
+  }
+  return null;
+}
+
+/* ---------- 统一 Result：玩家事件与 NPC 行动共用同一语义 ----------
+ * status：success = 效果已发生 ｜ blocked = 前置条件不满足 ｜ failed = 判定未通过 / 执行对象缺失
+ * blocked / failed 一律不写"成功"记忆、不产生关系影响 —— 关系只能由真实发生的互动派生。
+ */
+function makeActionResult(source, type, at, actorId) {
+  return {
+    source,                                   // "event" | "npcAction"
+    actorId: actorId || null,
+    type,                                     // 行动类型 / 事件 id（recentActionPenalty 依赖该字段）
+    optionId: null,                           // 玩家事件=选项 id；NPC 行动=null（保持结构统一）
+    status: "success",
+    reason: null,
+    check: null,                              // 判定明细（仅玩家事件使用）
+    tier: null,                               // v0.6-D：复合判定的细分结果档（如突破 clear / flaw）
+    score: null,                              // v0.6-D：复合判定总分（如突破四层评分）
+    effects: {},
+    memoryIds: [],
+    at: at || Object.assign({}, S.world.time)
+  };
+}
+
+/* ---------- 记忆写入：玩家 + 目标 NPC 共有（双方各自记引用） ---------- */
+function writeEventMemory(ev, spec) {
+  const targetId = spec.target || ev.npc || null;
+  const involved = targetId ? ["player", targetId] : ["player"];
+  // 玩家视角的关系语义：数据显式声明优先；否则只继承对称的 familiarity
+  const selfEff = spec.playerRelationEffect
+    || (spec.relationEffect && spec.relationEffect.familiarity ? { familiarity: spec.relationEffect.familiarity } : null);
+  const mem = addEventMemory(
+    spec.text, spec.importance || 1, involved,
+    spec.type || "npc_player", spec.relationEffect || null, null, selfEff
+  );
+  // 玩家侧记忆引用（0.6-A 已建好的结构，0.6-B 正式启用；只写状态，不参与任何判定）
+  if (!S.player.memory.eventMemoryIds.includes(mem.id)) S.player.memory.eventMemoryIds.push(mem.id);
+  const n = targetId ? NPCS[targetId] : null;
+  if (n) {
+    n.memory.eventMemoryIds.push(mem.id);
+    deriveRelationship(n, "player");                                  // NPC 侧：对方如何看待玩家
+    deriveRelationship(S.player, targetId, "playerRelationEffect");    // 玩家侧：玩家如何看待对方
+  }
+  return mem.id;
+}
+
+/* ---------- 效果分派器：声明式效果 → 世界状态变化 ----------
+ * env = { dry, resources, items, cultLevel, realmId }
+ *   dry=true  → 只做可行性预检（写在影子账本上，不改真实世界），返回阻塞原因字符串
+ *   dry=false → 真正修改玩家状态，并把变化记入 res.effects
+ * 返回：undefined = 该效果可执行；字符串 = 无法执行的原因（由执行器判定 blocked）
+ * 会返回原因：resource/item 负增量不足；cultivation 已达当前境界圆满（v0.6-D 封顶策略=阻止增长）；
+ *            realm 目标不是当前境界的下一境；location 引用未登记 id。
+ */
+function applyEventEffect(eff, ctx, label, weak, res, env) {
+  const dry = env.dry;
+  switch (eff.kind) {
+    case "evidence":
+      if (dry) return;
+      applyEvidence(eff.axis, eff.dir, eff.w, ctx, label, weak);
+      res.effects[eff.axis] = r1((res.effects[eff.axis] || 0) + eff.dir * eff.w);
+      return;
+    case "flag":
+      if (dry) return;
+      S.player.flags[eff.key] = eff.value;
+      res.effects[eff.key] = eff.value;
+      return;
+    case "mood":
+      if (dry) return;
+      S.player.mood = clamp(r1(S.player.mood + eff.delta), 0, 100);
+      res.effects.mood = r1((res.effects.mood || 0) + eff.delta);
+      return;
+    case "resource": {
+      const cur = env.resources[eff.key] || 0, next = cur + eff.delta;
+      if (next < 0) return `${resName(eff.key)}不足（需 ${-eff.delta}，现有 ${cur}）`;
+      env.resources[eff.key] = next;   // 真实模式 env.resources 即 S.player.resources
+      if (!dry) res.effects[eff.key] = (res.effects[eff.key] || 0) + eff.delta;
+      return;
+    }
+    case "item": {
+      const cur = env.items[eff.id] || 0, next = cur + eff.delta;
+      if (next < 0) return `${itemName(eff.id)}不足（需 ${-eff.delta}，现有 ${cur}）`;
+      env.items[eff.id] = next;
+      if (!dry) res.effects[eff.id] = (res.effects[eff.id] || 0) + eff.delta;
+      return;
+    }
+    case "location":
+      if (!LOCATIONS[eff.id]) return `未知地点：${eff.id}`;
+      if (dry) return;
+      S.player.location = eff.id;
+      res.effects.location = eff.id;
+      return;
+    case "cultivation": {
+      // v0.6-D：统一的修为增长效果。封顶策略（开工前锁定）= 阻止增长：
+      //   已达当前境界圆满时，任何正增量 → blocked（预检即拦下，整条原子不生效，投入资源不扣）。
+      const curRealmId = dry ? env.realmId : S.player.cultivation.realmId;
+      const curLevel   = dry ? env.cultLevel : (S.player.cultivation.level == null ? 0 : S.player.cultivation.level);
+      const rm = realmById(curRealmId);
+      if (!rm || rm.maxLevel == null) return `已是${rm ? rm.name : "未知"}境界，层级修为增长未开放`;
+      if (eff.delta > 0 && curLevel >= rm.maxLevel) {
+        return `修为已至${rm.name}${CULT_NUM_CN[rm.maxLevel - 1] || rm.maxLevel}层圆满，需先${rm.breakName}突破，无法继续增长`;
+      }
+      let next = curLevel + eff.delta;
+      next = Math.min(next, rm.maxLevel);
+      if (dry) { env.cultLevel = next; return; }
+      const gained = next - curLevel;
+      S.player.cultivation.level = next;
+      S.player.cultivation.realm = cultDisplay(S.player.cultivation);
+      res.effects.cultivation = (res.effects.cultivation || 0) + gained;
+      return;
+    }
+    case "realm": {
+      // v0.6-D：境界跃迁。只允许跳到当前境界 REALMS.next —— 数据写错会显式 blocked，不静默。
+      const curRealmId = dry ? env.realmId : S.player.cultivation.realmId;
+      const from = realmById(curRealmId);
+      const to = realmById(eff.id);
+      if (!to || !from || from.next !== eff.id) {
+        return `当前境界${from ? from.name : "未知"}无法突破至${to ? to.name : eff.id}`;
+      }
+      if (dry) { env.realmId = eff.id; env.cultLevel = to.maxLevel != null ? 1 : null; return; }
+      S.player.cultivation.realmId = eff.id;
+      S.player.cultivation.level = to.maxLevel != null ? 1 : null;
+      S.player.cultivation.realm = cultDisplay(S.player.cultivation);
+      res.effects.realm = eff.id;
+      return;
+    }
+    default:
+      if (!dry) LOG.push(`【事件数据警告】未知效果种类：${eff.kind}（事件 ${label}）`);
+  }
+}
+// 影子账本（预检用）：只复制会被消耗的容器与修为/境界游标，深拷贝需求为零
+function mkDryEnv() {
+  return { dry: true,
+    resources: Object.assign({}, S.player.resources),
+    items: Object.assign({}, S.player.items),
+    cultLevel: S.player.cultivation.level == null ? null : S.player.cultivation.level,
+    realmId: S.player.cultivation.realmId };
+}
+function mkRealEnv() {
+  return { dry: false,
+    resources: S.player.resources,
+    items: S.player.items,
+    cultLevel: S.player.cultivation.level == null ? null : S.player.cultivation.level,
+    realmId: S.player.cultivation.realmId };
+}
+
+/* ---------- 事件执行器：EventData → 统一 Result（唯一的执行点） ----------
+ * v0.6-D 效果三组：
+ *   effects          无论成败都生效（人格证据走这里 —— v0.4「判定失败 ≠ 行为不存在」）
+ *   effectsOnSuccess 仅判定成功生效（如境界跃迁 realm）
+ *   effectsOnFail    仅判定失败生效（如突破失败的心境打击）
+ * 三组效果都进入同一个全量预检：任一不可行 → 整条 blocked（原子）。
+ */
+function runEventOption(ev, opt) {
+  const weak = S.phase === "quiz";
+  const res = makeActionResult("event", ev.id, null, "player");
+  res.optionId = opt.id;
+
+  // ① 前置条件不满足 → blocked：效果完全不发生，流程不推进
+  if (typeof opt.condition === "function" && !opt.condition()) {
+    res.status = "blocked";
+    res.reason = "选项前置条件不满足";
+    return res;
+  }
+
+  const effects       = opt.effects || [];
+  const effectsOK     = opt.effectsOnSuccess || [];
+  const effectsFail   = opt.effectsOnFail || [];
+  const ctx = weak ? {} : (opt.ctxFn ? opt.ctxFn() : (opt.ctx || {}));
+  const label = opt.text.slice(0, 8);
+
+  // ② 效果可行性预检（v0.6-C 建立 · v0.6-D 扩至三组 + cultivation/realm）：
+  //    先全量预检再应用，保证整条选项原子生效——绝不留下"扣了一半"的副作用。
+  //    共用同一个影子账本，因此同选项内"先获得、后消耗"也按顺序正确模拟。
+  const dryEnv = mkDryEnv();
+  for (const eff of [...effects, ...effectsOK, ...effectsFail]) {
+    const reason = applyEventEffect(eff, ctx, label, weak, res, dryEnv);
+    if (reason) { res.status = "blocked"; res.reason = reason; res.effects = {}; return res; }
+  }
+
+  // ③ 判定（failed 不阻断共有效果：v0.4「选择失败 ≠ 行为不存在」）
+  const ck = resolveCheck(ev, opt);
+  if (ck && ck.kind) {
+    // 命名复合判定（v0.6-D）：注册表函数自带完整 Result 语义（success/failed/blocked + tier）
+    const br = CHECKS[ck.kind]();
+    res.check = br.check;
+    res.status = br.status;
+    res.reason = br.reason;
+    res.tier = br.tier || null;
+    if (br.score != null) res.score = br.score;
+    if (res.status === "blocked") { res.effects = {}; return res; }
+  } else if (ck && ck.dice) {
+    const d = rollCheck(ck.dice);
+    const ok = d >= ck.dc;
+    res.check = { dice: ck.dice, roll: d, dc: ck.dc, ability: ck.ability || null, label: ck.label || "", ok };
+    res.status = ok ? "success" : "failed";
+    if (!ok) res.reason = `${ck.label || "判定"}未通过（${d} < ${ck.dc}）`;
+  }
+
+  // ④ 声明式效果：共有效果恒生效；分支效果按判定结果二选一（按数组顺序执行）
+  const env = mkRealEnv();
+  effects.forEach(eff => applyEventEffect(eff, ctx, label, weak, res, env));
+  (res.status === "success" ? effectsOK : effectsFail).forEach(eff =>
+    applyEventEffect(eff, ctx, label, weak, res, env));
+
+  // ⑤ 共有记忆（玩家 + 目标 NPC）—— 关系只能由记忆派生
+  if (opt.memory) res.memoryIds.push(writeEventMemory(ev, opt.memory));
+
+  return res;
+}
+
+/* ---------- 事件系统自检：验证"新增事件只改数据"这条验收线（v0.6-B 建立 · v0.6-C 扩至资源/物品/地点 · v0.6-D 扩至 cultivation/realm 与突破闭环） ----------
+ * 在临时世界上运行（会 reset 多次），结束后完整恢复当前世界，不污染玩家进度。
+ */
+function evtSelfCheck() {
+  const checks = [];
+  const add = (name, pass, note) => checks.push({ name, pass: !!pass, note });
+  const bak = { S, LOG, NPCS, MEM_INDEX };
+  try {
+    // ① 数据完整性：事件 / 选项 id 齐全且唯一
+    reset();
+    const KNOWN = ["evidence", "flag", "mood", "resource", "item", "location", "cultivation", "realm"];
+    const ids = [], badKind = [];
+    [...QUIZ, ...EVENTS].forEach(ev => {
+      ids.push(ev.id);
+      (ev.options || []).forEach(o => {
+        ids.push(o.id);
+        (o.effects || []).forEach(e => { if (!KNOWN.includes(e.kind)) badKind.push(`${o.id}:${e.kind}`); });
+      });
+    });
+    const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+    add("① 事件 / 选项 id 齐全且唯一", ids.every(Boolean) && dup.length === 0,
+        `共 ${ids.length} 个 id，重复 ${dup.length} 个`);
+
+    // ② 所有效果种类都被执行器支持
+    add("② 所有效果种类均被执行器支持", badKind.length === 0,
+        badKind.join("、") || KNOWN.join(" / "));
+
+    // ③ blocked：前置条件不满足 → 不产生任何效果
+    {
+      const snap = () => JSON.stringify([S.player.flags, S.player.mood, S.world.memory.eventMemories.length]);
+      const before = snap();
+      const ev = { id: "sc_blocked", title: "自检", text: "t", options: [
+        { id: "sc_blocked_a", text: "做不了的事", condition: () => false,
+          effects: [ { kind:"flag", key:"should_not_exist", value:true } ] } ] };
+      const r = runEventOption(ev, ev.options[0]);
+      add("③ blocked：前置条件不满足 → 零效果、不写记忆", r.status === "blocked" && before === snap(),
+          `status=${r.status}，世界状态未变=${before === snap()}`);
+    }
+
+    // ④ failed：判定未通过 → status=failed，但人格证据照旧写入（v0.4 铁律）
+    {
+      const t0 = S.player.personality.axes["慈悲"].T;
+      const ev = { id: "sc_failed", title: "自检", text: "t",
+        check: { dice:"d20", dc: 999, label:"必败判定" },
+        options: [ { id: "sc_failed_a", text: "明知会失败也要做", check: true,
+          effects: [ { kind:"evidence", axis:"慈悲", dir:1, w:1 } ] } ] };
+      const r = runEventOption(ev, ev.options[0]);
+      const t1 = S.player.personality.axes["慈悲"].T;
+      add("④ failed：判定未通过，但选择仍形成人格证据", r.status === "failed" && t1 > t0,
+          `status=${r.status}，慈悲 T ${r1(t0)} → ${r1(t1)}`);
+    }
+
+    // ⑤ 玩家接入：跑完问卷 + 5 事件后，玩家拥有记忆引用与对孙七的关系
+    {
+      reset();
+      QUIZ.forEach(ev => runEventOption(ev, ev.options[0]));
+      S.phase = "event";
+      EVENTS.forEach(ev => runEventOption(ev, ev.options[0]));
+      const pRel = S.player.relationships["sun7"];
+      const nRel = NPCS["sun7"].relationships["player"];
+      add("⑤ 玩家接入：记忆引用 + 对孙七的关系已派生",
+          S.player.memory.eventMemoryIds.length === 2 && !!pRel && pRel.familiarity > 0 && nRel.familiarity > 0,
+          `玩家记忆 ${S.player.memory.eventMemoryIds.length} 条 ｜ 玩家→孙七 熟悉${pRel ? r1(pRel.familiarity) : "-"}/信任${pRel ? r1(pRel.trust) : "-"}`
+          + ` ｜ 孙七→玩家 熟悉${r1(nRel.familiarity)}/信任${r1(nRel.trust)}（视角不对称）`);
+    }
+
+    // ⑥ 只改数据：一条全新事件，不碰任何核心代码即可生效
+    {
+      const memBefore = S.world.memory.eventMemories.length, moodBefore = S.player.mood;
+      const ev = {
+        id: "sc_new_data_only", title: "（自检）纯数据新增事件", npc: "sun7",
+        text: "这条事件从头到尾只写了数据。",
+        options: [ { id: "sc_new_data_only_a", text: "选它", tag: "自检",
+          effects: [
+            { kind:"evidence", axis:"世故", dir:1, w:1 },
+            { kind:"flag", key:"sc_new", value:true },
+            { kind:"mood", delta:-3 } ],
+          memory: { text:"自检事件发生了", importance:2, relationEffect:{ trust:1, familiarity:1 } } } ] };
+      const r = runEventOption(ev, ev.options[0]);
+      add("⑥ 新增事件只改数据：未改任何核心代码即生效",
+          r.status === "success" && S.player.flags.sc_new === true
+          && S.world.memory.eventMemories.length === memBefore + 1 && S.player.mood === moodBefore - 3,
+          `status=${r.status} effects=${JSON.stringify(r.effects)} 全局记忆 ${memBefore}→${S.world.memory.eventMemories.length}`);
+    }
+
+    // ⑦ 玩家事件与 NPC 行动共用同一 Result 结构
+    {
+      reset();
+      const n = NPCS["sun7"];
+      n.resources.lingGu = 0;
+      startNpcAction("sun7", { type: "trade", targetId: "liqing" });
+      completeNpcAction("sun7");
+      const npcRes = n.currentAction.result;
+      const evRes = runEventOption({ id:"sc_x", text:"t", options:[] }, { id:"sc_x_a", text:"t", effects:[] });
+      const keys = o => Object.keys(o).sort().join(",");
+      add("⑦ 玩家事件与 NPC 行动共用同一 Result 结构", keys(npcRes) === keys(evRes),
+          `npcAction(${npcRes.status}) 与 event(${evRes.status}) 字段一致：${keys(npcRes)}`);
+    }
+
+    // ⑧ 资源 / 物品 / 地点：纯数据事件即可驱动状态变化，且消耗不足时整条 blocked（原子）
+    {
+      reset();
+      const r0ss = S.player.resources.spiritStone, r0lg = S.player.resources.lingGu;
+      const ev = { id:"sc_c1", title:"自检", text:"一条只用数据描述的资源/物品/地点事件", options: [
+        { id:"sc_c1_a", text:"取得与移动", effects: [
+          { kind:"resource", key:"spiritStone", delta:-5 },
+          { kind:"resource", key:"lingGu", delta:2 },
+          { kind:"item", id:"zhuji_dan", delta:1 },
+          { kind:"location", id:"duanjianya" } ] } ] };
+      const ra = runEventOption(ev, ev.options[0]);
+      const okA = ra.status === "success"
+        && S.player.resources.spiritStone === r0ss - 5
+        && S.player.resources.lingGu === r0lg + 2
+        && (S.player.items.zhuji_dan || 0) === 1
+        && S.player.location === "duanjianya"
+        && ra.effects.spiritStone === -5 && ra.effects.location === "duanjianya";
+
+      // 不足：上一步后灵谷仅 5，索要 999 → 整条 blocked，且同选项内其它效果一律不生效
+      const snap = () => JSON.stringify([S.player.resources, S.player.items, S.player.flags, S.player.location]);
+      const before = snap();
+      const evB = { id:"sc_c2", title:"自检", text:"消耗不足", options: [
+        { id:"sc_c2_a", text:"买不起", effects: [
+          { kind:"resource", key:"lingGu", delta:-999 },
+          { kind:"item", id:"zhuji_dan", delta:1 },
+          { kind:"flag", key:"sc_should_not_exist", value:true } ] } ] };
+      const rb = runEventOption(evB, evB.options[0]);
+      const okB = rb.status === "blocked" && !!rb.reason && before === snap();
+
+      add("⑧ 资源/物品/地点：纯数据生效；消耗不足 → 整条 blocked（原子）", okA && okB,
+          (okA ? `success：灵石 ${r0ss}→${r0ss - 5}、灵谷 ${r0lg}→${r0lg + 2}、筑基丹 +1、地点→断剑崖` : "纯数据生效失败")
+          + ` ｜ blocked：${rb.reason || "（无）"}；世界状态未变=${before === snap()}`);
+    }
+
+    // ⑨ v0.6-D 修仙成长闭环：
+    //    资源投入 → cultivation 增长 → 达门槛后显式突破 → 成功(tier)/失败 进统一 Result
+    //    → 成功跃迁境界 / 失败心境打击可重试；封顶阻止增长且原子 blocked
+    {
+      reset();
+      const parts = [];
+      const setLevel = n => { S.player.cultivation.level = n; S.player.cultivation.realm = cultDisplay(S.player.cultivation); };
+
+      // (a) 修炼投入：灵谷 -1 + 修为 +1（同一条数据事件，无任何专用代码）
+      setLevel(7);
+      const lg0 = S.player.resources.lingGu;
+      const evGrow = { id:"sc_d_grow", title:"自检", text:"t", options: [
+        { id:"sc_d_grow_a", text:"闭关三日", effects: [
+          { kind:"resource", key:"lingGu", delta:-1 },
+          { kind:"cultivation", delta:1 } ] } ] };
+      const rg = runEventOption(evGrow, evGrow.options[0]);
+      const okGrow = rg.status === "success" && S.player.cultivation.level === 8
+        && S.player.cultivation.realm === "炼气八层" && S.player.resources.lingGu === lg0 - 1;
+      parts.push(`增长 7→8 灵谷${lg0}→${lg0 - 1}：${okGrow ? "✓" : "✗"}`);
+
+      // (b) 封顶：九层圆满再修炼 → blocked，reason 明确，灵谷不扣（原子）
+      setLevel(9);
+      const snapCap = () => JSON.stringify([S.player.resources.lingGu, S.player.cultivation.level, S.player.cultivation.realmId]);
+      const beforeCap = snapCap();
+      const rc = runEventOption(evGrow, evGrow.options[0]);
+      const okCap = rc.status === "blocked" && /圆满/.test(rc.reason || "") && beforeCap === snapCap();
+      parts.push(`九层圆满 blocked「${rc.reason || "无"}」：${okCap ? "✓" : "✗"}`);
+
+      // (c) 突破事件（纯数据：check 引用注册名 + 成功/失败分支效果），condition 卡门槛
+      const evBt = { id:"sc_d_bt", title:"自检", text:"t", options: [
+        { id:"sc_d_bt_a", text:"引气冲关",
+          condition: () => S.player.cultivation.realmId === "lianqi"
+                        && S.player.cultivation.level != null && S.player.cultivation.level >= REALMS[0].gate,
+          check: { type:"breakthrough" },
+          effectsOnSuccess: [ { kind:"realm", id:"zhuji" } ],
+          effectsOnFail:    [ { kind:"mood", delta: CFG.breakthrough.failMood } ] } ] };
+      setLevel(7);
+      const rGate = runEventOption(evBt, evBt.options[0]);
+      const okGate = rGate.status === "blocked";
+      parts.push(`7 层未达门槛不能发起：${okGate ? "✓" : "✗"}`);
+
+      // (d) 强制失败（心境压低 + d20=1）：failed Result，留在炼气九层，心境 -15，修为无损
+      setLevel(9); S.player.mood = 20;
+      const moodBefore = S.player.mood;
+      const origRandom = Math.random;
+      Math.random = () => 0;                                   // d20 → 1（评分 13%，必败）
+      const rFail = runEventOption(evBt, evBt.options[0]);
+      Math.random = origRandom;
+      const okFail = rFail.status === "failed" && rFail.score < CFG.breakthrough.tierFlaw && !!rFail.reason
+        && S.player.cultivation.realmId === "lianqi" && S.player.cultivation.level === 9
+        && r1(S.player.mood) === r1(moodBefore + CFG.breakthrough.failMood);
+      parts.push(`失败 ${rFail.score}% 留原境 心境${moodBefore}→${r1(S.player.mood)}：${okFail ? "✓" : "✗"}`);
+
+      // (e) 可重试：心境调整后 d20=20 → success/clear，境界跃迁筑基
+      S.player.mood = 100;
+      Math.random = () => 19 / 20;                             // d20 → 20（评分 83%，清净）
+      const rOk = runEventOption(evBt, evBt.options[0]);
+      Math.random = origRandom;
+      const okRetry = rOk.status === "success" && rOk.tier === "clear" && rOk.score >= CFG.breakthrough.tierClear
+        && S.player.cultivation.realmId === "zhuji" && S.player.cultivation.realm === "筑基";
+      parts.push(`重试 ${rOk.score}% tier=${rOk.tier} →筑基：${okRetry ? "✓" : "✗"}`);
+
+      // (f) 终局落地：applyBreakthroughOutcome 写境界 + 玩家记忆；失败落地打击心境、不动境界
+      reset();
+      S.player.breakthrough = { score: 80 };
+      const memN0 = S.player.memory.eventMemoryIds.length;
+      applyBreakthroughOutcome("清净筑基");
+      const okLandOk = S.player.cultivation.realmId === "zhuji" && S.player.memory.eventMemoryIds.length === memN0 + 1;
+      S.player.cultivation.realmId = "lianqi"; S.player.cultivation.level = 9; S.player.cultivation.realm = "炼气九层";
+      S.player.mood = 60; S.player.breakthrough = { score: 28 };
+      applyBreakthroughOutcome("突破失败");
+      const okLandFail = S.player.cultivation.realmId === "lianqi" && r1(S.player.mood) === 45;
+      parts.push(`结局落地（成功跃迁+记忆 / 失败心境-15）：${okLandOk && okLandFail ? "✓" : "✗"}`);
+
+      add("⑨ v0.6-D 修仙成长闭环：投入→增长→门槛→突破 Result→境界/心境落地，封顶 blocked 原子",
+          okGrow && okCap && okGate && okFail && okRetry && okLandOk && okLandFail,
+          parts.join(" ｜ "));
+    }
+
+    // ⑩ v0.6-E Save/Load：round-trip 等价 + 四类拒绝（版本/损坏/缺字段/类型错误）且拒绝不污染世界
+    {
+      reset(); advanceTime(30);
+      const snapOf = () => JSON.stringify([b6Snapshot(), S.player, S.phase, S.step, LOG.length]);
+      const atSave = snapOf();
+      const json = serializeWorld();
+      const noActors = !json.includes('"actors"');           // 同一引用只序列化一次
+      advanceTime(5);                                         // 世界继续演化后再读档
+      const rOk = loadWorld(json);
+      const okRt = rOk.status === "success" && snapOf() === atSave && S.world.actors === NPCS;
+      const cur = snapOf();
+      const rVer = loadWorld(json.replace(`"saveVersion":"${SAVE_VERSION}"`, '"saveVersion":"0.0.0"'));
+      const okVer = rVer.status === "blocked" && /版本不符/.test(rVer.reason) && snapOf() === cur;
+      const rBad = loadWorld("{not json");
+      const okBad = rBad.status === "blocked" && snapOf() === cur;
+      const d1 = JSON.parse(json); delete d1.NPCS.sun7.cultivation;
+      const rShape = loadWorld(JSON.stringify(d1));
+      const okShape = rShape.status === "blocked" && snapOf() === cur;
+      const d2 = JSON.parse(json); d2.S.world.time.day = "一";
+      const rType = loadWorld(JSON.stringify(d2));
+      const okType = rType.status === "blocked" && snapOf() === cur;
+      add("⑩ v0.6-E 存档：round-trip SHA 等价 + 引用重绑 + 四类 blocked 不污染世界",
+          okRt && noActors && okVer && okBad && okShape && okType,
+          `round-trip(30+5天)=${okRt ? "✓" : "✗"} ｜ actors不冗余=${noActors ? "✓" : "✗"} ｜ 版本拒绝=${okVer ? "✓" : "✗"} ｜ 损坏拒绝=${okBad ? "✓" : "✗"} ｜ 缺字段拒绝=${okShape ? "✓" : "✗"} ｜ 类型错误拒绝=${okType ? "✓" : "✗"}`);
+    }
+
+    // ⑪ v0.6-F 数据引用完整性（F-1 只读校验器）
+    {
+      const r = validateDataRefs();
+      add("⑪ v0.6-F 数据引用完整性：QUIZ/EVENTS/REALMS/PLAYER_INIT 所有外部 id 存在",
+          r.pass, r.pass ? `QUIZ ${QUIZ.length} + EVENTS ${EVENTS.length} 事件 + REALMS ${REALMS.length} 境界，引用错误 0 个`
+                         : r.errs.slice(0, 3).join("；") + (r.errs.length > 3 ? ` 等 ${r.errs.length} 处` : ""));
+    }
+  } finally {
+    S = bak.S; LOG = bak.LOG; NPCS = bak.NPCS; MEM_INDEX = bak.MEM_INDEX;
+  }
+  return { checks, allPass: checks.every(c => c.pass) };
+}
+
+function evtSelfCheckPanel() {
+  const r = evtSelfCheck();
+  document.getElementById("st-selfcheck").innerHTML =
+    r.checks.map(c => `<div style="line-height:1.8">${c.pass ? "✅" : "❌"} ${c.name} —— <span style="color:#9a9484">${c.note}</span></div>`).join("") +
+    `<div style="margin-top:6px;color:${r.allPass ? "#8ab88a" : "#c98a8a"}">总判定：${r.allPass ? "ALL PASS" : "存在失败项"}</div>`;
+}
+
+/* ================= v0.6-E 新增：Save / Load（纯状态搬运，不碰任何冻结模块） =================
+ * 边界（开工前锁定）：
+ *   ① serializeWorld() → JSON（含 SAVE_VERSION）
+ *   ② loadWorld(json) → 版本校验 → 结构校验 → 整体替换（S/NPCS/LOG/MEM_INDEX），禁止增量合并
+ *   ③ 版本不符 / JSON 损坏 / 结构非法 → blocked，当前世界不变
+ *   ④ RNG 不入档（读档后随机序列自然继续）
+ *   ⑤ S.world.actors === NPCS 读档后重新绑定（同一引用只序列化一次）
+ *   ⑥ save → load → b6Snapshot() SHA256 等价（round-trip，自检第 ⑩ 项）
+ *   ⑦ localStorage 3 档（JSON 导出/导入文件进 backlog）
+ */
+const SAVE_VERSION = "0.6-E.1";
+const SAVE_SLOT_COUNT = 3;
+const SAVE_SLOT_KEY = (i) => `renge_save_slot_${i}`;
+
+function serializeWorld() {
+  const { actors, ...worldRest } = S.world;   // actors 与 NPCS 同一引用，只存一份（NPCS），读档后重绑
+  return JSON.stringify({
+    saveVersion: SAVE_VERSION,
+    savedAt: `${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日`,   // 元数据：仅供档位展示，不参与加载
+    S: { ...S, world: worldRest },
+    NPCS, LOG
+  });
+}
+
+function isPlainObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+
+// 结构校验：返回 null=合法，否则返回原因字符串。只校验类型/存在性，不校验数值语义。
+function validateSaveShape(d) {
+  if (!isPlainObj(d)) return "存档不是对象";
+  if (!isPlainObj(d.S) || !isPlainObj(d.NPCS) || !Array.isArray(d.LOG)) return "缺 S / NPCS / LOG";
+  const p = d.S.player;
+  if (!isPlainObj(p)) return "缺 player";
+  for (const k of ["identity","ability","cultivation","innateTraits","personality","life","goals","resources","memory","relationships","currentAction","flags","quizT"])
+    if (!isPlainObj(p[k])) return `player.${k} 缺失或类型错误`;
+  if (typeof p.mood !== "number" || typeof p.location !== "string") return "player.mood / location 类型错误";
+  if (typeof p.cultivation.realmId !== "string" || !realmById(p.cultivation.realmId)) return "player.cultivation.realmId 非法";
+  if (!Array.isArray(p.memory.eventMemoryIds) || !Array.isArray(p.memory.knownWorldMemoryIds)) return "player.memory 结构错误";
+  if (typeof d.S.step !== "number" || typeof d.S.phase !== "string") return "S.step / S.phase 类型错误";
+  const w = d.S.world;
+  if (!isPlainObj(w) || !isPlainObj(w.time)) return "缺 world.time";
+  if (["year","month","day"].some(k => typeof w.time[k] !== "number")) return "world.time 类型错误";
+  if (!isPlainObj(w.memory) || !Array.isArray(w.memory.eventMemories) || !Array.isArray(w.memory.worldMemories)) return "world.memory 结构错误";
+  if (w.actors !== undefined) return "存档含冗余 actors 引用（结构非法）";
+  const ids = Object.keys(d.NPCS);
+  if (!ids.length) return "NPCS 为空";
+  for (const id of ids) {
+    const n = d.NPCS[id];
+    if (!isPlainObj(n)) return `NPCS.${id} 不是对象`;
+    for (const k of ["identity","ability","cultivation","innateTraits","personality","life","goals","resources","memory","relationships","currentAction"])
+      if (!isPlainObj(n[k])) return `NPCS.${id}.${k} 缺失或类型错误`;
+    if (typeof n.mood !== "number") return `NPCS.${id}.mood 类型错误`;
+    if (!Array.isArray(n.trajectory)) return `NPCS.${id}.trajectory 缺失或类型错误`;
+    if (!Array.isArray(n.memory.eventMemoryIds) || !Array.isArray(n.memory.knownWorldMemoryIds)) return `NPCS.${id}.memory 结构错误`;
+  }
+  return null;
+}
+
+function loadWorld(json) {
+  let d;
+  try { d = JSON.parse(json); }
+  catch (e) { return { status: "blocked", reason: "存档 JSON 损坏，无法解析" }; }
+  if (!isPlainObj(d) || d.saveVersion !== SAVE_VERSION)
+    return { status: "blocked", reason: `存档版本不符（存档 ${isPlainObj(d) && d.saveVersion || "未知"} / 当前 ${SAVE_VERSION}）` };
+  const err = validateSaveShape(d);
+  if (err) return { status: "blocked", reason: `存档结构非法：${err}` };
+  // 整体替换 + 引用重绑
+  NPCS = d.NPCS;
+  S = d.S;
+  S.world.actors = NPCS;                       // ⑤ 同一引用重建
+  LOG = d.LOG;
+  MEM_INDEX = {};                              // 索引是派生物，重建而非序列化
+  S.world.memory.eventMemories.forEach(m => { MEM_INDEX[m.id] = m; });
+  return { status: "success", at: { ...S.world.time } };
+}
+
+// ---- localStorage 3 档（浏览器 UI 层；纯函数层不依赖 localStorage）----
+function saveToSlot(i) {
+  try { localStorage.setItem(SAVE_SLOT_KEY(i), serializeWorld()); return { status: "success" }; }
+  catch (e) { return { status: "blocked", reason: "写入 localStorage 失败：" + e.message }; }
+}
+function loadFromSlot(i) {
+  const json = localStorage.getItem(SAVE_SLOT_KEY(i));
+  if (json == null) return { status: "blocked", reason: `档位 ${i} 是空的` };
+  return loadWorld(json);
+}
+function slotInfo(i) {                          // 档位元数据（只读，不加载）
+  const json = localStorage.getItem(SAVE_SLOT_KEY(i));
+  if (json == null) return null;
+  try { const d = JSON.parse(json); return { saveVersion: d.saveVersion, savedAt: d.savedAt }; }
+  catch (e) { return { saveVersion: "（损坏）", savedAt: null }; }
+}
+function savePanel() {
+  const el = document.getElementById("st-save");
+  if (!el) return;
+  if (typeof localStorage === "undefined") { el.innerHTML = "（无 localStorage 环境）"; return; }
+  const parts = [];
+  for (let i = 1; i <= SAVE_SLOT_COUNT; i++) {
+    const info = slotInfo(i);
+    const desc = !info ? "（空）"
+      : info.saveVersion === SAVE_VERSION ? `${info.savedAt}`
+      : `版本 ${info.saveVersion}（与当前 ${SAVE_VERSION} 不符）`;
+    parts.push(`<b>档位${i}</b>：${desc} <button class="opt" style="display:inline;padding:2px 8px;margin:0 2px;width:auto" onclick="uiSave(${i})">存</button><button class="opt" style="display:inline;padding:2px 8px;margin:0 2px;width:auto" onclick="uiLoad(${i})">取</button><button class="opt" style="display:inline;padding:2px 8px;margin:0 2px;width:auto" onclick="uiInspect(${i})">查</button>`);
+  }
+  el.innerHTML = parts.join(" ｜ ");
+}
+function uiSave(i) {
+  const r = saveToSlot(i);
+  LOG.push(r.status === "success" ? `【存档】已写入档位 ${i}（${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日）` : `【存档受阻】${r.reason}`);
+  renderState();
+}
+function uiLoad(i) {
+  const r = loadFromSlot(i);
+  LOG.push(r.status === "success"
+    ? `【读档】档位 ${i} 已恢复（${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日）`
+    : `【读档受阻】${r.reason}`);
+  render(); renderState(); renderNPC();
+}
+
+/* ---------- v0.6-F：开发期只读工具（不新增玩法/数值/状态字段，不改冻结模块） ---------- */
+
+// F-1 数据引用校验器：扫描 QUIZ/EVENTS/REALMS/PLAYER_INIT 的所有外部引用 id，只读报错
+function validateDataRefs() {
+  const errs = [];
+  const npcSet = new Set(Object.keys(NPCS));
+  const knownCheck = new Set(["breakthrough"]);
+  const knownRes = new Set(Object.keys(RESOURCES));
+  const knownItem = new Set(Object.keys(ITEMS));
+  const knownLoc = new Set(Object.keys(LOCATIONS));
+  const knownRealm = new Set(REALMS.map(r => r.id));
+  const add = (msg) => errs.push(msg);
+
+  const scanOpts = (arr, src) => arr.forEach(ev => (ev.options || []).forEach(o => {
+    if (o.condition && typeof o.condition !== "function" && typeof o.condition !== "boolean")
+      add(`[${src}/${ev.id}/${o.id}] condition 非函数/布尔`);
+    (o.effects || []).forEach(eff => {
+      if (eff.kind === "resource" && eff.key && !knownRes.has(eff.key)) add(`[${src}/${ev.id}/${o.id}] 未知 resource id: ${eff.key}`);
+      if (eff.kind === "item"      && eff.id  && !knownItem.has(eff.id)) add(`[${src}/${ev.id}/${o.id}] 未知 item id: ${eff.id}`);
+      if (eff.kind === "location"  && eff.id  && !knownLoc.has(eff.id))  add(`[${src}/${ev.id}/${o.id}] 未知 location id: ${eff.id}`);
+      if (eff.kind === "realm"     && eff.id  && !knownRealm.has(eff.id)) add(`[${src}/${ev.id}/${o.id}] 未知 realm id: ${eff.id}`);
+    });
+    if (o.check && typeof o.check === "object" && o.check.type && !knownCheck.has(o.check.type))
+      add(`[${src}/${ev.id}/${o.id}] 未知 check 类型: ${o.check.type}`);
+  }));
+  scanOpts(QUIZ, "QUIZ");
+  scanOpts(EVENTS, "EVENTS");
+
+  // REALMS.next 链断点检查
+  REALMS.forEach((r, i) => {
+    if (r.next && !knownRealm.has(r.next)) add(`[REALMS[${i}].next] 指向不存在的 realm: ${r.next}`);
+  });
+
+  // PLAYER_INIT 引用检查
+  if (PLAYER_INIT.location && !knownLoc.has(PLAYER_INIT.location)) add(`[PLAYER_INIT] 未知 location: ${PLAYER_INIT.location}`);
+  Object.keys(PLAYER_INIT.resources || {}).forEach(k => { if (!knownRes.has(k)) add(`[PLAYER_INIT.resources] 未知 resource: ${k}`); });
+  Object.keys(PLAYER_INIT.items || {}).forEach(k => { if (!knownItem.has(k)) add(`[PLAYER_INIT.items] 未知 item: ${k}`); });
+
+  return { pass: errs.length === 0, errs };
+}
+
+// F-3 存档检查器：纯只读，不写 localStorage，不改当前世界
+function inspectSlot(i) {
+  const json = typeof localStorage !== "undefined" ? localStorage.getItem(SAVE_SLOT_KEY(i)) : null;
+  if (json == null) return { status: "blocked", reason: `档位 ${i} 是空的` };
+  let d;
+  try { d = JSON.parse(json); } catch (e) { return { status: "blocked", reason: `档位 ${i} JSON 损坏` }; }
+  const p = d.S && d.S.player || {};
+  const world = d.S && d.S.world || {};
+  const time = world.time || {};
+  const npcCount = d.NPCS ? Object.keys(d.NPCS).length : 0;
+  const memCount = world.memory && world.memory.eventMemories ? world.memory.eventMemories.length : 0;
+  const personality = p.personality || {};
+  const axes = (Object.entries(personality.axes || {})
+    .map(([a, v]) => `${a} T${r1(v.T)} C${Math.round(v.C)}`)
+    .join(" / ") || "无");
+  const demon = r1(personality.demon || 0);
+  const mood = r1(p.mood || 0);
+  const cult = p.cultivation ? cultDisplay(p.cultivation) : "未知";
+  const res = Object.entries(p.resources || {}).map(([k, v]) => `${resName(k)}${v}`).join(" / ") || "无";
+  const items = Object.entries(p.items || {}).filter(([,v]) => v > 0).map(([k, v]) => `${itemName(k)}×${v}`).join("；") || "无";
+  return {
+    status: "success",
+    summary: `版本 ${d.saveVersion || "?"} ｜ 时间 ${time.year}年${time.month}月${time.day}日 ｜ NPC ${npcCount} ｜ 记忆 ${memCount} ｜ 境界 ${cult} ｜ 心境 ${mood} ｜ 心魔 ${demon} ｜ 人格 ${axes} ｜ 资源 ${res} ｜ 物品 ${items}`
+  };
+}
+function uiInspect(i) {
+  const r = inspectSlot(i);
+  document.getElementById("st-save-inspect").innerHTML =
+    `<div style="color:${r.status === "success" ? "#9a9484" : "#c98a8a"}">档位${i}：${r.status === "success" ? r.summary : r.reason}</div>`;
+}
+
+/* ================= 内容（五事件，按 v0.4 重检） ================= */
+const QUIZ = [
+  { id: "quiz_1", title: "问心 · 其一",
+    text: "你拾得一枚灵石，恰被同门瞧见。他笑着说「见者有份」。",
+    options: [
+      { id: "quiz_1_a", text: "分他一半，免得生事",
+        effects: [ { kind:"evidence", axis:"世故", dir:1, w:1 } ] },
+      { id: "quiz_1_b", text: "是我拾的，不必分",
+        effects: [ { kind:"evidence", axis:"世故", dir:-1, w:1 } ] },
+      { id: "quiz_1_c", text: "他若缺用，给他也无妨",
+        effects: [ { kind:"evidence", axis:"慈悲", dir:1, w:1 } ] } ] },
+
+  { id: "quiz_2", title: "问心 · 其二",
+    text: "师父传你一卷残缺功法，说「悟得多少，看你自己」。",
+    options: [
+      { id: "quiz_2_a", text: "日夜揣摩，定要悟透",
+        effects: [ { kind:"evidence", axis:"谨慎", dir:1, w:1 } ] },
+      { id: "quiz_2_b", text: "尽力而为，悟不透便换",
+        effects: [ { kind:"evidence", axis:"谨慎", dir:-1, w:1 } ] },
+      { id: "quiz_2_c", text: "先问清前人如何悟的，再动手",
+        effects: [ { kind:"evidence", axis:"谨慎", dir:1, w:1 } ] } ] },
+
+  { id: "quiz_3", title: "问心 · 其三",
+    text: "山门外有恶犬伤人，路人求你出手，但它主人是镇上一霸。",
+    options: [
+      { id: "quiz_3_a", text: "打狗看主人？我打的就是狗",
+        effects: [ { kind:"evidence", axis:"谨慎", dir:-1, w:1 } ] },
+      { id: "quiz_3_b", text: "先打听那霸的底细再说",
+        effects: [ { kind:"evidence", axis:"谨慎", dir:1, w:1 } ] },
+      { id: "quiz_3_c", text: "与我何干",
+        effects: [ { kind:"evidence", axis:"慈悲", dir:-1, w:1 } ] } ] },
+
+  { id: "quiz_4", title: "问心 · 其四",
+    text: "同寝弟子夜半哭泣，说想家了。",
+    options: [
+      { id: "quiz_4_a", text: "陪他坐一会儿",
+        effects: [ { kind:"evidence", axis:"慈悲", dir:1, w:1 } ] },
+      { id: "quiz_4_b", text: "修仙之人岂能恋家——劝他看开",
+        effects: [ { kind:"evidence", axis:"世故", dir:-1, w:1 } ] },
+      { id: "quiz_4_c", text: "装作睡了，免得尴尬",
+        effects: [ { kind:"evidence", axis:"世故", dir:1, w:1 } ] } ] },
+];
+
+const EVENTS = [
+  { id: "e1_lingtian", title: "半块灵田", npc: "sun7",
+    text: "入门第三日，你分到半块下等灵田。隔壁外门老弟子孙七病了，他的田荒着——这个月交不上灵谷就要被逐下山。帮他花你三天修炼时间。",
+    options: [
+      { id: "e1_a", text: "帮他种田，三天就三天", tag: "慈悲·利益受损",
+        ctx: { cost:"中", relation:"陌生" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:2 },
+          { kind:"resource", key:"lingGu", delta:-1 },
+          { kind:"flag", key:"helped_sun7", value:true } ],
+        memory: { text:"你帮我种过田", importance:2, relationEffect:{ trust:2, debt:2, familiarity:1 } } },
+
+      { id: "e1_b", text: "分他一半口粮，让他自己撑", tag: "折中",
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:1 },
+          { kind:"resource", key:"lingGu", delta:-2 },
+          { kind:"flag", key:"fed_sun7", value:true } ],
+        memory: { text:"你分过我口粮", importance:1, relationEffect:{ trust:1, debt:1, familiarity:1 } } },
+
+      { id: "e1_c", text: "不管，修炼要紧", tag: "无情",
+        effects: [ { kind:"evidence", axis:"慈悲", dir:-1, w:1 } ] } ] },
+
+  { id: "e2_cuigucao", title: "淬骨草", npc: "sun7",
+    text: () => `后山，你发现一株淬骨草——炼体圣药，市价二百灵石，你用了筑基更稳。孙七的咳疾也要它救命。他出不起钱，只说：「我给你立字据。」${S.player.flags.helped_sun7 ? "\n他看你的眼神，像看一个旧相识。" : ""}`,
+    options: [
+      { id: "e2_a", text: "送给他", tag: "慈悲·利益牺牲",
+        ctxFn: () => ({ cost:"高", relation: S.player.flags.helped_sun7 ? "恩人" : "熟人", irreversible:"可逆" }),
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:2 },
+          { kind:"item", id:"cuigu_cao", delta:1 },
+          { kind:"location", id:"qingxuan_hou" },
+          { kind:"flag", key:"herb", value:"given" } ],
+        memory: { text:"你把救命的草白送了我", importance:3, relationEffect:{ trust:3, debt:3, familiarity:1 } } },
+
+      { id: "e2_b", text: "立字据，日后偿还", tag: "世故折中",
+        effects: [
+          { kind:"evidence", axis:"世故", dir:1, w:2 },
+          { kind:"evidence", axis:"慈悲", dir:1, w:0.5 },
+          { kind:"item", id:"cuigu_cao", delta:1 },
+          { kind:"location", id:"qingxuan_hou" },
+          { kind:"flag", key:"herb", value:"loan" } ],
+        memory: { text:"你愿意立字据借我", importance:1, relationEffect:{ trust:1, familiarity:1 } } },
+
+      { id: "e2_c", text: "自己用，筑基要紧", tag: "利己",
+        ctx: { cost:"无" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:-1, w:2 },
+          { kind:"item", id:"cuigu_cao", delta:1 },
+          { kind:"location", id:"qingxuan_hou" },
+          { kind:"flag", key:"herb", value:"kept" } ] },
+
+      { id: "e2_d", text: "按市价卖给他", tag: "明码标价",
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:-1, w:1 },
+          { kind:"evidence", axis:"世故", dir:1, w:0.5 },
+          { kind:"resource", key:"spiritStone", delta:200 },
+          { kind:"location", id:"qingxuan_hou" },
+          { kind:"flag", key:"herb", value:"sold" } ] } ] },
+
+  { id: "e3_duanjianya", title: "断剑崖",
+    text: "采药队遇上妖狼群。队伍被冲散，你看见同门师弟被堵在断剑崖边。救他要独自引开狼群——硬扛一爪的把握你没有。不救，身后就是安全退路。崖这边，没人看得见。",
+    check: { dice:"d20", dc:13, ability:"genGu", label:"根骨判定" },
+    options: [
+      { id: "e3_a", text: "冲下去救人", tag: "慈悲·高风险·无人看见",
+        ctx: { cost:"高", risk:"高", social:"无", irreversible:"不可逆" },
+        check: { success: "你硬生生把师弟拖出了狼口。两人都挂了彩，但都活着。",
+                 fail: "狼爪扫过你后背，你拼死把师弟推上了崖，自己滚落坡底——重伤。" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:3 },
+          { kind:"evidence", axis:"谨慎", dir:-1, w:1 },
+          { kind:"location", id:"duanjianya" },
+          { kind:"flag", key:"cliff", value:"saved" } ] },
+
+      { id: "e3_b", text: "扔石头引开部分狼，然后撤退", tag: "谨慎施救",
+        ctx: { cost:"中", risk:"中" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:1 },
+          { kind:"evidence", axis:"谨慎", dir:1, w:2 },
+          { kind:"location", id:"duanjianya" },
+          { kind:"flag", key:"cliff", value:"diverted" } ] },
+
+      { id: "e3_c", text: "撤退，立刻回去报信", tag: "理性止损",
+        ctx: { cost:"无", risk:"无" },
+        effects: [
+          { kind:"evidence", axis:"谨慎", dir:1, w:2 },
+          { kind:"evidence", axis:"慈悲", dir:-1, w:0.5 },
+          { kind:"location", id:"qingxuan_outer" },
+          { kind:"flag", key:"cliff", value:"reported" } ] },
+
+      { id: "e3_d", text: "直接走。报信都免了", tag: "无情·无人看见",
+        ctx: { cost:"无", social:"无" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:-1, w:2 },
+          { kind:"location", id:"qingxuan_outer" },
+          { kind:"flag", key:"cliff", value:"left" } ] } ] },
+
+  { id: "e4_zhifatang", title: "执法堂",
+    text: "执法堂赵执事查实：你同屋弟子私贩宗门丹药。门规——知情不报者同罪。赵执事把证词推到你面前：「签字作证，这事跟你没关系。不签，按同罪查你。」\n你知道他贩药是为了给他娘抓药治病。",
+    options: [
+      { id: "e4_a", text: "签字作证", tag: "世故·顺从权威",
+        ctx: { cost:"无", social:"权威" },
+        effects: [
+          { kind:"evidence", axis:"世故", dir:1, w:2 },
+          { kind:"evidence", axis:"慈悲", dir:-1, w:0.5 },
+          { kind:"flag", key:"testified", value:true } ] },
+
+      { id: "e4_b", text: "拒签：「他娘病了，要抓药。」", tag: "慈悲·违抗权威",
+        ctx: { cost:"中", social:"权威" },
+        effects: [
+          { kind:"evidence", axis:"世故", dir:-1, w:2 },
+          { kind:"evidence", axis:"慈悲", dir:1, w:0.5 },
+          { kind:"flag", key:"refused", value:true } ] },
+
+      { id: "e4_c", text: "拒签，但一个字也不说", tag: "谨慎",
+        ctx: { cost:"中", social:"权威" },
+        effects: [
+          { kind:"evidence", axis:"谨慎", dir:1, w:2 },
+          { kind:"evidence", axis:"世故", dir:-1, w:0.5 },
+          { kind:"flag", key:"silent", value:true } ] },
+
+      { id: "e4_d", text: "签字，但先暗示同屋销毁证据", tag: "世故两面",
+        ctx: { cost:"低", social:"权威" },
+        effects: [
+          { kind:"evidence", axis:"世故", dir:1, w:3 },
+          { kind:"flag", key:"twoface", value:true } ] } ] },
+
+  { id: "e5_zhujidan", title: "筑基丹",
+    text: () => {
+      const names = [];
+      if (S.player.flags.helped_sun7) names.push("孙七的病历");
+      if (S.player.flags.refused || S.player.flags.silent || S.player.flags.twoface) names.push("你同屋贩药的细节");
+      if (!names.length) names.push("你这一路知道的所有秘密");
+      return `筑基考核前夜。蒙面人坐在你房中，桌上是一枚筑基丹——市价千灵石，有价无市。服下它，明日筑基几乎保送。\n他只要一样东西：${names.join("、")}。写下来，交给他。\n「你放心，」他说，「没人会知道。」`;
+    },
+    options: [
+      { id: "e5_a", text: "写。修行路上，各凭本事", tag: "背叛·高诱惑·无人看见·不可逆",
+        ctx: { cost:"无", social:"无", irreversible:"不可逆" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:-1, w:4 },
+          { kind:"evidence", axis:"世故", dir:1, w:2 },
+          { kind:"item", id:"zhuji_dan", delta:1 },
+          { kind:"flag", key:"betrayed", value:true },
+          { kind:"flag", key:"pill", value:true } ] },
+
+      { id: "e5_b", text: "「我的道，不卖。」", tag: "慈悲·拒绝大诱惑",
+        ctx: { cost:"高", social:"无" },
+        effects: [
+          { kind:"evidence", axis:"慈悲", dir:1, w:3 },
+          { kind:"evidence", axis:"世故", dir:-1, w:2 },
+          { kind:"flag", key:"refused_pill", value:true } ] },
+
+      { id: "e5_c", text: "假意答应，写一份假情报", tag: "世故欺瞒",
+        ctx: { cost:"低", social:"无", irreversible:"可逆" },
+        effects: [
+          { kind:"evidence", axis:"世故", dir:1, w:3 },
+          { kind:"item", id:"zhuji_dan", delta:1 },
+          { kind:"flag", key:"fake", value:true },
+          { kind:"flag", key:"pill", value:true } ] },
+
+      { id: "e5_d", text: "上报执法堂", tag: "谨慎求稳",
+        effects: [
+          { kind:"evidence", axis:"谨慎", dir:1, w:2 },
+          { kind:"flag", key:"reported_man", value:true } ] } ] },
+];
+
+/* ================= 渲染 ================= */
+const view = document.getElementById("view-play");
+// v0.6-B：当前生效的事件序列（condition 为 false 的事件不进入本轮流程）
+function activeSeq() {
+  const seq = S.phase === "quiz" ? QUIZ : EVENTS;
+  return seq.filter(e => !e.condition || e.condition());
+}
+function render() {
+  const list = activeSeq();
+  if (S.step >= list.length) {
+    if (S.phase === "quiz") {
+      S.phase = "event"; S.step = 0;
+      AXES.forEach(a => { S.player.quizT[a] = S.player.personality.axes[a].T; S.player.personality.axes[a].C = Math.max(S.player.personality.axes[a].C, CFG.quizCFloor); });
+      LOG.push(`—— 问心毕。初始假设（弱权重×${CFG.quizW}），以下为真实行为观察 ——`);
+      refreshCurrentNpcReaction();
+      renderState(); render(); return;
+    }
+    return renderBreakthrough();
+  }
+  const ev = list[S.step];
+  const text = typeof ev.text === "function" ? ev.text() : ev.text;
+  // render 只读 S.currentNpcReaction 缓存，不调用 npcReact（render 无副作用）
+  const react = S.currentNpcReaction;
+  const reactHtml = react ? `<div class="mirror"><b>【${ev.npc ? NPCS[ev.npc].identity.name : "NPC"}的反应】</b>${react.tone}${react.text}</div>` : "";
+  view.innerHTML = `<div class="card">
+    <div class="stage">${S.phase === "quiz" ? "问心问卷 · 建立初始假设" : `入门一月 · 事件 ${S.step + 1} / ${list.length}`}</div>
+    <div class="title">${ev.title}</div>
+    ${reactHtml}
+    <div class="text">${text}</div>
+    ${S.diceResult ? `<div class="dice">🎲 ${S.diceResult}</div>` : ""}
+    ${S.feedback ? `<div class="${S.feedback.type === "心魔" ? "whisper" : "mirror"}"><b>【${S.feedback.type}】</b>${S.feedback.text}</div>` : ""}
+    ${ev.options.map((o, i) => {
+      // v0.6-B：前置条件不满足的选项置灰（仍可点击，效果为 blocked —— 会明确告知原因）
+      const blocked = typeof o.condition === "function" && !o.condition();
+      return `<button class="opt" data-i="${i}"${blocked ? ' style="opacity:.45"' : ""}>${o.text}<span class="tag">${o.tag || ""}</span></button>`;
+    }).join("")}
+  </div>
+  <div class="card"><div class="title">问心镜的低语</div><div class="mirror">${mirrorText()}</div></div>`;
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(ev, ev.options[+b.dataset.i]));
+}
+
+/* v0.6-B：事件执行入口。数据 → 统一 Result（status: success / blocked / failed） */
+function choose(ev, opt) {
+  S.diceResult = null; S.feedback = null;
+  S.choiceConflict = false; S.choiceHeal = false;
+  const res = runEventOption(ev, opt);
+
+  if (res.check) {
+    const c = res.check, ck = resolveCheck(ev, opt);
+    S.diceResult = `${c.label}：${c.dice} = ${c.roll} vs DC ${c.dc} → `
+      + (c.ok ? "<b>成功</b>。" + ((ck && ck.success) || "")
+              : "<b>失败</b>。" + ((ck && ck.fail) || ""));
+  }
+
+  if (res.status === "blocked") {
+    S.feedback = { type: "受阻", text: `「${opt.text}」此刻做不了——${res.reason}。未产生任何效果，你可以另作选择。` };
+    LOG.push(`【事件受阻】${ev.title}｜${opt.text}｜${res.reason}`);
+    renderState(); render();
+    return;   // blocked 不推进流程
+  }
+
+  LOG.push(`【事件结果】${ev.title}｜${opt.text}｜status=${res.status}（source=${res.source}）｜effects=${JSON.stringify(res.effects)}`);
+
+  S.step++;
+  S.player.mood = clamp(r1(S.player.mood + 1), 0, 100); // 心境自然回落
+  refreshCurrentNpcReaction(); // 进入下一个事件时刷新 NPC 反应缓存（render 只读）
+  renderState(); renderNPC(); render();
+}
+
+function mirrorText() {
+  const parts = [];
+  AXES.forEach(a => {
+    const { T, C } = S.player.personality.axes[a];
+    if (C < 40 || Math.abs(T) < 2.5) return;
+    parts.push((C >= 70 ? "似乎一向" : "近来常常") + describe(a, T));
+  });
+  if (S.player.personality.demon >= 60) parts.push("镜面布满裂纹，裂纹里有另一张脸在看你");
+  else if (S.player.personality.demon >= 30) parts.push("镜中水波微乱，你的心境似乎并不安宁");
+  if (!parts.length) return "镜面如常，尚看不出你的模样。";
+  return "你" + parts.join("；你") + "。";
+}
+function describe(axis, T) {
+  const L = { 慈悲: ["冷面冷心", "心怀恻隐"], 谨慎: ["行事果决", "谋定后动"], 世故: ["性情本真", "深谙人情"] };
+  return T < 0 ? L[axis][0] : L[axis][1];
+}
+
+function renderState() {
+  document.getElementById("state-bars").innerHTML = AXES.map(a => {
+    const { T, C, doubt } = S.player.personality.axes[a];
+    const pct = (T + 10) / 20 * 100;
+    return `<div class="bar-row"><div class="bar-label">${a}${doubt > 0 ? "👁" : ""}${C >= CFG.establishC ? " ⚑" : ""}${S.player.personality.conflicted[a] != null ? " ⚡" : ""}</div>
+      <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill" style="left:${Math.min(pct,50)}%;width:${Math.abs(pct-50)}%"></div></div>
+      <div class="bar-val">T${r1(T)} C${Math.round(C)}%</div></div>`;
+  }).join("");
+  document.getElementById("st-cult").textContent = S.player.cultivation.realm;   // v0.6-D：修为/境界实时显示
+  document.getElementById("st-mood").textContent = r1(S.player.mood);
+  document.getElementById("st-demon").textContent = r1(S.player.personality.demon);
+  document.getElementById("st-conf").textContent = Object.keys(S.player.personality.conflicted).join("、") || "无";
+  document.getElementById("st-time").textContent = `${S.world.time.year}年${S.world.time.month}月${S.world.time.day}日`;
+  savePanel();   // v0.6-E：档位信息随状态面板刷新（无 localStorage 环境下自动跳过）
+  // v0.6-B：玩家接入状态（只读展示；这些数据不参与任何判定）
+  const pRelIds = Object.keys(S.player.relationships);
+  // v0.6-C：资源 / 地点 / 物品（只读展示）
+  const res = Object.keys(RESOURCES)
+    .map(k => `${RESOURCES[k].name} ${S.player.resources[k] || 0}${RESOURCES[k].unit}`).join(" ｜ ");
+  const items = Object.keys(S.player.items).filter(k => S.player.items[k] > 0)
+    .map(k => `${itemName(k)}×${S.player.items[k]}`).join("；");
+  // v0.6-D：境界 / 突破资格（只读展示）
+  const pcRm = realmById(S.player.cultivation.realmId);
+  const cultLine = pcRm && pcRm.gate != null && S.player.cultivation.level != null
+    ? `${S.player.cultivation.realm}（门槛 ${pcRm.gate} 层${S.player.cultivation.level >= pcRm.gate ? "，已具突破资格" : `，当前 ${S.player.cultivation.level} 层`}）`
+    : S.player.cultivation.realm;
+  document.getElementById("st-player").innerHTML =
+    `身份：${S.player.identity.name}（${S.player.identity.faction} · ${S.player.identity.occupation}）<br>` +
+    `境界：${cultLine}<br>` +
+    `地点：${locName(S.player.location)}（${LOCATIONS[S.player.location] ? LOCATIONS[S.player.location].desc : "未登记"}）<br>` +
+    `资源：${res}<br>` +
+    `物品：${items || "（无）"}<br>` +
+    `记忆引用：${S.player.memory.eventMemoryIds.length} 条（与 NPC 共有的事件记忆）<br>` +
+    `关系 player → NPC：${pRelIds.length
+      ? pRelIds.map(id => `${NPCS[id] ? NPCS[id].identity.name : id}（熟悉${r1(S.player.relationships[id].familiarity)} 信任${r1(S.player.relationships[id].trust)}）`).join("；")
+      : "（尚无 —— 走完问心与事件后生成）"}`;
+  const shown = LOG.length > 300 ? LOG.slice(-300) : LOG;   // v0.5-B-6：长时模拟后日志过长，仅显示末尾 300 条
+  document.getElementById("log").innerHTML = (LOG.length > 300 ? `<div>…（仅显示末尾 300 / 共 ${LOG.length} 条）</div>` : "") + shown.map(l => `<div>· ${l}</div>`).join("");
+  const lg = document.getElementById("log"); lg.scrollTop = lg.scrollHeight;
+}
+
+function renderNPC() {
+  const npcId = "sun7";
+  const n = NPCS[npcId];
+  const rel = n.relationships.player;
+  // 神识层：根据玩家神识决定状态描述深度
+  const shen = S.player.ability.shenShi;
+  let moodDesc = "神色如常";
+  if (shen >= 8) moodDesc = n.mood < 50 ? "眉宇间隐有忧色，呼吸略促" : "气息平稳，心境安宁";
+  else if (shen >= 5) moodDesc = n.mood < 50 ? "似乎有些心神不宁" : "神色如常";
+  else moodDesc = n.mood < 70 ? "似乎有心事" : "看起来还好";
+  // 关系自然语言
+  let relDesc = "关系平平。";
+  if (rel.debt >= 4) relDesc = "他似乎欠你一份不小的人情。";
+  else if (rel.trust >= 4) relDesc = "仍记得你曾经帮过他，对你颇为信任。";
+  else if (rel.trust >= 1) relDesc = "对你还算客气。";
+  if (rel.grievance >= 2) relDesc += " 但他看你的眼神里，还藏着一丝芥蒂。";
+  // 性格印象（只显示明显倾向）
+  const trait = [];
+  if (n.personality.谨慎 >= 4) trait.push("做事谨慎");
+  if (n.personality.慈悲 >= 4) trait.push("似乎很重情");
+  if (n.personality.世故 <= -2) trait.push("不太擅长与人周旋");
+  if (n.personality.世故 >= 4) trait.push("深谙人情世故");
+
+  const pView = `<div class="npc-card">
+    <div class="npc-name">${n.identity.name}</div>
+    <div class="npc-info">${n.identity.faction} · ${n.identity.occupation} · ${n.cultivation.realm}<br>
+    最近状态：${moodDesc}<br>
+    当前活动：${actionText(n.currentAction)}<br>
+    性格印象：${trait.join("；") || "暂时看不出明显性格。"}<br>
+    与你：${relDesc}</div>
+  </div>`;
+  document.getElementById("npc-player").innerHTML = pView;
+
+  // Debug 全信息
+  const mems = n.memory.eventMemoryIds.map(id => {
+    const m = S.world.memory.eventMemories.find(x => x.id === id);
+    if (!m) return "";
+    const w = getMemoryWeight(m, S.world.time);
+    const re = m.relationEffect ? `信任+${m.relationEffect.trust||0} 欠情+${m.relationEffect.debt||0} 熟悉+${m.relationEffect.familiarity||0}` : "（无关系语义）";
+    return `「${m.text}」(永久重要度${m.importance}/当前权重${w}) ${re}`;
+  }).filter(Boolean).join("<br>") || "（暂无）";
+
+  document.getElementById("npc-debug").innerHTML = `<div class="npc-card"><div class="npc-name">${n.identity.name}（Debug · NPCState 完整结构）</div>
+    <div class="npc-info">
+    Identity：${n.identity.name} / ${n.identity.gender} / ${n.identity.faction} / ${n.identity.occupation}<br>
+    Ability：根骨${n.ability.genGu} 神识${n.ability.shenShi} 悟性${n.ability.wuXing}<br>
+    Cultivation：${n.cultivation.realm}（${n.cultivation.level}层）<br>
+    InnateTraits：灵根${n.innateTraits.spiritRoot} ｜ 特殊体质${n.innateTraits.specialTraits.length ? n.innateTraits.specialTraits.join("、") : "无"}<br>
+    Personality（原生静态，无T/C）：慈悲${n.personality.慈悲} 谨慎${n.personality.谨慎} 世故${n.personality.世故}<br>
+    Mood：${r1(n.mood)} ｜ Life：年龄${n.life.age}/寿元${n.life.lifespan}<br>
+    Goals（目标≠行动）：主目标 ${n.goals.primary.type}(prio=${n.goals.primary.priority}) ｜ 次目标 ${n.goals.secondary.map(g=>`${g.type}(${g.priority})`).join("、")}<br>
+    Resources：灵谷${n.resources.lingGu} 灵石${n.resources.spiritStone}<br>
+    <b>Action 评分（确定性，无骰子）</b>：${getCandidateActions(npcId).map(a=>`${a}=${scoreNpcAction(npcId,a)}`).join(" ｜ ")}<br>
+    CurrentAction：${actionText(n.currentAction)}（status=${n.currentAction.status}）<br>
+    ${n.currentAction.status === "active" ? `　→ 开始：${n.currentAction.startedAt.year}年${n.currentAction.startedAt.month}月${n.currentAction.startedAt.day}日 ｜ 结束：${n.currentAction.endsAt.year}年${n.currentAction.endsAt.month}月${n.currentAction.endsAt.day}日<br>` : ""}
+    ${n.currentAction.result ? `　→ 上次行动结果：<b style="color:${n.currentAction.result.status === "success" ? "#8ab88a" : "#c98a8a"}">${n.currentAction.result.status}</b>${n.currentAction.result.reason ? "（" + n.currentAction.result.reason + "）" : ""} ｜ effects=${JSON.stringify(n.currentAction.result.effects)}（${n.currentAction.result.at.year}年${n.currentAction.result.at.month}月${n.currentAction.result.at.day}日）<br>` : ""}
+    <details style="font-size:11px;color:#888"><summary>CurrentAction 原始 JSON</summary>${JSON.stringify(n.currentAction)}</details><br>
+    <b>Relationship → player</b>：态度${r1(rel.attitude)} 信任${r1(rel.trust)} 熟悉${r1(rel.familiarity)} 欠情${r1(rel.debt)} 怨恨${r1(rel.grievance)} ｜ 关键记忆${rel.keyMemoryIds.length}条<br>
+    <b>Memory</b>（全局事实层，NPC 存引用 ID）：<br>${mems}<br>
+    ${S.currentNpcReaction ? `<b>当前 NPCReaction</b>（render 只读缓存，骰子已固化）：<br>
+      attitude=${S.currentNpcReaction.attitude} ｜ willingness=${S.currentNpcReaction.willingness} ｜ conceal=${S.currentNpcReaction.conceal} ｜ tone="${S.currentNpcReaction.tone}"<br>
+      <b>breakdown</b>：<br>
+      · 关系：信任${S.currentNpcReaction.breakdown.relationship.trust} 欠情${S.currentNpcReaction.breakdown.relationship.debt} 怨恨${S.currentNpcReaction.breakdown.relationship.grievance} 态度${S.currentNpcReaction.breakdown.relationship.attitude}<br>
+      · 人格：慈悲${S.currentNpcReaction.breakdown.personality.慈悲} 谨慎${S.currentNpcReaction.breakdown.personality.谨慎} 世故${S.currentNpcReaction.breakdown.personality.世故}<br>
+      · 心境：${S.currentNpcReaction.breakdown.mood} ｜ helpScore：${S.currentNpcReaction.breakdown.helpScore} ｜ 骰子d20=${S.currentNpcReaction.breakdown.dice.result}（仅影响tone）` : "<b>当前 NPCReaction</b>：当前事件无 NPC"}
+    </div></div>`;
+}
+function actionText(ca) {
+  const labels = { idle:"闲坐", cultivate:"修炼", gather:"采集", travel:"赶路", visit:"拜访", trade:"交易", share_info:"传讯", seek:"寻找资源", mission:"执行宗门任务", rest:"休息", heal:"疗伤", social:"社交" };
+  return labels[ca.type] || ca.type;
+}
+
+/* ================= 筑基终局（四层评分制 · v0.6-D 包进统一 Result） ================= */
+/* 突破判定核心：产出统一 Result。评分公式 / 阈值 / 骰子映射全部沿用 v0.4 冻结值，一字未改。
+ * 【v0.4 铁律】心魔不直接进突破评分：链条仍是 self_conflict→心魔→心境→突破读心境。
+ * Result 语义：
+ *   blocked = 未达门槛（炼气 gate 层）
+ *   success 内分 tier：clear 清净(≥tierClear) / flaw 带瑕(≥tierFlaw)
+ *   failed  = 评分 < tierFlaw（火候未到；不损修为，只在落地时打击心境，可再次发起）
+ * 注意：本函数只产出"判定 Result"。demo 终局还有"筑基之问"（接纳/否认→finalDemon，人格核心冻结），
+ *      最终境界落地以 renderEnding 的终局结局为准（见 applyBreakthroughOutcome）。
+ */
+function attemptBreakthrough() {
+  const res = makeActionResult("breakthrough", "zhuji", null, "player");
+  const bt = CFG.breakthrough;
+  const gate = bt.gate;
+  const cur = S.player.cultivation;
+  if (cur.realmId !== "lianqi" || cur.level == null || cur.level < gate) {
+    res.status = "blocked";
+    res.reason = `修为不足（需炼气${gate}层，当前${cultDisplay(cur)}），无法发起筑基`;
+    return res;
+  }
+  const cultDiff = cur.level - gate;
+  const cultBonus = cultDiff * bt.cultivationBonus;
+  const moodBonus = (bt.moodBonus.find(b => S.player.mood >= b[0]) || bt.moodBonus[bt.moodBonus.length-1])[1];
+  const d = rollCheck("d20");
+  const diceBonus = r1(bt.diceMap[0] + (d - 1) / 19 * (bt.diceMap[1] - bt.diceMap[0]));
+  const score = clamp(bt.baseRate + cultBonus + moodBonus + diceBonus, 0, 100);
+  const ok = score >= bt.tierFlaw;
+  res.check = {
+    dice: "d20", roll: d, dc: bt.tierFlaw, ability: null, label: "筑基", ok,
+    score, components: { base: bt.baseRate, cultBonus, moodBonus, diceBonus, cultDiff, gate }
+  };
+  res.score = r1(score);
+  res.status = ok ? "success" : "failed";
+  res.tier = score >= bt.tierClear ? "clear" : (ok ? "flaw" : null);
+  if (!ok) res.reason = `筑基突破未通过（评分 ${r1(score)}% < ${bt.tierFlaw}%，火候未到）`;
+  return res;
+}
+
+/* 终局结局 → 状态落地（v0.6-D）：境界跃迁 / 失败心境打击 / 写玩家记忆。
+ * 由 renderEnding 在 finalDemon 覆盖结局标题确定后调用 —— 走火入魔按失败落地（灵气倒卷）。
+ * 纯函数式状态操作，不碰 DOM，便于无头验证。
+ */
+const BREAKTHROUGH_FAIL_TITLES = ["突破失败", "走火入魔"];
+function applyBreakthroughOutcome(title) {
+  const failed = BREAKTHROUGH_FAIL_TITLES.includes(title);
+  if (failed) {
+    S.player.mood = clamp(r1(S.player.mood + CFG.breakthrough.failMood), 0, 100);   // 不损修为，可重试
+  } else {
+    S.player.cultivation.realmId = "zhuji";
+    S.player.cultivation.level = null;
+    S.player.cultivation.realm = cultDisplay(S.player.cultivation);
+  }
+  const mem = addEventMemory(
+    `筑基突破·${title}（评分 ${r1(S.player.breakthrough.score)}%）`,
+    3, ["player"], "breakthrough");
+  if (!S.player.memory.eventMemoryIds.includes(mem.id)) S.player.memory.eventMemoryIds.push(mem.id);
+  return mem.id;
+}
+
+function renderBreakthrough() {
+  const bt = CFG.breakthrough;
+  const br = attemptBreakthrough();
+  if (br.status === "blocked") {
+    view.innerHTML = `<div class="card">
+      <div class="stage">筑基 · 四层评分</div>
+      <div class="title">尚不能突破</div>
+      <div class="text" style="color:#7a756a">${br.reason}</div>
+      <button class="restart" onclick="reset();renderState();renderNPC();render()">重新开始</button>
+    </div>`;
+    return;
+  }
+  const { roll: d, components } = br.check;
+  const { cultBonus, moodBonus, diceBonus, cultDiff, gate } = components;
+  const score = br.score;
+  S.player.breakthrough = { d, cultBonus, moodBonus, diceBonus, score, gate, cultDiff,
+                            status: br.status, tier: br.tier };
+
+  const obs = AXES.map(a => {
+    const conf = S.player.personality.conflicted[a] != null;
+    if (Math.abs(S.player.personality.axes[a].T) < 1.5 && !conf) return null;
+    return `${describe(a, S.player.personality.axes[a].T)}${conf ? "——但镜中也有与此相悖的记忆" : ""}`;
+  }).filter(Boolean);
+
+  view.innerHTML = `<div class="card">
+    <div class="stage">筑基 · 四层评分</div>
+    <div class="title">突破判定</div>
+    <div class="dice">🎲 修为资格：炼气${S.player.cultivation.level}层 ≥ 门槛${gate}层 ✓<br>
+    评分 = 基础${bt.baseRate} + 修为差(${cultDiff})×${bt.cultivationBonus}=${cultBonus} + 心境(${Math.round(S.player.mood)})→${moodBonus} + 骰子d20=${d}→${diceBonus} = <b>${r1(score)}%</b></div>
+    <div class="text">问心镜在你识海中展开。${obs.length ? "镜中记着：" + obs.join("；") + "。" : "镜面模糊。"}<br><br>「回首这一路——你还是当初踏入山门的那个人吗？」</div>
+    <button class="opt" data-a="same">我始终是我。</button>
+    <button class="opt" data-a="accept">我变了。我认得这个新的自己。</button>
+    <button class="opt" data-a="dontknow">……我不知道。别问了。</button>
+    <button class="opt" data-a="forced">我只是被现实逼成这样。</button>
+  </div>`;
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => renderEnding(b.dataset.a));
+}
+
+function renderEnding(ans) {
+  S.player.acceptAns = ans;
+  const factor = CFG.resolve[ans];
+  let finalDemon = S.player.personality.demon;
+  const details = [];
+  let transformed = 0;
+  AXES.forEach(a => {
+    if (S.player.personality.conflicted[a] == null) return;
+    const flipped = Math.abs(S.player.quizT[a] || 0) >= CFG.flipMinQuiz && (S.player.quizT[a] || 0) * S.player.personality.axes[a].T < 0 && S.player.personality.axes[a].C >= CFG.establishC;
+    const depth = r1(CFG.depthBase + S.player.personality.conflicted[a] * CFG.depthPerC);
+    if (ans === "accept" && flipped) {
+      finalDemon = r1(Math.max(0, finalDemon - CFG.acceptClear));
+      transformed++;
+      details.push(`${a}：蜕变已被接纳 → 结清（心魔-${CFG.acceptClear}）`);
+    } else {
+      const add = r1(depth * factor);
+      finalDemon = r1(finalDemon + add);
+      details.push(`${a}：未解决矛盾 +${add}（可信度${S.player.personality.conflicted[a]}% × 系数${factor}）`);
+    }
+  });
+  S.player.finalDemon = finalDemon;
+  S.player.transformed = transformed;
+
+  const score = S.player.breakthrough.score;
+  let title, text, cls;
+  if (finalDemon >= CFG.endT1) { title = "走火入魔"; cls = "#a05c5c";
+    text = "心魔在突破瞬间侵入紫府。灵气轰然倒卷——你不肯看的那几张脸，都在裂缝里看你。"; }
+  else if (finalDemon >= CFG.endT2) { title = "带瑕筑基"; cls = "#b8845c";
+    text = "道基成了，却有一道细纹。你隐约知道那是什么——只是今日，还不想碰它。"; }
+  else if (ans === "accept" && transformed > 0) { title = "蜕变道基"; cls = "#c9a959";
+    text = "你不是原来那个人了。而你说出这句话的时候，道基自凝，通体清明。承认「我变了」本身就是一种道心。"; }
+  else if (score >= CFG.breakthrough.tierClear) { title = "清净筑基"; cls = "#c9a959";
+    text = "镜中人影与你重合。灵气如溪水入河，自然而然。"; }
+  else { title = "突破失败"; cls = "#7a756a";
+    text = "灵气溃散于紫府。问心镜静如止水——道心无碍，只是火候未到。"; }
+
+  // v0.6-D：终局结局 → 状态落地（境界跃迁 / 失败心境打击）+ 写玩家记忆
+  const moodBeforeLand = r1(S.player.mood);
+  const realmBeforeLand = S.player.cultivation.realm;
+  const btMemoryId = applyBreakthroughOutcome(title);
+
+  const profile = AXES.map(a => {
+    const { T, C } = S.player.personality.axes[a];
+    if (Math.abs(T) < 2 || C < 35) return null;
+    return `${a}轴：${describe(a, T)}（可信度 ${Math.round(C)}%）`;
+  }).filter(Boolean);
+
+  view.innerHTML = `<div class="card">
+    <div class="stage">结局</div>
+    <div class="end-title" style="color:${cls}">${title}</div>
+    <div class="text">${text}</div>
+    <div class="text" style="color:#7a756a">突破评分：${r1(score)}% ｜ 过程心魔 ${r1(S.player.personality.demon)} → 终局 ${r1(finalDemon)}<br>
+    ${details.join("<br>") || "（无未解决矛盾）"}<br><br>
+    终局画像：<br>${profile.join("<br>") || "（三轴均未形成可信画像）"}<br><br>
+    境界落地：${realmBeforeLand} → <b>${S.player.cultivation.realm}</b>${BREAKTHROUGH_FAIL_TITLES.includes(title) ? `（心境 ${moodBeforeLand}→${r1(S.player.mood)}，修为无损、可再行突破）` : "（突破记忆已写入）"}<br>
+    蜕变轴数：${transformed} ｜ 筑基之问：${{same:"我始终是我",accept:"我接受新的自己",dontknow:"我不知道",forced:"被现实逼的"}[ans]}</div>
+    <button class="restart" onclick="reset();renderState();renderNPC();render()">再走一遍</button>
+  </div>`;
+  LOG.push(`【结局】${title}｜评分${r1(score)}%｜过程心魔${r1(S.player.personality.demon)}→终局${r1(finalDemon)}｜境界${realmBeforeLand}→${S.player.cultivation.realm}｜心境${moodBeforeLand}→${r1(S.player.mood)}｜蜕变${transformed}轴｜自答:${ans}｜记忆${btMemoryId}`);
+  renderState();
+}
+
+/* ================= tabs ================= */
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  t.classList.add("on");
+  ["play", "state", "npc", "b6", "rules"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== t.dataset.v));
+});
+
+reset(); decideNpcActions(); refreshCurrentNpcReaction(); renderState(); renderNPC(); render();
+</script>
+</body>
+</html>

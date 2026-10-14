@@ -1,0 +1,931 @@
+[
+  {
+    "source": "Assets/Data/Events/events.json",
+    "id": "e1_lingtian",
+    "text": "入门第三日，你分到半块下等灵田。隔壁外门老弟子孙七病了，他的田荒着——这个月交不上灵谷就要被逐下山。帮他花你三天修炼时间。",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "relation",
+            "label": "陌生"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": -1,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "helped_sun7",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 2,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 2
+          },
+          "text": "你帮我种过田",
+          "type": null
+        },
+        "tag": "慈悲·利益受损",
+        "text": "帮他种田，三天就三天"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "fed_sun7",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_b",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 1,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "你分过我口粮",
+          "type": null
+        },
+        "tag": "折中",
+        "text": "分他一半口粮，让他自己撑"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_c",
+        "memory": null,
+        "tag": "无情",
+        "text": "不管，修炼要紧"
+      }
+    ]
+  },
+  {
+    "source": "Assets/Data/Events/events.json",
+    "id": "e2_cuigucao",
+    "text": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": "fn:e2_a.ctxFn",
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 1,
+            "dir": 0,
+            "id": "cuigu_cao",
+            "key": null,
+            "kind": "item",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "given",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 3,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 3
+          },
+          "text": "你把救命的草白送了我",
+          "type": null
+        },
+        "tag": "慈悲·利益牺牲",
+        "text": "送给他"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 1,
+            "dir": 0,
+            "id": "cuigu_cao",
+            "key": null,
+            "kind": "item",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "loan",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_b",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "你愿意立字据借我",
+          "type": null
+        },
+        "tag": "世故折中",
+        "text": "立字据，日后偿还"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 1,
+            "dir": 0,
+            "id": "cuigu_cao",
+            "key": null,
+            "kind": "item",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "kept",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_c",
+        "memory": null,
+        "tag": "利己",
+        "text": "自己用，筑基要紧"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 200,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "sold",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_d",
+        "memory": null,
+        "tag": "明码标价",
+        "text": "按市价卖给他"
+      }
+    ]
+  },
+  {
+    "source": "Assets/Data/Events/mainline-extra.json",
+    "id": "e9_danfang",
+    "text": "丹房外贴出告示：征看火杂役一名，月结灵谷。你路过时闻到丹香——炉边杂役日日守着，多少能偷学几分火候手法。",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "gain",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": 4,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "谨慎",
+            "delta": 1,
+            "dir": 0,
+            "id": null,
+            "key": null,
+            "kind": "cultivation",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "danfang_work",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e9_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": null,
+          "text": "你在丹房做过一月杂役，看火之余偷学了些手法",
+          "type": null
+        },
+        "tag": "踏实",
+        "text": "应征看火，偷师炼丹手法"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e9_b",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "婉拒，专心自家功课"
+      },
+      {
+        "check": {
+          "ability": "shenShi",
+          "dc": 14,
+          "dice": "d20",
+          "fail": "你刚摸到丹炉边，就被管事弟子当场拿住，罚扫丹房一月。",
+          "inherit": false,
+          "label": "神识判定",
+          "success": "你趁夜混入丹房，顺走了一小瓶成色上佳的丹药，无人察觉。",
+          "type": null
+        },
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "risk",
+            "label": "高"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "sneaked_danfang",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [
+          {
+            "axis": "谨慎",
+            "delta": -3,
+            "dir": 0,
+            "id": null,
+            "key": null,
+            "kind": "mood",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnSuccess": [
+          {
+            "axis": "世故",
+            "delta": 2,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "id": "e9_c",
+        "memory": null,
+        "tag": "投机",
+        "text": "夜里翻墙进去偷师顺丹"
+      }
+    ]
+  },
+  {
+    "source": "Assets/Data/Events/mainline-extra.json",
+    "id": "e10_liqing",
+    "text": "李青房里传出闷哼——他突破未成，气息乱了套，脸色青白交加。凝神散镇上药铺有售，但要灵石；周砚在后山，来回要半个时辰。",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "relation",
+            "label": "相识"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "saved_liqing",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 4,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 4
+          },
+          "text": "我炼功走火，是你花灵石买药救的我——这份情我记一辈子",
+          "type": null
+        },
+        "tag": "慈悲·重金",
+        "text": "自掏灵石，去镇上买凝神散"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_b",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 1,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "我走火时，是你跑去请的周砚",
+          "type": null
+        },
+        "tag": "谨慎·借力",
+        "text": "去后山请周砚出手"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_c",
+        "memory": null,
+        "tag": "旁观",
+        "text": "守在门外，让他自己缓过来"
+      }
+    ]
+  },
+  {
+    "source": "Assets/Data/Events/scene-quiz.json",
+    "id": "sq_fenliang",
+    "text": "同队采药归来，收获只此一份，按规矩该归你。领队却多看了你一眼。",
+    "options": [
+      {
+        "id": "sq_fenliang_a",
+        "text": "照规矩收下",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          },
+          {
+            "dimension": "risk",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_fenliang_b",
+        "text": "分他一半，图个清静",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "mood",
+            "delta": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  },
+  {
+    "source": "Assets/Data/Events/scene-quiz.json",
+    "id": "sq_luonan",
+    "text": "山道转弯，见一名同门跌坐在地，小腿有血。远处暮色四合，妖气隐隐。",
+    "options": [
+      {
+        "id": "sq_luonan_a",
+        "text": "背他下山",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 3
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_luonan_b",
+        "text": "留下伤药，独自先归",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_luonan_c",
+        "text": "装作没看见，快步走开",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 3
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  }
+]

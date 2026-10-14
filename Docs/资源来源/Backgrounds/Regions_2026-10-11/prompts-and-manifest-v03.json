@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-11",
+  "revision": "v03",
+  "method": "Built-in image_gen: lighting-weather edits of individual v02 backgrounds",
+  "intent": "Retain subject and composition; differentiate region palettes, time of day, weather and localized light; reduce universal mist/golden sunset",
+  "status": "Imported into Unity; active per-region backgrounds; validated in six actual Player runs.",
+  "assets": [
+    {
+      "id": "qingxuan_outer",
+      "name": "青玄宗·外门",
+      "file": "bg_qingxuan_outer_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_qingxuan_outer_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-ecf8d665-44ea-430f-8687-6392c36c800a.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nClear crisp late-morning daylight after wind has swept the mountains clean. Pale azure open sky with a few small defined white clouds, distant mountain ridges clearly visible with only subtle natural aerial perspective. Blue-grey tiled roofs, ivory stone stairways and balustrades, fresh muted pine greens, restrained vermilion timber accents. Neutral clean sunlight with cool architectural shadows; windows unlit in daytime. Mood is dignified, orderly, energetic and welcoming. Remove heavy cloud sea and veiling fog throughout, remove ochre autumn dominance and warm golden backlight; preserve mountains and every main building. This must read as a bright clear sect courtyard, not a sunset mountain dream.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_qingxuan_outer_pencil_v03.png"
+    },
+    {
+      "id": "qingxuan_hou",
+      "name": "青玄宗·后山",
+      "file": "bg_qingxuan_hou_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_qingxuan_hou_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-c9ea5e80-5028-4d82-b296-1fa31ea12790.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nA lush secluded green forest under a dense summer canopy, softly lit by cool diffuse daylight with a few narrow pale shafts filtered through leaves. Make the forest palette muted emerald, moss green, bamboo jade and dark cool bark rather than autumn ochre; pale flowers and small herbs remain visible. Stream is clear green-grey with white cascades. Forest shadows create intimacy and quiet uncertainty. Remove cloudy white haze and the golden sky glow; distant cliffs glimpsed through foliage, waterfall distinct with only tiny localized spray near its base, no atmospheric mist overlay. Preserve all paths, bridge, pavilion, gatherers, herbs and waterfall.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_qingxuan_hou_pencil_v03.png"
+    },
+    {
+      "id": "duanjianya",
+      "name": "断剑崖",
+      "file": "bg_duanjianya_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_duanjianya_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-051d5789-d32d-46be-b1c7-e41e5b65b32f.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nA cold blustery exposed gorge beneath a storm-front sky. Steel-blue and slate-grey crags, deep cool shadows, dry desaturated straw grass, charcoal layered clouds with a narrow pale silver gap providing restrained directional light. Peaks must remain legible and the huge broken blade-shaped rock pillar clearly focal. Remove the billowing cloud sea and golden sunshine; reveal a dark shadowed abyss with only thin low isolated cloud ribbons far below. Distant ridges cool and severe. Wind conveyed by grass and clothing; subtle oncoming rain at far horizon, no theatrical lightning or effects. Preserve the ledge trail, travelers, wolves and all main geology. Threatening, austere, dramatically cooler and darker than the other regions.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_duanjianya_pencil_v03.png"
+    },
+    {
+      "id": "lingtian",
+      "name": "青玄宗·灵田",
+      "file": "bg_lingtian_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_lingtian_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-0f78d64e-db12-4837-b153-7adddd7b96d7.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nA clear bright productive early-summer day with clean pale blue sky and small white clouds. Expansive terraces alternate fresh muted green growing grain, light straw-gold mature patches and orderly green herb plots; sunlit irrigation water glints softly. Mountains readable and natural with very little aerial haze, no cloud blanket between architecture, no golden sunset sky, no glowing windows. Light is neutral daytime, gentle but well-defined shadows. Colors green, pale wheat, cream stone and sky blue, brighter and more pastoral than the forest. Preserve all terrace layouts, workers, waterwheel, irrigation channels, estate halls and granaries. Grounded prosperous agricultural atmosphere.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_lingtian_pencil_v03.png"
+    },
+    {
+      "id": "danfang",
+      "name": "青玄宗·丹房",
+      "file": "bg_danfang_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_danfang_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-6fc71103-67d0-4218-a09a-146ddabbd2bd.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nA nighttime alchemy hall lit chiefly by the furnace flame and a few practical warm lamps. Outside the open gallery and windows is a clear deep indigo night; cool silver moonlight grazes exterior rooflines and white stone balustrades, distant mountain silhouettes crisp and quiet, no daytime haze or clouds. Inside dark russet timber, patinated bronze and muted stone come alive through localized copper-orange furnace light and falloff; keep tools, herbs and work surfaces legible with subtle cool blue reflected fill. Remove pale daylight and the broad atmospheric smoke veil; retain only a small delicate curl of vapor directly from the furnace, no smoky room. Preserve furnace shape, pillars, worktables, apprentices and architectural layout. Intimate focused craft, markedly darker but not black or unreadable.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_danfang_pencil_v03.png"
+    },
+    {
+      "id": "xiaozhen",
+      "name": "青溪镇",
+      "file": "bg_xiaozhen_pencil_v03.png",
+      "editTarget": "D:\\Unity6_Migration\\ArtDrafts\\Backgrounds\\Regions_2026-10-11\\bg_xiaozhen_pencil_v02.png",
+      "generatedSource": "C:\\Users\\26592\\.codex\\generated_images\\01a128ed-ef7c-76a1-85e3-10b9764fd621\\exec-20d7027b-eb62-4c49-90d0-673d6aca639c.png",
+      "prompt": "Use case: lighting-weather. Edit image 1, the supplied region background. Keep the main subject content, building and terrain layout, perspective, camera framing, relative object positions, tiny characters, and delicate graphite/colored-pencil plus watercolor-paper illustration style. Keep the same landscape aspect ratio. This is an environmental light/weather/palette revision for stronger differentiation among game regions, NOT a new scene or compositional redesign. Preserve high-quality fine hand-drawn texture, natural restrained saturation. No text, UI, borders, watermark, new buildings, new characters, photorealistic or 3D rendering. Do not apply the old universal golden sunset and milky fog look. Specific requested changes follow:\nA rainy-season town just after a shower at blue hour, with an overcast lavender-grey sky, wet slate roofs and damp stone streets, richly legible cool blue-green creek water. Mountains visible as subdued cool silhouettes without cloud sea or thick fog. Small puddles and rain-wet stones catch localized warm lantern reflections; inn windows and market lanterns glow amber but no golden sky glow or sunset sun. Trees now cool willow green rather than autumn yellow. Town feels busy, worldly and lived-in, shop awnings shelter goods; keep people and cargo readable. Preserve all bridges, boats, shops, stalls, creek layout and distant architecture. No active heavy rainfall obscuring scene, no pervasive mist. Contrast wet cool surroundings against small warm human lights.",
+      "unityAssetPath": "Assets/Resources/Art/Regions/V03/bg_xiaozhen_pencil_v03.png"
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+[
+  {
+    "id": "as_houshan_rescue",
+    "title": "山道上的呼救",
+    "text": "后山探索返程，天色渐暗。石阶下有人低声求助，一名外门杂役靠着树根，小腿被碎石划开。\n他把装满树种的竹筐推到一旁：‘我替药圃送种，没想到旧路塌了。能不能带个口信？’\n你已会运气，却不能隔空把人稳稳搬过湿滑的石阶。亲自背他要多费半日，护脉草可以暂缓伤势；巡山队明日才到。",
+    "actionTrigger": {
+      "action": "explore",
+      "location": "qingxuan_hou",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 3
+    },
+    "options": [
+      {
+        "id": "as_rescue_carry",
+        "text": "背他沿旧道下山 · 1行动，稳步判定",
+        "actionPoints": 1,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "check": {
+          "abilityCheck": true,
+          "dice": "d20",
+          "ability": "genGu",
+          "dc": 12,
+          "label": "背负过阶",
+          "assistLabel": "引灵稳步",
+          "preparation": "根骨越强，背负越稳。成功把人送下山；失手仍能改寻帮手。"
+        },
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 3
+          }
+        ],
+        "effectsOnFail": [
+          {
+            "kind": "mood",
+            "delta": -2
+          }
+        ],
+        "memory": {
+          "text": "后山归途，我尝试背起受伤的杂役，沿湿滑旧道下山。",
+          "importance": 2
+        },
+        "nextOnFail": "as_houshan_rescue_retry",
+        "resultOnSuccess": "你稳住脚步，把他送到山脚的值守棚。看守接过竹筐，说药圃明日会来领树种。杂役报了姓名：阿禾。你记住了这次同行，树种的差事也终于有人接手。",
+        "resultOnFail": "湿滑石阶让你几乎失足。你及时退回树下，两人没有跌下去，但半日余力已耗尽，心境−2。阿禾抓住树根喘息片刻，示意你别再走那条旧道。"
+      },
+      {
+        "id": "as_rescue_herb",
+        "text": "留下护脉草，指给他值守棚方向 · 护脉草×1",
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          }
+        ],
+        "effects": [
+          {
+            "kind": "item",
+            "id": "humai_cao",
+            "delta": -1
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          }
+        ],
+        "memory": {
+          "text": "后山归途，我把一株护脉草交给受伤杂役，并说明值守棚的方向。",
+          "importance": 2
+        },
+        "resultOnSuccess": "你教他嚼碎护脉草敷住伤处，又在路口摆好指向值守棚的石标。他说自己叫阿禾。你继续返宗，尚不知道他何时能够下山；这株草已经交出，不能再拿来复命或自用。"
+      },
+      {
+        "id": "as_rescue_leave",
+        "text": "告诉他巡山队明日会到，继续返宗 · 无额外费用",
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "risk",
+            "label": "无"
+          }
+        ],
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "谨慎",
+            "dir": 1,
+            "w": 1
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "memory": {
+          "text": "后山归途，我说明巡山队的时刻，却没有留下陪同受伤杂役。",
+          "importance": 1
+        },
+        "resultOnSuccess": "你把巡山队的时刻告诉他，独自回到宗门。你没有看到后续救援，不能把他安全归来记作自己的经历。药圃送种这件小事，仍要等别人接手。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "探索返程，石阶下有人求助。一名外门杂役靠着树根，装树种的竹筐倒在一旁。"
+      },
+      {
+        "speaker": "ahe",
+        "text": "我叫阿禾，替药圃送种。旧路塌了，小腿划伤，能不能替我带个口信？"
+      },
+      {
+        "speaker": "player",
+        "text": "旧道湿滑，亲自背你要多花半日。我也能留草药，或告诉你巡山队的安排。"
+      },
+      {
+        "speaker": "ahe",
+        "text": "你会运气，也不能隔空把我搬下去。能帮到哪一步，就说清哪一步。"
+      }
+    ]
+  },
+  {
+    "id": "as_houshan_rescue_retry",
+    "title": "石阶过不去之后",
+    "text": "树下尚可避风，旧道却不能再冒险。阿禾把干粮分出一半：‘别再摔了，等巡山队吧。’\n你可以陪他等到明日，以整整一天换一个稳妥办法；也可以摆好路标，先行返宗。等待期间没有另外修炼的收益。",
+    "options": [
+      {
+        "id": "as_rescue_wait",
+        "text": "陪他等巡山队 · 连续1天，供干粮，不另耗行动",
+        "days": 1,
+        "memory": {
+          "text": "背负过阶失手后，我陪受伤杂役等到巡山队，把人和树种交给值守弟子。",
+          "importance": 2
+        },
+        "resultOnSuccess": "你们在树下守了一夜。天亮时，巡山弟子循路标赶来，用担架接过阿禾。领队打开竹筐，确认树种完好，答应替他送去药圃。阿禾向你点点头。回宗时已是翌日，原定的吐纳只能另寻时间。"
+      },
+      {
+        "id": "as_rescue_retry_leave",
+        "text": "摆好路标，先行返宗 · 无额外费用",
+        "memory": {
+          "text": "背负过阶失手后，我摆好路标，先行返宗。",
+          "importance": 1
+        },
+        "resultOnSuccess": "你把显眼的石块摆在巡山必经处，让他留在树下避风，自己返宗。你确实尝试过援手，也确实没有陪到最后；此后的救援结果尚未亲见。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "石阶险些让两人再次摔倒。树下暂可避风，旧道不能再冒险。"
+      },
+      {
+        "speaker": "ahe",
+        "text": "别再摔了，等巡山队吧。我把干粮分你一半。"
+      },
+      {
+        "speaker": "player",
+        "text": "陪你等到明日，会花一整天；我也能摆好路标先去报信。"
+      },
+      {
+        "speaker": "ahe",
+        "text": "都比硬闯强。等在这里，就没有另外修炼的收益了。"
+      }
+    ]
+  },
+  {
+    "id": "as_expedition_division",
+    "title": "药篓放上桌之后",
+    "npc": "sun7",
+    "actionTrigger": {
+      "action": "expedition_return",
+      "location": "qingxuan_outer",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 0,
+      "expeditionStage": 4
+    },
+    "text": "孙七在外门值守棚旁等你，面前摊着师弟的用药单。\n‘药图是我给的，下崖和避狼却是你自己走的。按先前说好的，收获归你。若能匀一株，我替师弟记这份情；不能匀，我再去药圃问。’\n你把药篓放上桌。药力留给自己，或交给别人，只能各有去处。孙七没有伸手拿你的药。",
+    "options": [
+      {
+        "id": "as_division_share",
+        "text": "匀一株给孙七代交 · 余下本次药材自用，每株准备+8",
+        "expeditionDisposition": "share",
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          }
+        ],
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          }
+        ]
+      },
+      {
+        "id": "as_division_keep",
+        "text": "依约全部留作自用 · 本次每株准备+8，心境+2",
+        "expeditionDisposition": "keep",
+        "effects": []
+      },
+      {
+        "id": "as_division_store",
+        "text": "说明去向，暂不交药或炼化 · 保留现存库存，无即时收益",
+        "expeditionDisposition": "store",
+        "effects": []
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "药篓放上桌，孙七摊开师弟的用药单。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "药图是我给的，下崖与避狼却是你走的。按先前说好的，收获归你。"
+      },
+      {
+        "speaker": "player",
+        "text": "你想让我匀一株？"
+      },
+      {
+        "speaker": "sun7",
+        "text": "能匀，我替师弟记这份情；不能匀，我再去药圃问。"
+      },
+      {
+        "speaker": "player",
+        "text": "分给别人、自己炼化，或者先存着，只能各有去处。"
+      }
+    ]
+  },
+  {
+    "id": "as_market_dispute",
+    "title": "价牌背面的旧字",
+    "sceneLabel": "青溪坊市",
+    "text": "交易刚结清，邻摊却传来争执。一名年轻散修买了四斤灵谷，摊主收下一枚灵石，又说他手里的旧筹牌要补一枚换牌费。\n散修指着价牌：‘牌上明明只写一石四斤。’摊主把牌翻过来，说细则在背面。\n你刚做过同样的买卖，知道眼前的兑换价，却还没看清那行旧字。查价要费半日；垫款会实付一枚灵石，不保证有人偿还。",
+    "actionTrigger": {
+      "action": null,
+      "location": "xiaozhen",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 3,
+      "actions": [
+        "trade_sell",
+        "trade_buy"
+      ]
+    },
+    "options": [
+      {
+        "id": "as_market_proof",
+        "text": "核对价牌与筹牌，替他作证 · 1行动，辨字判定",
+        "resultOnSuccess": "你擦去价牌背面的旧灰，发现换牌费早已划销。摊主无话可说，把灵谷交给青年，也重新挂出清楚的价牌。青年向你道谢，背起粮袋往工棚走。",
+        "actionPoints": 1,
+        "check": {
+          "abilityCheck": true,
+          "dice": "d20",
+          "ability": "shenShi",
+          "dc": 11,
+          "label": "辨认旧字",
+          "assistLabel": "引灵照字"
+        },
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "social",
+            "label": "有人"
+          }
+        ],
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          }
+        ],
+        "effectsOnSuccess": [
+          {
+            "kind": "flag",
+            "key": "market_resolution",
+            "value": "proof"
+          }
+        ],
+        "nextOnFail": "as_market_unclear",
+        "resultOnFail": "灰迹遮住了旧字，你无法当场证明这笔费用已经作废。半日余力已耗，摊主仍不肯放下粮袋。青年握着空筹牌等你开口；查验失手不替你决定接下来怎样做。",
+        "memory": {
+          "text": "青溪坊市交易后，我花半日核对旧价牌，尝试替受阻的散修作证。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_market_pay",
+        "text": "代垫这枚灵石，先让他取粮 · 灵石×1，无额外行动",
+        "resultOnSuccess": "你把一枚灵石放上桌，让青年先取走粮袋。他说自己叫陆平，初来坊市，还没领到搬货的工钱。你提醒他保留筹牌；这是一笔实际付出的帮助，尚未约定偿还。",
+        "effects": [
+          {
+            "kind": "resource",
+            "key": "spiritStone",
+            "delta": -1
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "flag",
+            "key": "market_resolution",
+            "value": "pay"
+          },
+          {
+            "kind": "flag",
+            "key": "market_fee_paid",
+            "value": 1
+          }
+        ],
+        "memory": {
+          "text": "我在青溪坊市替陆平垫了一枚灵石，让他先取走灵谷。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_market_leave",
+        "text": "不介入这次争执，继续办自己的事 · 无额外费用",
+        "resultOnSuccess": "你收好自己的货物离开，没有替他证明价牌，也没有垫款。争执还未结束；你只知道他当时留在摊前，不能把后来可能得到的帮助算作自己做过的事。",
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "谨慎",
+            "dir": 1,
+            "w": 1
+          },
+          {
+            "kind": "flag",
+            "key": "market_resolution",
+            "value": "leave"
+          }
+        ],
+        "memory": {
+          "text": "坊市交易后，我没有介入邻摊的旧筹牌争执。",
+          "importance": 2
+        }
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "交易刚结清，邻摊又为旧筹牌起争执。年轻散修陆平攥着空粮袋。"
+      },
+      {
+        "speaker": "luping",
+        "text": "牌上明明写一石四斤，摊主现在又说要补一枚换牌费。"
+      },
+      {
+        "speaker": "player",
+        "text": "我刚做过同样的买卖，但还没看清牌背面的旧字。"
+      },
+      {
+        "speaker": "luping",
+        "text": "我得赶去工棚接搬货，今天的名额快满了。"
+      },
+      {
+        "speaker": "player",
+        "text": "查验要费半日，代垫就实付一枚灵石。帮忙不能先假定以后一定有人还我。"
+      }
+    ]
+  },
+  {
+    "id": "as_market_unclear",
+    "title": "没能看清之后",
+    "sceneLabel": "青溪坊市",
+    "text": "那行字一时辨不清，围观者也没有见过旧规。陆平说再拖下去，工棚今天的搬货名额就满了。\n你可以先垫一枚灵石，让他取粮；也可以指给他坊市值事的位置，结束自己的介入。没有钱或余力时，仍能把事情交给有职责处理的人。",
+    "options": [
+      {
+        "id": "as_market_pay_later",
+        "text": "先垫一枚灵石 · 灵石×1，不再收查验行动",
+        "resultOnSuccess": "你实付一枚灵石，让陆平拿到粮袋。他把筹牌仔细收好，打算收工后再向值事问明规矩。你已经花过查验的余力，此刻没有再被收取一次行动。",
+        "effects": [
+          {
+            "kind": "resource",
+            "key": "spiritStone",
+            "delta": -1
+          },
+          {
+            "kind": "flag",
+            "key": "market_resolution",
+            "value": "pay"
+          },
+          {
+            "kind": "flag",
+            "key": "market_fee_paid",
+            "value": 1
+          }
+        ],
+        "memory": {
+          "text": "查价失手后，我仍替陆平垫了一枚灵石。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_market_refer",
+        "text": "告诉他值事的位置，先行离开 · 无额外费用",
+        "resultOnSuccess": "你指向街口的值事棚，告诉他带好筹牌，随后继续自己的事。你没有看到最终裁定，但给了一个可以继续申诉的去处。",
+        "effects": [
+          {
+            "kind": "flag",
+            "key": "market_resolution",
+            "value": "refer"
+          }
+        ],
+        "memory": {
+          "text": "我未能辨清旧价牌，便告诉陆平值事棚的位置，结束自己的介入。",
+          "importance": 2
+        }
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "旧字暂时辨不清，围观者也说不出旧规。"
+      },
+      {
+        "speaker": "luping",
+        "text": "再拖下去，工棚今天就没有我的名额了。"
+      },
+      {
+        "speaker": "player",
+        "text": "我能先垫一枚灵石，也能指给你坊市值事的位置。"
+      },
+      {
+        "speaker": "luping",
+        "text": "指路也好。我还得自己把粮和差事办成。"
+      }
+    ]
+  },
+  {
+    "id": "as_market_revisit",
+    "title": "工棚前的第二次相见",
+    "sceneLabel": "坊市近况",
+    "text": "几日后交易归来，你又遇到邻摊那名散修。他已在工棚接了搬货差事，棚外晾着一件洗净的短衫。坊市没有因此换了天地，这个人却找到了下一顿饭的来处。",
+    "textVariantFlag": "market_resolution",
+    "textVariants": {
+      "proof": "陆平认出你，说值事后来统一重写了几块旧价牌。他这几日在工棚搬货，已能按清楚的价钱买粮。\n‘那天你把旧字擦出来，我才知道可以拿着凭据把话说清。’他用扁担比划起搬货时稳住呼吸的办法。",
+      "pay": "陆平在工棚前向你道谢：‘那天取到粮，我才赶上搬货的差事。这几日够吃了，工钱还没全结。’\n他没有凭空拿出一笔回款，也没有装作那枚灵石不曾收过。他愿把搬货时摸出的吐纳窍门讲给你听。",
+      "leave": "陆平说自己后来找了值事，凭筹牌取回粮袋，又在工棚接到差事。你没有参加那次裁定；这是他此刻亲口告诉你的近况。\n他并未把你当成那天的救助者，只说搬货时学会了稳住呼吸，若有空可以交流。",
+      "refer": "陆平说他按你指的方向找到值事，旧筹牌的费用终于问清了。几日搬货让他能自己买粮。\n你并未替他完成申诉，但那个去处确实派上了用场。他愿谈谈搬货时摸出的吐纳窍门。"
+    },
+    "actionTrigger": {
+      "action": null,
+      "location": "xiaozhen",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 3,
+      "actions": [
+        "trade_sell",
+        "trade_buy"
+      ],
+      "resolvedSceneId": "as_market_dispute",
+      "minDaysAfterResolved": 3,
+      "requiredFlag": "market_resolution"
+    },
+    "options": [
+      {
+        "id": "as_market_learn",
+        "text": "听他讲负重吐纳，实际试一遍 · 1行动，筑基准备+4",
+        "resultOnSuccess": "你跟着陆平绕工棚走了一圈，试着让步伐与吐纳相合。方法朴素，却让你发现自己用力时的一处急促。半日练习已计入准备，彼此也记住了这次交谈。",
+        "actionPoints": 1,
+        "cultProgress": 4,
+        "memory": {
+          "text": "我在工棚与陆平交流负重吐纳，实际练习了半日。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_market_greet",
+        "text": "聊几句近况，继续自己的事 · 无额外费用",
+        "resultOnSuccess": "你听完他的近况，互道一声珍重。陆平回棚抬货，你继续修行；此次交谈没有替你增加修为，也没有把他的生活写成你的功劳。",
+        "memory": {
+          "text": "我在坊市再遇陆平，听他讲了几日来的工棚生活。",
+          "importance": 2
+        }
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "几日后的坊市，陆平已在工棚接了搬货差事。棚外晾着洗净的短衫。"
+      },
+      {
+        "speaker": "luping",
+        "text": "我现在有下一顿饭的着落了。你想不想看看负重时怎么配吐纳？"
+      },
+      {
+        "speaker": "player",
+        "text": "实际练半日，才算学到方法。"
+      },
+      {
+        "speaker": "luping",
+        "text": "对。没余力也能聊两句，别把招呼算成已经练过。"
+      }
+    ]
+  },
+  {
+    "id": "as_relic_found",
+    "title": "岩缝中的绣纹钱袋",
+    "sceneLabel": "断剑崖探索",
+    "text": "探索返程，岩缝里露出一角旧布。你拾起一只绣着青线的钱袋，内有两枚灵石与一张被雨水泡皱的矿路便笺。\n便笺上的姓名还看不清，袋口却系着宗门常用的结。四下无人，这两枚灵石尚不属于你的钱囊。\n花半日辨认便笺，或带去外门值守棚登记，都可能找到失主。直接取走财物会留下你的实际选择。",
+    "actionTrigger": {
+      "action": "explore",
+      "location": "duanjianya",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 3
+    },
+    "options": [
+      {
+        "id": "as_relic_read",
+        "text": "展开湿纸，辨认矿路便笺 · 1行动，辨字判定",
+        "resultOnSuccess": "你把湿纸压平，辨出了陈墨的名字和一处铁矿旧标。钱袋仍由你暂持，两枚灵石没有加入你的钱包；接下来需要决定是否交还。",
+        "actionPoints": 1,
+        "check": {
+          "abilityCheck": true,
+          "dice": "d20",
+          "ability": "shenShi",
+          "dc": 11,
+          "label": "辨认便笺",
+          "assistLabel": "引灵显墨"
+        },
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "谨慎",
+            "dir": 1,
+            "w": 1
+          }
+        ],
+        "nextOnSuccess": "as_relic_handover",
+        "nextOnFail": "as_relic_unclear",
+        "resultOnFail": "纸上墨迹晕成一团，你暂时辨不出姓名。半日余力已耗，钱袋仍在；可以带到值守棚让记簿弟子查认，也可以决定不再处理。",
+        "memory": {
+          "text": "我在断剑崖拾得绣纹钱袋，花半日尝试辨认其中的矿路便笺。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_relic_register",
+        "text": "带回外门，请值守棚查认 · 1行动",
+        "resultOnSuccess": "你把钱袋带回外门。记簿弟子认出陈墨的矿路字迹，说他前些日子报过失物。两枚灵石还封在袋里，并未算进你的钱包；登记之后，再决定交还或放弃。",
+        "actionPoints": 1,
+        "effects": [
+          {
+            "kind": "location",
+            "id": "qingxuan_outer"
+          }
+        ],
+        "nextOnSuccess": "as_relic_handover",
+        "memory": {
+          "text": "我把拾得的钱袋带到外门值守棚查认，得知失主是陈墨。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_relic_take",
+        "text": "取走两枚灵石，放下空袋 · 无额外行动",
+        "resultOnSuccess": "你将两枚灵石收进自己的钱囊，留下空袋与便笺。你没有向任何人说明这件事，陈墨也不会凭空知道是谁取走了钱。两枚钱已经从失物转入你的钱包，不能重复领取。",
+        "purseDisposition": "keep",
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "memory": {
+          "text": "我在断剑崖取走遗失钱袋中的两枚灵石，没有登记交还。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_relic_leave",
+        "text": "将钱袋留在显眼石台，继续探索 · 无额外费用",
+        "resultOnSuccess": "你把钱袋移到避雨的石台，便于后来的人发现，随后离开。钱仍留在原处，没有加入你的钱包。你没有看见失主取回它，也未得到已经归还的凭据。",
+        "purseDisposition": "leave",
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "谨慎",
+            "dir": 1,
+            "w": 1
+          }
+        ],
+        "memory": {
+          "text": "我将断剑崖的钱袋放到显眼石台，未取财物，也未亲见失主找回。",
+          "importance": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_relic_unclear",
+    "title": "便笺辨不清",
+    "sceneLabel": "失物待认",
+    "text": "墨迹暂时无法辨清。外门值守棚有失物簿，能够接手查认；钱袋也仍可放回原处。\n已经花掉的辨认行动不会再收费。带回登记另费一次行动；若今日无余力，可以放回石台结束此事。",
+    "options": [
+      {
+        "id": "as_relic_register_later",
+        "text": "带回外门登记查认 · 1行动",
+        "resultOnSuccess": "值守弟子对照失物簿，认出了陈墨的青线钱袋。你带来的两枚灵石仍封在里面。便笺没能当场辨清，也没有让这条交还之路消失。",
+        "actionPoints": 1,
+        "effects": [
+          {
+            "kind": "location",
+            "id": "qingxuan_outer"
+          }
+        ],
+        "nextOnSuccess": "as_relic_handover",
+        "memory": {
+          "text": "便笺辨认失败后，我仍带钱袋回外门查认。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_relic_leave_later",
+        "text": "钱袋放回石台，结束处理 · 无额外费用",
+        "resultOnSuccess": "你把钱袋放在避雨石台，保留其中的两枚灵石，自己返程。失物没有交到值守棚，归还结果尚不明确。",
+        "purseDisposition": "leave",
+        "memory": {
+          "text": "辨认失败后，我把钱袋放回石台，未交到失物簿。",
+          "importance": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_relic_handover",
+    "title": "失物簿上的名字",
+    "sceneLabel": "失物交还",
+    "text": "钱袋的失主已辨明，是同门陈墨。袋中的两枚灵石还封存着。\n外门值守棚可以代交并出具回执；陈墨不必凭空出现在你身旁。你也可以改主意取走财物，那不会得到交还的记录。",
+    "options": [
+      {
+        "id": "as_relic_return",
+        "text": "交到外门值守棚，取回执 · 无额外行动",
+        "resultOnSuccess": "值守弟子核对两枚灵石，收好钱袋，在失物簿上记下你的名字并交给你回执。陈墨会收到通知；钱已归回他的账上，不在你的钱包里。你此刻还未与他当面交谈。",
+        "purseDisposition": "return",
+        "effects": [
+          {
+            "kind": "location",
+            "id": "qingxuan_outer"
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          }
+        ]
+      },
+      {
+        "id": "as_relic_change_mind",
+        "text": "取走两枚灵石，不交失物簿 · 无额外行动",
+        "resultOnSuccess": "你把两枚灵石收进钱囊，没有完成交还登记。陈墨没有收到这份回执，也没有获得你的共同经历；便笺辨明了失主，却没有替你作决定。",
+        "purseDisposition": "keep",
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "memory": {
+          "text": "已辨明失主后，我仍取走两枚灵石，没有交还登记。",
+          "importance": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_relic_revisit",
+    "title": "值守棚转来的回信",
+    "sceneLabel": "失物回响",
+    "text": "几日后，你在外门办事，值守弟子递来陈墨托转的回信：两枚灵石已收回，矿路便笺也晾干了。\n‘那是下次买铁料的本钱。你没拿走，我就不必先借一笔债。’信里附了一页陈墨记下的行路吐纳法。\n这是他收到失物后的回应，不是你在拾袋时就知道的事。你可以花半日照着试练，或收好回信以后再读。",
+    "actionTrigger": {
+      "action": null,
+      "location": "qingxuan_outer",
+      "realmId": "lianqi",
+      "minLevel": 1,
+      "minDays": 3,
+      "actions": [
+        "explore",
+        "trade_sell"
+      ],
+      "resolvedSceneId": "as_relic_handover",
+      "resolvedOptionId": "as_relic_return",
+      "minDaysAfterResolved": 3
+    },
+    "options": [
+      {
+        "id": "as_relic_practice",
+        "text": "照回信练习行路吐纳 · 1行动，筑基准备+4",
+        "resultOnSuccess": "你照陈墨标出的行路节奏试练半日，发现背负行装时也能让气息走稳。准备增加四点，回信的办法已经实际用过；两枚灵石仍归陈墨，没有作为奖励再发一次。",
+        "actionPoints": 1,
+        "cultProgress": 4,
+        "memory": {
+          "text": "收到陈墨的失物回信后，我照其中的方法实际练习了半日。",
+          "importance": 2
+        }
+      },
+      {
+        "id": "as_relic_letter",
+        "text": "收好回信，继续办事 · 无额外费用",
+        "resultOnSuccess": "你收好回信与回执，知道陈墨已取回失物。没有花时间练习，便没有新增药力或修为；这次交还仍是彼此确实知道的经历。",
+        "memory": {
+          "text": "我收到了陈墨取回钱袋后的回信，尚未按信中的方法练习。",
+          "importance": 2
+        }
+      }
+    ]
+  }
+]

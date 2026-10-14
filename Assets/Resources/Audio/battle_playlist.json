@@ -1,0 +1,18 @@
+{
+  "tracks": [
+    {
+      "resource": "Audio/Battle/battle_01",
+      "title": "绝峰对决 · 版本一",
+      "source": "MUSIC/Suno _ AI Music.m4a",
+      "duration": 104.81351473922902,
+      "sha256": "5a5d16c5e6c59ab9d9bc62714e533d9bddaa1e60e97ad4666fc47f537dbbe0a0"
+    },
+    {
+      "resource": "Audio/Battle/battle_02",
+      "title": "绝峰对决 · 版本二",
+      "source": "MUSIC/Suno _ AI Music (1).m4a",
+      "duration": 104.69351473922903,
+      "sha256": "8c5e2c336c25f20a49218bb55ea61ec75267c08f253614604c7bd62b698ee1d8"
+    }
+  ]
+}

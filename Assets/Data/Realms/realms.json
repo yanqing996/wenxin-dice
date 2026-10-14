@@ -1,0 +1,18 @@
+[
+  {
+    "breakName": "筑基",
+    "gate": 8,
+    "id": "lianqi",
+    "maxLevel": 9,
+    "name": "炼气",
+    "next": "zhuji"
+  },
+  {
+    "breakName": null,
+    "gate": null,
+    "id": "zhuji",
+    "maxLevel": null,
+    "name": "筑基",
+    "next": null
+  }
+]

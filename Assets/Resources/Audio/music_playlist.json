@@ -1,0 +1,46 @@
+{
+  "tracks": [
+    {
+      "resource": "Audio/Music/track_01",
+      "title": "初入宗门 · 版本一",
+      "source": "Suno _ AI Music.m4a",
+      "duration": 197.21351473922903,
+      "sha256": "9f04fc8dc4c49a1c853a0c95da6640f53593d464f9eb0acd38d6caf7552f8555"
+    },
+    {
+      "resource": "Audio/Music/track_02",
+      "title": "初入宗门 · 版本二",
+      "source": "Suno _ AI Music (1).m4a",
+      "duration": 204.01351473922904,
+      "sha256": "322a82605d5c35f54ab9fdc70d0532341af2b43323a5d3281d695d333547c992"
+    },
+    {
+      "resource": "Audio/Music/track_03",
+      "title": "初入宗门 · 试听一",
+      "source": "Suno _ AI Music (2).m4a",
+      "duration": 60.013514739229024,
+      "sha256": "294a9ae19db93f4e356496cb70878cb267bc27c504e137d51bff538b23086704"
+    },
+    {
+      "resource": "Audio/Music/track_04",
+      "title": "初入宗门 · 试听二",
+      "source": "Suno _ AI Music (3).m4a",
+      "duration": 60.013514739229024,
+      "sha256": "b431003391d2c0077ccdc90715490b28c72561c206d722727a19204cb7fd5755"
+    },
+    {
+      "resource": "Audio/Music/track_05",
+      "title": "国风曲 · 版本一",
+      "source": "Create.m4a",
+      "duration": 191.01868480725625,
+      "sha256": "4ec0ab26d1f0dcb54cd3a2e5f3d358838ea5fcbf8238db40245a679e12dd40f0"
+    },
+    {
+      "resource": "Audio/Music/track_06",
+      "title": "国风曲 · 版本二",
+      "source": "Create (1).m4a",
+      "duration": 191.01868480725625,
+      "sha256": "43f97f0683ca473db43f4e0416ff3a3dd33f8fb391eec9dcc66b997816041ceb"
+    }
+  ]
+}

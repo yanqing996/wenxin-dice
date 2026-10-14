@@ -1,0 +1,12 @@
+{
+  "build": {
+    "version": "0.5.2-ui-focus.20261014",
+    "unity": "6000.6.5f1",
+    "createdUtc": "2026-10-14T06:00:29.2929947Z",
+    "sourceSha256": "54390ace282e70cda7ee0132d4775a69934bb5eeffbd65f4a55a3433cfd82878"
+  },
+  "sourceFilesVerified": 672,
+  "manifestSha256": "54390ace282e70cda7ee0132d4775a69934bb5eeffbd65f4a55a3433cfd82878",
+  "dataMatch": true,
+  "assemblySha256": "c892aaaf5a9ba096ccb20391e5701ad51cd39b9a26f3d77ae0ffcf6d9601a8c5"
+}

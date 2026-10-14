@@ -1,0 +1,37 @@
+{
+  "ability": {
+    "genGu": 10,
+    "shenShi": 10,
+    "wuXing": 10
+  },
+  "cultivation": {
+    "level": 9,
+    "realm": "炼气九层",
+    "realmId": "lianqi"
+  },
+  "goals": {
+    "primary": null,
+    "secondary": []
+  },
+  "identity": {
+    "faction": "青玄宗",
+    "gender": "未知",
+    "name": "（玩家）",
+    "occupation": "外门弟子"
+  },
+  "innateTraits": {
+    "specialTraits": [],
+    "spiritRoot": "中品普通"
+  },
+  "items": {},
+  "life": {
+    "age": null,
+    "lifespan": null
+  },
+  "location": "qingxuan_outer",
+  "mood": 100,
+  "resources": {
+    "lingGu": 3,
+    "spiritStone": 15
+  }
+}

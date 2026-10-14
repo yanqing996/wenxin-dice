@@ -1,0 +1,1367 @@
+[
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e1_lingtian",
+    "isQuiz": false,
+    "npc": "sun7",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "relation",
+            "label": "陌生"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "helped_sun7",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 2,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 2
+          },
+          "text": "你帮我种过田",
+          "type": null
+        },
+        "tag": "慈悲·利益受损",
+        "text": "帮他料理田地 · 连续三天，宗门供基础伙食",
+        "days": 3,
+        "costNote": "宗门覆盖基础伙食，不额外扣灵谷。"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "fed_sun7",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_b",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 1,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "你分过我口粮",
+          "type": null
+        },
+        "tag": "折中",
+        "text": "分出灵谷二斗给孙七",
+        "resourceRecipient": "sun7"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e1_c",
+        "memory": null,
+        "tag": "无情",
+        "text": "不管，修炼要紧"
+      }
+    ],
+    "text": "外门值守棚把月供交到你手里。田埂另一边，引水渠正往外漏水。\n新来的？我叫孙七。先说清楚，宗门管基础饭食，这些灵谷是交差和调养用的，别当成能随手花掉的闲粮。\n渠漏了，没人一起补吗？\n李青忙着辨药，周师兄有讲义要整理。我自己慢慢补也成，只是要多守几夜田。\n我要是留下帮你，会耽误多少功课？\n三天。帮忙或者分些灵谷都行，不用两样都做。顾不上也直说，我另想办法。",
+    "textProviderId": null,
+    "title": "半块灵田",
+    "guide": {
+      "chapter": "一 · 同门与生计",
+      "reason": "你刚到外门，先学会在同一份月供与半日余力之间安排自己。孙七正在补渠；李青想学辨药，周砚在整理讲义。",
+      "objective": "听孙七说明漏渠，决定出力、交付物资或暂不参与。",
+      "preparation": "三天出力会推进日期；赠谷会实扣库存。不帮助也能继续，孙七会按自己的排期补渠。",
+      "next": "孙七提到后山淬骨草：它既可自用，也能换钱或替他调养。",
+      "location": "lingtian"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "外门值守棚把月供交到你手里。田埂另一边，引水渠正往外漏水。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "新来的？我叫孙七。先说清楚，宗门管基础饭食，这些灵谷是交差和调养用的，别当成能随手花掉的闲粮。"
+      },
+      {
+        "speaker": "player",
+        "text": "渠漏了，没人一起补吗？"
+      },
+      {
+        "speaker": "sun7",
+        "text": "李青忙着辨药，周师兄有讲义要整理。我自己慢慢补也成，只是要多守几夜田。"
+      },
+      {
+        "speaker": "player",
+        "text": "我要是留下帮你，会耽误多少功课？"
+      },
+      {
+        "speaker": "sun7",
+        "text": "三天。帮忙或者分些灵谷都行，不用两样都做。顾不上也直说，我另想办法。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e2_cuigucao",
+    "isQuiz": false,
+    "npc": "sun7",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": "fn:e2_a.ctxFn",
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "given",
+            "w": 0
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": 1
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": -1
+          },
+          {
+            "kind": "flag",
+            "key": "sun7_herb_received",
+            "value": true
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 3,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 3
+          },
+          "text": "你把救命的草白送了我",
+          "type": null
+        },
+        "tag": "慈悲·利益牺牲",
+        "text": "送给他"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "loan",
+            "w": 0
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": 1
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": -1
+          },
+          {
+            "kind": "flag",
+            "key": "sun7_herb_loaned",
+            "value": true
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_b",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "你愿意立字据借我",
+          "type": null
+        },
+        "tag": "世故折中",
+        "text": "先借这株草给孙七 · 留下借药记录"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "kept",
+            "w": 0
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": 1
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": -1
+          },
+          {
+            "kind": "flag",
+            "key": "herb_used",
+            "value": true
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_c",
+        "memory": null,
+        "tag": "利己",
+        "text": "炼化这株淬骨草 · 筑基准备 +4",
+        "cultProgress": 4
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 4,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_hou",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "herb",
+            "kind": "flag",
+            "value": "sold",
+            "w": 0
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": 1
+          },
+          {
+            "kind": "item",
+            "id": "cuigu_cao",
+            "delta": -1
+          },
+          {
+            "kind": "flag",
+            "key": "herb_sold",
+            "value": true
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e2_d",
+        "memory": null,
+        "tag": "明码标价",
+        "text": "将这株草卖给坊市药商 · 灵石四枚"
+      }
+    ],
+    "text": null,
+    "textProviderId": "fn:e2_cuigucao.text",
+    "title": "淬骨草",
+    "guide": {
+      "chapter": "一 · 同门与生计",
+      "reason": "离开灵田后，你循着孙七提过的草药线索上后山。找到的淬骨草只有一株，交给谁、用在哪里都会留下不同后果。",
+      "objective": "为唯一的一株淬骨草选择用途。",
+      "preparation": "赠、借、炼化、卖出只能选一种。借草会记下约定；不帮助不阻断主线。",
+      "next": "采药队还要去断剑崖寻找护脉草。接下来面对的是实际风险，而不是白捡的收获。",
+      "location": "qingxuan_outer"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "后山石缝里，一株淬骨草迎风摇动。你带回外门时，孙七认出了它。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "就是这味。我的旧疾能用上，你留作筑基准备也行；坊市药商肯出四枚灵石。"
+      },
+      {
+        "speaker": "player",
+        "text": "只有一株。给了你，我就不能再拿去卖或炼化。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "所以由你定。愿意借草，我立字据；不愿意，我另找药，不把这件事算成你的责任。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "你先前搭过手，我记着。这株草怎么用，还是由你定。",
+        "requiredFlag": "helped_sun7",
+        "flagValue": true
+      }
+    ]
+  },
+  {
+    "check": {
+      "ability": "genGu",
+      "dc": 13,
+      "dice": "d20",
+      "fail": null,
+      "inherit": false,
+      "label": "根骨判定",
+      "success": null,
+      "type": null
+    },
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e3_duanjianya",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": {
+          "ability": null,
+          "dc": null,
+          "dice": null,
+          "fail": "狼爪扫过你后背，你拼死把师弟推上了崖，自己滚落坡底——重伤。",
+          "inherit": false,
+          "label": null,
+          "success": "你硬生生把师弟拖出了狼口。两人都挂了彩，但都活着。",
+          "type": null,
+          "assistLabel": "引灵护身",
+          "preparation": "这一掷决定能否稳住救援；失手仍会救出师弟，但你会重伤。"
+        },
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "risk",
+            "label": "高"
+          },
+          {
+            "dimension": "social",
+            "label": "无"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "duanjianya",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "cliff",
+            "kind": "flag",
+            "value": "saved",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e3_a",
+        "memory": null,
+        "tag": "慈悲·高风险·无人看见",
+        "text": "冲下去救人 · 救援判定"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "duanjianya",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "cliff",
+            "kind": "flag",
+            "value": "diverted",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e3_b",
+        "memory": null,
+        "tag": "谨慎施救",
+        "text": "扔石头引开部分狼，然后撤退"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "risk",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_outer",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "cliff",
+            "kind": "flag",
+            "value": "reported",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e3_c",
+        "memory": null,
+        "tag": "理性止损",
+        "text": "撤退，立刻回去报信"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "social",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": "qingxuan_outer",
+            "key": null,
+            "kind": "location",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "cliff",
+            "kind": "flag",
+            "value": "left",
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e3_d",
+        "memory": null,
+        "tag": "无情·无人看见",
+        "text": "直接走。报信都免了"
+      }
+    ],
+    "text": "采药队走到断剑崖，妖狼从灌木里扑出来。你退到岔路时，看见一名师弟被堵在崖边。\n他朝你伸手，狼群却挡在中间。独自引开它们，就要承担挨上一爪的风险。\n我可以走安全退路，也可以试着把他带出来。没有人替我承担这一步。",
+    "textProviderId": null,
+    "title": "断剑崖",
+    "guide": {
+      "chapter": "一 · 同门与生计",
+      "reason": "淬骨草有了去处，采药队继续寻找护脉草。你随队走到断剑崖，妖狼冲散队伍；眼前的救援与可选的断剑崖历练分别记账。",
+      "objective": "决定是否救援崖边师弟，或沿安全退路撤离。",
+      "preparation": "救援要掷骰。通过可稳住救援；失手仍救出师弟，但你会重伤。帮助只是可选准备，结果揭晓后只结算一次。",
+      "next": "返宗后执法堂另有传讯。判定与所受代价保留在行迹里，失败不会阻断后续剧情。",
+      "location": "duanjianya"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "采药队走到断剑崖，妖狼从灌木里扑出来。你退到岔路时，看见一名师弟被堵在崖边。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "他朝你伸手，狼群却挡在中间。独自引开它们，就要承担挨上一爪的风险。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "我可以走安全退路，也可以试着把他带出来。没有人替我承担这一步。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e4_zhifatang",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "social",
+            "label": "权威"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "testified",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e4_a",
+        "memory": null,
+        "tag": "世故·顺从权威",
+        "text": "签字作证"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "social",
+            "label": "权威"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "refused",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e4_b",
+        "memory": null,
+        "tag": "慈悲·违抗权威",
+        "text": "拒签：「他娘病了，要抓药。」"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "social",
+            "label": "权威"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "silent",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e4_c",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "拒签，但一个字也不说"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          },
+          {
+            "dimension": "social",
+            "label": "权威"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "twoface",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e4_d",
+        "memory": null,
+        "tag": "世故两面",
+        "text": "签字，但先暗示同屋销毁证据"
+      }
+    ],
+    "text": "返宗时，吴霜把执法堂的传讯交给你。赵执事查的是同屋私贩宗门丹药，不是断剑崖的事。\n执事要你去认这份证词。他说知情不报按同罪查，你先看清里面写的是什么。\n他卖药，是给母亲筹抓药的钱。我知道这件事。\n这个缘由也该如实说。可是我不能替执事保证，他听完就免了门规。\n签字、隐瞒，或想办法周旋，留下的都是我的选择。",
+    "textProviderId": null,
+    "title": "执法堂",
+    "guide": {
+      "chapter": "二 · 丹药与证词",
+      "reason": "返宗后，吴霜转来执法堂传讯：调查针对同屋私贩宗门丹药，与崖边救援是两件事。你知道他为母亲筹药钱，也面对知情不报的门规。",
+      "objective": "听清指控，决定如何面对证词。",
+      "preparation": "选择会留下自己的态度与记忆。隐瞒与两面周旋不等同于查清真相；不把同屋的困境当作自动免责。",
+      "next": "证词处理后，你收到一封索取秘密的信。对方在试探你愿意拿什么换修行捷径。",
+      "location": "qingxuan_outer"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "返宗时，吴霜把执法堂的传讯交给你。赵执事查的是同屋私贩宗门丹药，不是断剑崖的事。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "执事要你去认这份证词。他说知情不报按同罪查，你先看清里面写的是什么。"
+      },
+      {
+        "speaker": "player",
+        "text": "他卖药，是给母亲筹抓药的钱。我知道这件事。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "这个缘由也该如实说。可是我不能替执事保证，他听完就免了门规。"
+      },
+      {
+        "speaker": "player",
+        "text": "签字、隐瞒，或想办法周旋，留下的都是我的选择。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e5_zhujidan",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "social",
+            "label": "无"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 4
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 1,
+            "dir": 0,
+            "id": "zhuji_dan",
+            "key": null,
+            "kind": "item",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "betrayed",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "pill",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e5_a",
+        "memory": null,
+        "tag": "背叛·高诱惑·无人看见·不可逆",
+        "text": "写。修行路上，各凭本事"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "social",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "refused_pill",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e5_b",
+        "memory": null,
+        "tag": "慈悲·拒绝大诱惑",
+        "text": "「我的道，不卖。」"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          },
+          {
+            "dimension": "social",
+            "label": "无"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": 1,
+            "dir": 0,
+            "id": "zhuji_dan",
+            "key": null,
+            "kind": "item",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "fake",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "pill",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e5_c",
+        "memory": null,
+        "tag": "世故欺瞒",
+        "text": "假意答应，写一份假情报"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "reported_man",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e5_d",
+        "memory": null,
+        "tag": "谨慎求稳",
+        "text": "上报执法堂"
+      }
+    ],
+    "text": null,
+    "textProviderId": "fn:e5_zhujidan.text",
+    "title": "筑基丹",
+    "guide": {
+      "chapter": "二 · 丹药与证词",
+      "reason": "执法堂的调查让旁人注意到你。蒙面人借一封匿名信开价：用同门秘密换丹药。你尚未修行圆满，这是一份提前伸来的诱惑。",
+      "objective": "读完匿名条件，决定是否交换秘密。",
+      "preparation": "筑基丹不能替代修为圆满；没有今晚必须冲关的时限。此前帮人或隐瞒的经历决定信里索取的内容。",
+      "next": "无论是否接受，你都要辨别坊市丹药的来路。陈墨邀你去看一桩廉价丹药买卖。",
+      "location": "qingxuan_outer"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "{body}"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "有人给你开了这样的价？越像白送的丹药，越该问清谁来付账。"
+      },
+      {
+        "speaker": "player",
+        "text": "你认识送信的蒙面人？"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "不认识，也别拿我的猜测当证据。坊市另有人卖得便宜得蹊跷，你若想看，处理完这封信再去。"
+      },
+      {
+        "speaker": "player",
+        "text": "先决定这封信。我还没修行圆满，更不能把一句许诺当成筑基结果。"
+      }
+    ]
+  }
+]

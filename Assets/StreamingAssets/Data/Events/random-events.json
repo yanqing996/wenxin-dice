@@ -1,0 +1,722 @@
+[
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r1_shiyi",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r1_a",
+        "memory": null,
+        "tag": "慈悲",
+        "text": "守候半日，未等到则交值守棚 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r1_b",
+        "memory": null,
+        "tag": "世故",
+        "text": "四下无人——收入囊中"
+      }
+    ],
+    "text": "山道石阶上躺着一只鼓囊囊的布袋，系绳松脱，里头是些灵谷。前后望不见人影。",
+    "textProviderId": null,
+    "title": "路遗灵谷"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r2_kuji",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r2_a",
+        "memory": null,
+        "tag": "慈悲",
+        "text": "分他两份灵谷"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r2_b",
+        "memory": null,
+        "tag": "世故",
+        "text": "「各人有各人的造化」，婉拒"
+      }
+    ],
+    "text": "一名年长的外门弟子拦住你，讪讪开口：家中老母病重，药钱还差着两份灵谷。",
+    "textProviderId": null,
+    "title": "同门求乞"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r3_yuye",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r3_a",
+        "memory": null,
+        "tag": "向学",
+        "text": "冒雨听完一课 · 1行动、筑基准备+4",
+        "actionPoints": 1,
+        "cultProgress": 4
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r3_b",
+        "memory": null,
+        "tag": "惜身",
+        "text": "夜深露重，回舍安睡"
+      }
+    ],
+    "text": "夜半落雨，你起夜时听见讲堂里仍有低声讲经——某位长老在为几名内门弟子单独开小灶。",
+    "textProviderId": null,
+    "title": "雨夜讲经"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r4_shoului",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "世故",
+            "delta": 2,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "took_bribe",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r4_a",
+        "memory": null,
+        "tag": "世故",
+        "text": "收下灵石，「尽力而为」"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r4_b",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "正色回绝，原物退还"
+      }
+    ],
+    "text": "一个面孔生疏的弟子寻到你，左右张望，提出用两枚灵石换你在下月核功簿时替他美言。灵石尚在他手里，是否接受这笔交换，由你决定。",
+    "textProviderId": null,
+    "title": "登门行贿"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r5_tongyao",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "found_key",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r5_a",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "先收好，再打听是谁丢的"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r5_b",
+        "memory": null,
+        "tag": "守正",
+        "text": "直接送到丹房管事处"
+      }
+    ],
+    "text": "草丛里半掩着一把黄铜钥匙，柄上刻着「丹」字——像是丹房侧门的配钥。",
+    "textProviderId": null,
+    "title": "丹房铜钥"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r6_cihao",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r6_a",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "揭穿假药，拒绝付款"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r6_b",
+        "memory": null,
+        "tag": "世故",
+        "text": "不争辩，放下药离开"
+      }
+    ],
+    "text": "药摊上，你在付款前察觉药包有异。摊主坚持说是上好灵药，你尚未付钱，可以指出问题或离开。",
+    "textProviderId": null,
+    "title": "以次充好"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r7_yuefu",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r7_a",
+        "memory": null,
+        "tag": "本分",
+        "text": "咬牙凑齐，如数补上"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "kind": "mood",
+            "delta": -2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r7_b",
+        "memory": null,
+        "tag": "拖延",
+        "text": "拒绝补缴，接受执事责备 · 心境-2"
+      }
+    ],
+    "text": "月赋核账，你名下还差两份灵谷。库房执事敲着册子，提醒你今日补不上便会记账。你看了看自己的粮袋，得决定如何处理这笔缺额。",
+    "textProviderId": null,
+    "title": "月赋迫近"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r8_laopu",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r8_a",
+        "memory": null,
+        "tag": "慈悲",
+        "text": "扶他起来，送一程 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r8_b",
+        "memory": null,
+        "tag": "世故",
+        "text": "自有杂役会来，你赶你的路"
+      }
+    ],
+    "text": "山道转折处，一名挑柴的老仆滑跌在坡下，柴捆散了一地，他撑着腿直哼哼。",
+    "textProviderId": null,
+    "title": "坡下老仆"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r9_milu",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r9_a",
+        "memory": null,
+        "tag": "慈悲",
+        "text": "领他去山门，交给守门弟子 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r9_b",
+        "memory": null,
+        "tag": "冷漠",
+        "text": "自家修行要紧，别管闲事"
+      }
+    ],
+    "text": "一个镇上的孩童不知怎么摸上了山，缩在界碑边抽噎——再往里走，就是宗门禁地了。",
+    "textProviderId": null,
+    "title": "迷路孩童"
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "r10_shijian",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r10_a",
+        "memory": null,
+        "tag": "感怀",
+        "text": "细读一遍，默默记下残句 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "r10_b",
+        "memory": null,
+        "tag": "务实",
+        "text": "字纸而已，随手放回原处"
+      }
+    ],
+    "text": "溪边石上压着一页残笺，墨迹被水洇了半边，只余一句：「……道在迩，而求诸远。」",
+    "textProviderId": null,
+    "title": "溪畔残笺"
+  }
+]

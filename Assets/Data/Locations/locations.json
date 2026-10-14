@@ -1,0 +1,20 @@
+[
+  {
+    "desc": "外门弟子的居所与灵田所在",
+    "id": "qingxuan_outer",
+    "name": "青玄宗·外门",
+    "type": "sect"
+  },
+  {
+    "desc": "宗门后山，药草与妖兽出没之地",
+    "id": "qingxuan_hou",
+    "name": "青玄宗·后山",
+    "type": "wild"
+  },
+  {
+    "desc": "采药队常经之地，崖高风急，狼群出没",
+    "id": "duanjianya",
+    "name": "断剑崖",
+    "type": "wild"
+  }
+]

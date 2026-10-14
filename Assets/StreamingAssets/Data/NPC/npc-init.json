@@ -1,0 +1,692 @@
+{
+  "npcs": [
+    {
+      "ability": {
+        "genGu": 7,
+        "shenShi": 6,
+        "wuXing": 8
+      },
+      "cultivation": {
+        "level": 8,
+        "realm": "炼气八层"
+      },
+      "goals": {
+        "primary": {
+          "id": "keep_identity",
+          "priority": 80,
+          "target": null,
+          "type": "cultivation"
+        },
+        "secondary": [
+          {
+            "id": "cure_cough",
+            "priority": 45,
+            "target": null,
+            "type": "recovery"
+          },
+          {
+            "id": "gather_resources",
+            "priority": 35,
+            "target": null,
+            "type": "resource"
+          }
+        ]
+      },
+      "id": "sun7",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "孙七",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 32,
+        "lifespan": 120
+      },
+      "mood": 85,
+      "personality": {
+        "世故": -3,
+        "慈悲": 6,
+        "谨慎": 5
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 12
+      }
+    },
+    {
+      "ability": {
+        "genGu": 6,
+        "shenShi": 7,
+        "wuXing": 6
+      },
+      "cultivation": {
+        "level": 6,
+        "realm": "炼气六层"
+      },
+      "goals": {
+        "primary": {
+          "id": "gather",
+          "priority": 70,
+          "target": null,
+          "type": "resource"
+        },
+        "secondary": [
+          {
+            "id": "cultivate",
+            "priority": 40,
+            "target": null,
+            "type": "cultivation"
+          }
+        ]
+      },
+      "id": "liqing",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "李青",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "中品普通"
+      },
+      "life": {
+        "age": 28,
+        "lifespan": 110
+      },
+      "mood": 70,
+      "personality": {
+        "世故": 7,
+        "慈悲": 2,
+        "谨慎": 4
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 5
+      }
+    },
+    {
+      "ability": {
+        "genGu": 4,
+        "shenShi": 3,
+        "wuXing": 5
+      },
+      "cultivation": {
+        "level": 3,
+        "realm": "炼气三层"
+      },
+      "goals": {
+        "primary": {
+          "id": "rest",
+          "priority": 75,
+          "target": null,
+          "type": "recovery"
+        },
+        "secondary": [
+          {
+            "id": "cultivate",
+            "priority": 30,
+            "target": null,
+            "type": "cultivation"
+          }
+        ]
+      },
+      "id": "wang5",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "王五五",
+        "occupation": "杂役"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 45,
+        "lifespan": 90
+      },
+      "mood": 40,
+      "personality": {
+        "世故": 1,
+        "慈悲": 3,
+        "谨慎": 6
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 2
+      }
+    },
+    {
+      "ability": {
+        "genGu": 9,
+        "shenShi": 4,
+        "wuXing": 6
+      },
+      "cultivation": {
+        "level": 5,
+        "realm": "炼气五层"
+      },
+      "goals": {
+        "primary": {
+          "id": "breakthrough",
+          "priority": 85,
+          "target": null,
+          "type": "cultivation"
+        },
+        "secondary": [
+          {
+            "id": "heal",
+            "priority": 20,
+            "target": null,
+            "type": "recovery"
+          }
+        ]
+      },
+      "id": "zhao3",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "赵铁牛",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 35,
+        "lifespan": 110
+      },
+      "mood": 60,
+      "personality": {
+        "世故": -4,
+        "慈悲": -1,
+        "谨慎": 7
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 3
+      }
+    },
+    {
+      "ability": {
+        "genGu": 5,
+        "shenShi": 9,
+        "wuXing": 9
+      },
+      "cultivation": {
+        "level": 8,
+        "realm": "炼气八层"
+      },
+      "goals": {
+        "primary": {
+          "id": "enlighten",
+          "priority": 90,
+          "target": null,
+          "type": "cultivation"
+        },
+        "secondary": [
+          {
+            "id": "heal",
+            "priority": 30,
+            "target": null,
+            "type": "recovery"
+          }
+        ]
+      },
+      "id": "zhouyan",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "周砚",
+        "occupation": "内门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 26,
+        "lifespan": 130
+      },
+      "mood": 55,
+      "personality": {
+        "世故": -5,
+        "慈悲": 5,
+        "谨慎": 8
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 20
+      }
+    },
+    {
+      "ability": {
+        "genGu": 6,
+        "shenShi": 6,
+        "wuXing": 7
+      },
+      "cultivation": {
+        "level": 4,
+        "realm": "炼气四层"
+      },
+      "goals": {
+        "primary": {
+          "id": "grow",
+          "priority": 75,
+          "target": null,
+          "type": "cultivation"
+        },
+        "secondary": [
+          {
+            "id": "friends",
+            "priority": 35,
+            "target": null,
+            "type": "social"
+          }
+        ]
+      },
+      "id": "qinxiaoman",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "女",
+        "name": "秦小满",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 19,
+        "lifespan": 120
+      },
+      "mood": 90,
+      "personality": {
+        "世故": 1,
+        "慈悲": 3,
+        "谨慎": -2
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 1
+      }
+    },
+    {
+      "ability": {
+        "genGu": 5,
+        "shenShi": 7,
+        "wuXing": 7
+      },
+      "cultivation": {
+        "level": 7,
+        "realm": "炼气七层"
+      },
+      "goals": {
+        "primary": {
+          "id": "profit",
+          "priority": 90,
+          "target": null,
+          "type": "resource"
+        },
+        "secondary": [
+          {
+            "id": "network",
+            "priority": 40,
+            "target": null,
+            "type": "social"
+          }
+        ]
+      },
+      "id": "chenmo",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "陈墨",
+        "occupation": "坊市管事"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 41,
+        "lifespan": 115
+      },
+      "mood": 75,
+      "personality": {
+        "世故": 9,
+        "慈悲": 0,
+        "谨慎": 3
+      },
+      "resources": {
+        "lingGu": 12,
+        "spiritStone": 40
+      }
+    },
+    {
+      "ability": {
+        "genGu": 7,
+        "shenShi": 5,
+        "wuXing": 5
+      },
+      "cultivation": {
+        "level": 4,
+        "realm": "炼气四层"
+      },
+      "goals": {
+        "primary": {
+          "id": "stockpile",
+          "priority": 85,
+          "target": null,
+          "type": "resource"
+        },
+        "secondary": [
+          {
+            "id": "cultivate",
+            "priority": 20,
+            "target": null,
+            "type": "cultivation"
+          }
+        ]
+      },
+      "id": "hejiu",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "何九",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 33,
+        "lifespan": 100
+      },
+      "mood": 65,
+      "personality": {
+        "世故": 8,
+        "慈悲": 2,
+        "谨慎": 5
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 6
+      }
+    },
+    {
+      "ability": {
+        "genGu": 4,
+        "shenShi": 6,
+        "wuXing": 6
+      },
+      "cultivation": {
+        "level": 3,
+        "realm": "炼气三层"
+      },
+      "goals": {
+        "primary": {
+          "id": "save",
+          "priority": 80,
+          "target": null,
+          "type": "resource"
+        },
+        "secondary": [
+          {
+            "id": "gossip",
+            "priority": 45,
+            "target": null,
+            "type": "social"
+          }
+        ]
+      },
+      "id": "luosan",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "女",
+        "name": "罗三娘",
+        "occupation": "丹房杂役"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 38,
+        "lifespan": 95
+      },
+      "mood": 60,
+      "personality": {
+        "世故": 9,
+        "慈悲": 1,
+        "谨慎": 6
+      },
+      "resources": {
+        "lingGu": 5,
+        "spiritStone": 10
+      }
+    },
+    {
+      "ability": {
+        "genGu": 5,
+        "shenShi": 7,
+        "wuXing": 6
+      },
+      "cultivation": {
+        "level": 5,
+        "realm": "炼气五层"
+      },
+      "goals": {
+        "primary": {
+          "id": "bond",
+          "priority": 85,
+          "target": null,
+          "type": "social"
+        },
+        "secondary": [
+          {
+            "id": "survive",
+            "priority": 30,
+            "target": null,
+            "type": "resource"
+          }
+        ]
+      },
+      "id": "wushuang",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "女",
+        "name": "吴霜",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 24,
+        "lifespan": 115
+      },
+      "mood": 80,
+      "personality": {
+        "世故": 6,
+        "慈悲": 9,
+        "谨慎": 2
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 4
+      }
+    },
+    {
+      "ability": {
+        "genGu": 6,
+        "shenShi": 5,
+        "wuXing": 5
+      },
+      "cultivation": {
+        "level": 4,
+        "realm": "炼气四层"
+      },
+      "goals": {
+        "primary": {
+          "id": "belong",
+          "priority": 70,
+          "target": null,
+          "type": "social"
+        },
+        "secondary": [
+          {
+            "id": "heal",
+            "priority": 50,
+            "target": null,
+            "type": "recovery"
+          }
+        ]
+      },
+      "id": "fengyuan",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "冯远",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 30,
+        "lifespan": 105
+      },
+      "mood": 50,
+      "personality": {
+        "世故": 2,
+        "慈悲": 8,
+        "谨慎": 6
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 3
+      }
+    },
+    {
+      "ability": {
+        "genGu": 6,
+        "shenShi": 6,
+        "wuXing": 6
+      },
+      "cultivation": {
+        "level": 5,
+        "realm": "炼气五层"
+      },
+      "goals": {
+        "primary": {
+          "id": "steady",
+          "priority": 50,
+          "target": null,
+          "type": "cultivation"
+        },
+        "secondary": [
+          {
+            "id": "stock",
+            "priority": 45,
+            "target": null,
+            "type": "resource"
+          },
+          {
+            "id": "ties",
+            "priority": 40,
+            "target": null,
+            "type": "social"
+          }
+        ]
+      },
+      "id": "xuqinghe",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "许清和",
+        "occupation": "外门弟子"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 29,
+        "lifespan": 110
+      },
+      "mood": 70,
+      "personality": {
+        "世故": 4,
+        "慈悲": 4,
+        "谨慎": 4
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 8
+      }
+    },
+    {
+      "ability": {
+        "genGu": 5,
+        "shenShi": 4,
+        "wuXing": 4
+      },
+      "cultivation": {
+        "level": 2,
+        "realm": "炼气二层"
+      },
+      "goals": {
+        "primary": {
+          "id": "getby",
+          "priority": 60,
+          "target": null,
+          "type": "recovery"
+        },
+        "secondary": [
+          {
+            "id": "cultivate",
+            "priority": 25,
+            "target": null,
+            "type": "cultivation"
+          }
+        ]
+      },
+      "id": "zhengliu",
+      "identity": {
+        "faction": "青玄宗",
+        "gender": "男",
+        "name": "郑六",
+        "occupation": "杂役"
+      },
+      "innateTraits": {
+        "specialTraits": [],
+        "spiritRoot": "下品杂灵根"
+      },
+      "life": {
+        "age": 48,
+        "lifespan": 85
+      },
+      "mood": 30,
+      "personality": {
+        "世故": 3,
+        "慈悲": 1,
+        "谨慎": 1
+      },
+      "resources": {
+        "lingGu": 0,
+        "spiritStone": 1
+      }
+    }
+  ]
+}

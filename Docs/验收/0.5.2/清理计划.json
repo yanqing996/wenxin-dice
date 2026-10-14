@@ -1,0 +1,404 @@
+[
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\BattleAnatomy03_20261013",
+    "Files": 209,
+    "Bytes": 632851146.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\BattleAttack01_20261012",
+    "Files": 210,
+    "Bytes": 555322427.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\BattleAttack01Final_20261012",
+    "Files": 209,
+    "Bytes": 555321367.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\BattleTurn02_20261013",
+    "Files": 210,
+    "Bytes": 632841564.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\BattleTurn02Final_20261013",
+    "Files": 210,
+    "Bytes": 632842076.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\InterfaceContours",
+    "Files": 207,
+    "Bytes": 407057756.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\InterfaceReview",
+    "Files": 208,
+    "Bytes": 407034061.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\Narrative01_20261013",
+    "Files": 211,
+    "Bytes": 711733457.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitAcceptance_20261012",
+    "Files": 210,
+    "Bytes": 504735024.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitAcceptanceFinal_20261012",
+    "Files": 210,
+    "Bytes": 504737325.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitNeck05",
+    "Files": 209,
+    "Bytes": 482147209.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitPolish06",
+    "Files": 201,
+    "Bytes": 272363755.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitRedraw",
+    "Files": 209,
+    "Bytes": 431822452.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\PortraitVerified_20261012",
+    "Files": 210,
+    "Bytes": 504737325.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\Releases",
+    "Files": 8,
+    "Bytes": 1162935977.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\StoryDice01_20261013",
+    "Files": 209,
+    "Bytes": 632860805.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\StoryDice02_20261013",
+    "Files": 210,
+    "Bytes": 632862359.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirrorActionScene_20261012",
+    "Files": 208,
+    "Bytes": 407070715.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirrorDivision_20261012",
+    "Files": 208,
+    "Bytes": 482146557.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirrorLivingWorld_20261012",
+    "Files": 207,
+    "Bytes": 407057756.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirrorMarketRelic_20261012",
+    "Files": 208,
+    "Bytes": 501057191.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirrorPlaytest_20261012",
+    "Files": 209,
+    "Bytes": 504693384.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinQuietInk",
+    "Files": 210,
+    "Bytes": 673878869.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinResidents",
+    "Files": 212,
+    "Bytes": 735442074.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinSceneHub",
+    "Files": 212,
+    "Bytes": 735436989.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\问心骰_场景交互参考版_20261014.zip",
+    "Files": 1,
+    "Bytes": 278018896.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\问心骰_人物驻地版_20261014.zip",
+    "Files": 1,
+    "Bytes": 278018526.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\问心骰_任务与对话改版_20261014.zip",
+    "Files": 1,
+    "Bytes": 260103930.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\ArtDrafts",
+    "Files": 557,
+    "Bytes": 596646181.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\整理归档_2026-10-12",
+    "Files": 16,
+    "Bytes": 26952018.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\00-项目管理",
+    "Files": 2174,
+    "Bytes": 1377563899.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\03-测试报告",
+    "Files": 2,
+    "Bytes": 102463.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\99-归档",
+    "Files": 25,
+    "Bytes": 243922.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\InterfaceBackup",
+    "Files": 17,
+    "Bytes": 1150282.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\MigrationBackup",
+    "Files": 3,
+    "Bytes": 159289.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\MusicBackup",
+    "Files": 7,
+    "Bytes": 10904680.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\问心骰_剧情骰子紧凑版_20261013.zip",
+    "Files": 1,
+    "Bytes": 227145297.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Tools\\RewriteNarrative.ps1",
+    "Files": 1,
+    "Bytes": 21816.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Tools\\story_dice_content.py",
+    "Files": 1,
+    "Bytes": 1850.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Tools\\verify_story_dice_release.py",
+    "Files": 1,
+    "Bytes": 1467.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\地区背景导入与接线_2026-10-11.md",
+    "Files": 1,
+    "Bytes": 2860.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\界面与初印象流程更新说明.md",
+    "Files": 1,
+    "Bytes": 3105.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\剧情判定错位修复说明.md",
+    "Files": 1,
+    "Bytes": 1709.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\剧情正文与拜访修复说明.md",
+    "Files": 1,
+    "Bytes": 1718.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\设置与布局更新说明.md",
+    "Files": 1,
+    "Bytes": 2115.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\问心骰：初心、迭代与现在的方向.md",
+    "Files": 1,
+    "Bytes": 12626.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\项目介绍与开发现状.md",
+    "Files": 1,
+    "Bytes": 12175.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\Demo音乐播放器说明.md",
+    "Files": 1,
+    "Bytes": 2691.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\Unity6迁移验收报告.md",
+    "Files": 1,
+    "Bytes": 3921.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.5-FREEZE.html",
+    "Files": 1,
+    "Bytes": 111709.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.6-A-FREEZE.html",
+    "Files": 1,
+    "Bytes": 116064.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.6-B-FREEZE.html",
+    "Files": 1,
+    "Bytes": 138335.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.6-C-FREEZE.html",
+    "Files": 1,
+    "Bytes": 148439.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.6-D-FREEZE.html",
+    "Files": 1,
+    "Bytes": 167171.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验-v0.6-E-FREEZE.html",
+    "Files": 1,
+    "Bytes": 177190.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Docs\\04-原型HTML\\人格引擎实验.html",
+    "Files": 1,
+    "Bytes": 183145.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\BattleMusic",
+    "Files": 1,
+    "Bytes": 5857.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\DemoQualityFinal",
+    "Files": 29,
+    "Bytes": 17880913.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\DemoQualityPlayer",
+    "Files": 26,
+    "Bytes": 16603600.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\HandoffReview",
+    "Files": 32,
+    "Bytes": 26620541.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\OriginsRedesign",
+    "Files": 19,
+    "Bytes": 12282275.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\ReferenceFramework",
+    "Files": 25,
+    "Bytes": 18775296.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\RegionBackgroundsV03",
+    "Files": 12,
+    "Bytes": 10274290.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\TitleBackground",
+    "Files": 1,
+    "Bytes": 5337412.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\UIWindowsFinal",
+    "Files": 32,
+    "Bytes": 22351885.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Logs\\UIWindowsRelease",
+    "Files": 22,
+    "Bytes": 15588129.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  },
+  {
+    "Path": "D:\\Unity6_Migration\\Builds\\WenxinMirror\\WenxinMirror_BackUpThisFolder_ButDontShipItWithYourGame",
+    "Files": 1,
+    "Bytes": 90635.0,
+    "Reason": "旧构建、重复资源草稿或已由当前项目书与验收替代的阶段文件"
+  }
+]

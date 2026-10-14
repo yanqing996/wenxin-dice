@@ -1,0 +1,56 @@
+[
+  {
+    "desc": "可用于调养或筑基准备的药材，坊市药商收购价四枚灵石。",
+    "id": "cuigu_cao",
+    "name": "淬骨草",
+    "stackable": true
+  },
+  {
+    "desc": "有价无市，服下筑基几成定局",
+    "id": "zhuji_dan",
+    "name": "筑基丹",
+    "stackable": false
+  },
+  {
+    "id": "humai_cao",
+    "name": "护脉草",
+    "desc": "断剑崖历练草药，返宗复命时用于自身调息或分给同门；不是淬骨草。",
+    "stackable": true
+  },
+  {
+    "id": "qingling_ye",
+    "name": "青灵叶",
+    "desc": "后山采集或灵田药圃获得；丹房配制养气丹，青溪镇药铺收购。",
+    "stackable": true
+  },
+  {
+    "id": "xuaniron_fragment",
+    "name": "玄铁碎片",
+    "desc": "断剑崖寻得的矿材，可到青溪镇铁铺出售。",
+    "stackable": true
+  },
+  {
+    "id": "yangqi_dan",
+    "name": "养气丹",
+    "desc": "丹房配制或集市购买，服用后修为 +6。",
+    "stackable": true
+  },
+  {
+    "id": "qingxin_pu",
+    "name": "清心谱抄本",
+    "desc": "李青借出的随身抄本，记有琴曲；收下不等于自动研读。",
+    "stackable": false
+  },
+  {
+    "id": "tuna_notes",
+    "name": "吐纳心得",
+    "desc": "周砚亲抄的吐纳记录；收下不等于已花日夜研读。",
+    "stackable": false
+  },
+  {
+    "id": "xiaoman_candy",
+    "name": "小满的饴糖",
+    "desc": "小满随身最后一颗纸包糖，可留作纪念，不作为筑基丹药。",
+    "stackable": false
+  }
+]

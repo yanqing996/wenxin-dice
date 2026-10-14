@@ -1,0 +1,38 @@
+e1_lingtian PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e2_cuigucao PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e3_duanjianya PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e4_zhifatang PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e5_zhujidan PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e6_fangshi PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e7_houshan PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e8_lingtian PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e9_danfang PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e10_liqing PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e11_xiaoman PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e12_yexing PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+e13_dongxin PASS 任务来由/目标/准备/下一步、逐句阅读、独白隐藏、高亮、选择布局
+修为门槛、任务准备入口、零提前判定 PASS
+阅读零消耗、暂歇续读、防连点 PASS
+ne_sun7_xujiu PASS NPC问答与选择
+ne_sun7_zhongzi PASS NPC问答与选择
+ne_liqing_qingjiao PASS NPC问答与选择
+ne_chenmo_lundao PASS NPC问答与选择
+ne_zhouyan_shidao PASS NPC问答与选择
+ne_wushuang_zengcao PASS NPC问答与选择
+ne_qinxiaoman_douqu PASS NPC问答与选择
+ne_liqing_huanqin PASS NPC问答与选择
+ne_chenmo_bafeng PASS NPC问答与选择
+ne_zhouyan_cishu PASS NPC问答与选择
+ne_wushuang_wenlu PASS NPC问答与选择
+ne_qinxiaoman_huili PASS NPC问答与选择
+as_houshan_rescue PASS 行动支线问答、专属人物、选择布局
+as_houshan_rescue_retry PASS 行动支线问答、专属人物、选择布局
+as_expedition_division PASS 行动支线问答、专属人物、选择布局
+as_market_dispute PASS 行动支线问答、专属人物、选择布局
+as_market_unclear PASS 行动支线问答、专属人物、选择布局
+as_market_revisit PASS 行动支线问答、专属人物、选择布局
+真实选项命中、骰子取消返回 PASS
+真实回应仅推进一次、任务读档与对话状态重建 PASS
+NPC选择后逐句回应、阅读不重复结算 PASS
+对话/人物菜单专注层、场景交互恢复、通知自动消退与刷新不复活 PASS
+任务聚焦、日常下一步、原完整回归 PASS

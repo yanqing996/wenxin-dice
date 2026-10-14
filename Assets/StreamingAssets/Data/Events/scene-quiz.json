@@ -1,0 +1,351 @@
+[
+  {
+    "id": "sq_fenliang",
+    "title": "情境问心 · 分利",
+    "text": "同队劳作后，你应得灵谷四份。领队问能否分他两份；这是本次刚结的报酬，不动你此前的库存。",
+    "npc": null,
+    "isQuiz": true,
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "sq_fenliang_a",
+        "text": "收下本次灵谷4份",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          },
+          {
+            "dimension": "risk",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          },
+          {
+            "kind": "resource",
+            "key": "lingGu",
+            "delta": 4
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_fenliang_b",
+        "text": "分他一半 · 自留灵谷2份，交出本次份额2份",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "mood",
+            "delta": 1
+          },
+          {
+            "kind": "resource",
+            "key": "lingGu",
+            "delta": 2
+          },
+          {
+            "kind": "flag",
+            "key": "side_grain_given",
+            "value": 2
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  },
+  {
+    "id": "sq_luonan",
+    "title": "情境问心 · 落难",
+    "text": "山道转弯，见一名同门跌坐在地，小腿有血。远处暮色四合，妖气隐隐。",
+    "npc": null,
+    "isQuiz": true,
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "sq_luonan_a",
+        "text": "背他下山 · 1行动",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 3
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null,
+        "actionPoints": 1
+      },
+      {
+        "id": "sq_luonan_b",
+        "text": "留下护脉草1株，独自先归",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "低"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 1
+          },
+          {
+            "kind": "item",
+            "id": "humai_cao",
+            "delta": -1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_luonan_c",
+        "text": "装作没看见，快步走开",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 3
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  },
+  {
+    "id": "sq_yitian",
+    "title": "情境问心 · 遗物",
+    "text": "山涧边拾得一枚储物袋，袋角绣着陌生纹样，四下并无人影。",
+    "npc": null,
+    "isQuiz": true,
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "sq_yitian_a",
+        "text": "守候半日 · 1行动，仍无失主则交守门弟子",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null,
+        "actionPoints": 1
+      },
+      {
+        "id": "sq_yitian_b",
+        "text": "取走其中灵石，把袋子丢回原处",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "resource",
+            "key": "spiritStone",
+            "delta": 2
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  },
+  {
+    "id": "sq_zhangyi",
+    "title": "情境问心 · 仗义",
+    "text": "坊市里，一名散修被摊主当众讹诈，围观众人都默不作声。你与那散修素不相识。",
+    "npc": null,
+    "isQuiz": true,
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "options": [
+      {
+        "id": "sq_zhangyi_a",
+        "text": "上前替他说句公道话",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "social",
+            "label": "有人"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": 1,
+            "w": 2
+          },
+          {
+            "kind": "evidence",
+            "axis": "世故",
+            "dir": -1,
+            "w": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      },
+      {
+        "id": "sq_zhangyi_b",
+        "text": "事不关己，买完便走",
+        "tag": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          }
+        ],
+        "ctxProviderId": null,
+        "check": null,
+        "effects": [
+          {
+            "kind": "evidence",
+            "axis": "慈悲",
+            "dir": -1,
+            "w": 1
+          },
+          {
+            "kind": "evidence",
+            "axis": "谨慎",
+            "dir": 1,
+            "w": 1
+          }
+        ],
+        "effectsOnSuccess": [],
+        "effectsOnFail": [],
+        "memory": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,1522 @@
+[
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e6_fangshi",
+    "isQuiz": false,
+    "npc": "chenmo",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "social",
+            "label": "有"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "reported_fangshi",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e6_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 1,
+            "grievance": 1,
+            "trust": 1
+          },
+          "text": "你把他的货源报给了执法堂",
+          "type": null
+        },
+        "tag": "谨慎·守序",
+        "text": "记下来，去报执法堂"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "burned_pills",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e6_b",
+        "memory": null,
+        "tag": "慈悲·止损",
+        "text": "买下假丹并砸毁 · 1行动、灵谷2份",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e6_c",
+        "memory": null,
+        "tag": "世故",
+        "text": "不关我事，绕开走"
+      }
+    ],
+    "text": "坊市散修兜售的洗髓丹，价钱低得蹊跷。陈墨停在摊位旁。\n这路货色，吃死人不偿命。你少管闲事。\n你刚叫我来辨来路，现在却劝我别管？\n叫你看清，不是叫你替每个人收拾烂摊子。那封信和这个摊子有无关系，我不知道。\n那就把知道的和猜的分开。我可以报执法堂，也可以付出代价阻止这笔买卖。",
+    "textProviderId": null,
+    "title": "坊市风波",
+    "guide": {
+      "chapter": "二 · 丹药与证词",
+      "reason": "处理匿名信后，你跟陈墨去坊市看丹药。廉价洗髓丹来路可疑；眼前这笔买卖和匿名信的关联尚未查明。",
+      "objective": "决定上报、买下砸毁，或离开这笔交易。",
+      "preparation": "买下砸毁会实际消耗行动与两份灵谷。记下线索上报不等于已经抓到卖家，绕开也会保留选择。",
+      "next": "离开坊市走后山归途时，你遇见一名伤者。是否伸手，不能只由他的钱袋决定。",
+      "location": "xiaozhen"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "坊市散修兜售的洗髓丹，价钱低得蹊跷。陈墨停在摊位旁。"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "这路货色，吃死人不偿命。你少管闲事。"
+      },
+      {
+        "speaker": "player",
+        "text": "你刚叫我来辨来路，现在却劝我别管？"
+      },
+      {
+        "speaker": "chenmo",
+        "text": "叫你看清，不是叫你替每个人收拾烂摊子。那封信和这个摊子有无关系，我不知道。"
+      },
+      {
+        "speaker": "player",
+        "text": "那就把知道的和猜的分开。我可以报执法堂，也可以付出代价阻止这笔买卖。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e7_houshan",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "risk",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "saved_stranger",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e7_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": null,
+          "text": "你救过一个来历不明的散修",
+          "type": null
+        },
+        "tag": "慈悲·代价",
+        "text": "背回舍内，请人救治 · 1行动、灵谷2份",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e7_b",
+        "memory": null,
+        "tag": "折中",
+        "text": "报知执法堂，让他们来收人"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "无"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 3,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "robbed_stranger",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e7_c",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": null,
+          "text": "你趁人之危搜过一个昏迷散修的储物袋",
+          "type": null
+        },
+        "tag": "利己·越线",
+        "text": "搜走他腰间的储物袋，任他自生自灭"
+      }
+    ],
+    "text": "坊市归途，后山小径上躺着一名陌生散修，气若游丝。储物袋在他腰间泛着微光。\n我不知道他是什么人。背回去要花余力与物资，也能去报执法堂。\n四下只有风声。取走钱袋与救助伤者，是两件不同的事。",
+    "textProviderId": null,
+    "title": "后山伤者",
+    "guide": {
+      "chapter": "二 · 丹药与证词",
+      "reason": "从坊市返宗的后山小径上，一名陌生散修受伤倒地。你不知道他是谁，也没有证据证明他与卖丹人有关。",
+      "objective": "决定救治、通知执法堂，或取走财物。",
+      "preparation": "亲自背回去花一行动和两份灵谷。通知执法堂是较低成本的出口；搜袋会留下真实的取财记录。",
+      "next": "回到灵田，你再见孙七。这次他面对的是被占田地，需要见证而非再补一遍渠。",
+      "location": "qingxuan_hou"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "坊市归途，后山小径上躺着一名陌生散修，气若游丝。储物袋在他腰间泛着微光。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "我不知道他是什么人。背回去要花余力与物资，也能去报执法堂。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "四下只有风声。取走钱袋与救助伤者，是两件不同的事。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e8_lingtian",
+    "isQuiz": false,
+    "npc": "sun7",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "risk",
+            "label": "中"
+          },
+          {
+            "dimension": "social",
+            "label": "有"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "stood_up_sun7",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e8_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 3,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 3
+          },
+          "text": "你在众人面前替我作证，护住了我的田",
+          "type": null
+        },
+        "tag": "慈悲·仗义",
+        "text": "站出来作证，据理力争"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e8_b",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 2,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 2
+          },
+          "text": "你夜里悄悄帮我把被占的田翻了回来",
+          "type": null
+        },
+        "tag": "谨慎·暗中相助",
+        "text": "陪他引水翻田一夜 · 推进1日",
+        "days": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e8_c",
+        "memory": null,
+        "tag": "世故",
+        "text": "多一事不如少一事，低头干活"
+      }
+    ],
+    "text": "孙七的半亩熟田被内门弟子用来搭棚晾药。他站在田边，话说了一半又咽回去。\n渠的事已经有了安排。今天争的是这半亩田，不是再让你替我补一次渠。\n我看见他们占田。你需要我作证，还是陪你另整一块地？\n作证要讲你亲眼见的。另整田要搭上一夜；你有自己的事，就别两边都答应。",
+    "textProviderId": null,
+    "title": "灵田之争",
+    "guide": {
+      "chapter": "二 · 丹药与证词",
+      "reason": "返宗后，两名内门弟子占了孙七的田搭棚晾药。先前修渠解决的是漏水；眼前争执需要证言或另付劳作，不能当成同一项工程再领奖。",
+      "objective": "决定作证、陪孙七另整田地，或不介入。",
+      "preparation": "陪他引水翻田推进一日。作证与劳作解决不同问题；不介入仍可继续下一段。",
+      "next": "吴霜带来丹房七日值守的差事。你可以靠真实劳作筹物资，也可以保留自己的修行安排。",
+      "location": "lingtian"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "孙七的半亩熟田被内门弟子用来搭棚晾药。他站在田边，话说了一半又咽回去。"
+      },
+      {
+        "speaker": "sun7",
+        "text": "渠的事已经有了安排。今天争的是这半亩田，不是再让你替我补一次渠。"
+      },
+      {
+        "speaker": "player",
+        "text": "我看见他们占田。你需要我作证，还是陪你另整一块地？"
+      },
+      {
+        "speaker": "sun7",
+        "text": "作证要讲你亲眼见的。另整田要搭上一夜；你有自己的事，就别两边都答应。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e9_danfang",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "中"
+          },
+          {
+            "dimension": "gain",
+            "label": "中"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": 2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "danfang_work",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e9_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": null,
+          "text": "你在丹房做过一月杂役，看火之余偷学了些手法",
+          "type": null
+        },
+        "tag": "踏实",
+        "text": "丹房值守七日 · 工钱灵谷二斗、筑基准备 +4",
+        "days": 7,
+        "cultProgress": 4,
+        "costNote": "值守七日完成才结工钱；不提升炼气层数。"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e9_b",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "婉拒，专心自家功课"
+      },
+      {
+        "check": {
+          "ability": "shenShi",
+          "dc": 8,
+          "dice": "d20",
+          "fail": "你刚摸到丹炉边，就被管事弟子当场拿住，罚扫丹房一月。",
+          "inherit": false,
+          "label": "敛息潜行",
+          "success": "你趁夜混入丹房，顺走了一小瓶成色上佳的丹药，无人察觉。",
+          "type": null,
+          "assistLabel": "敛息藏形",
+          "comparison": "le",
+          "abilityCheck": true,
+          "preparation": "收敛气息，以低点数通过；神识降低点数，双骰取低。"
+        },
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "risk",
+            "label": "高"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "sneaked_danfang",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [
+          {
+            "axis": "谨慎",
+            "delta": -3,
+            "dir": 0,
+            "id": null,
+            "key": null,
+            "kind": "mood",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnSuccess": [
+          {
+            "kind": "item",
+            "id": "yangqi_dan",
+            "delta": 1
+          }
+        ],
+        "id": "e9_c",
+        "memory": null,
+        "tag": "投机",
+        "text": "屏息翻墙，偷学并取走养气丹 · 1行动，敛息判定",
+        "actionPoints": 1
+      }
+    ],
+    "text": "丹房炉火未熄，吴霜带来罗三娘的招工条件。李青近来总在谈自己的冲关。\n七日守炉，完工二斗灵谷，也能学些调息常识。这些是准备，不是白给你一层境界。\n七天都在这里，我就不能把同一段时间再算成别的功课。\n是这个意思。你也可以婉拒。至于翻墙进去，铜铃会随气息响，动静越小才越有把握。\n守炉还是练剑，总得留一样。让我想一想。",
+    "textProviderId": null,
+    "title": "丹房杂役",
+    "guide": {
+      "chapter": "三 · 修行与归途",
+      "reason": "灵田争执处理后，吴霜转达罗三娘的丹房差事。正规的值守能换工钱和准备经验；潜入偷学则是另一条有风险的路。",
+      "objective": "选择七日值守、拒绝差事，或承担潜入风险。",
+      "preparation": "值守推进七日，领取真实工钱与准备值；不凭空提升境界。潜入为低点数判定，帮助取双骰较低值。",
+      "next": "李青正在尝试冲关，状态不稳。了解药理与请人支援，会比盲目催他突破更有用。",
+      "location": "danfang"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "丹房炉火未熄，吴霜带来罗三娘的招工条件。李青近来总在谈自己的冲关。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "七日守炉，完工二斗灵谷，也能学些调息常识。这些是准备，不是白给你一层境界。"
+      },
+      {
+        "speaker": "player",
+        "text": "七天都在这里，我就不能把同一段时间再算成别的功课。"
+      },
+      {
+        "speaker": "wushuang",
+        "text": "是这个意思。你也可以婉拒。至于翻墙进去，铜铃会随气息响，动静越小才越有把握。"
+      },
+      {
+        "speaker": "player",
+        "text": "守炉还是练剑，总得留一样。让我想一想。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e10_liqing",
+    "isQuiz": false,
+    "npc": "liqing",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "cost",
+            "label": "高"
+          },
+          {
+            "dimension": "relation",
+            "label": "相识"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "saved_liqing",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 4,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 4
+          },
+          "text": "我炼功走火，是你花灵石买药救的我——这份情我记一辈子",
+          "type": null
+        },
+        "tag": "慈悲·重金",
+        "text": "去镇上买凝神散 · 1行动、灵石2枚",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_b",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 1,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "我走火时，是你跑去请的周砚",
+          "type": null
+        },
+        "tag": "谨慎·借力",
+        "text": "去后山请周砚出手 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e10_c",
+        "memory": null,
+        "tag": "旁观",
+        "text": "在门外守候半日 · 1行动",
+        "actionPoints": 1
+      }
+    ],
+    "text": "李青屋内传来闷哼。他的突破没有成功，脸色青白交加。\n一提气，胸口就像塞了块火炭……别扶我运功。\n先别撑着。镇上有凝神散，我也能去请周师兄。\n那药要两枚灵石，后山来回也要时间。若实在走不开，你在门外应我一声也好。\n听见了。你别急着起身，我来想办法。",
+    "textProviderId": null,
+    "title": "李青走火",
+    "guide": {
+      "chapter": "三 · 修行与归途",
+      "reason": "丹房差事之后，你听见李青屋内的闷哼。他先前准备冲关，如今气息紊乱；需要的是稳定状态，不是替他再掷一次突破骰。",
+      "objective": "选择买凝神散、请周砚，或守候半日。",
+      "preparation": "买药实际消耗一行动和两枚灵石；请周砚或守候也要一行动。余力不足可先回日常结束一天，回来继续。",
+      "next": "李青这边安顿后，小满在山道上拾到储物袋。你将再次面对不属于自己的收获。",
+      "location": "qingxuan_outer"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "李青屋内传来闷哼。他的突破没有成功，脸色青白交加。"
+      },
+      {
+        "speaker": "liqing",
+        "text": "一提气，胸口就像塞了块火炭……别扶我运功。"
+      },
+      {
+        "speaker": "player",
+        "text": "先别撑着。镇上有凝神散，我也能去请周师兄。"
+      },
+      {
+        "speaker": "liqing",
+        "text": "那药要两枚灵石，后山来回也要时间。若实在走不开，你在门外应我一声也好。"
+      },
+      {
+        "speaker": "player",
+        "text": "听见了。你别急着起身，我来想办法。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e11_xiaoman",
+    "isQuiz": false,
+    "npc": "qinxiaoman",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "gain",
+            "label": "无"
+          },
+          {
+            "dimension": "social",
+            "label": "有"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e11_a",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": 1,
+            "familiarity": 2,
+            "grievance": null,
+            "trust": 2
+          },
+          "text": "你陪我走了一趟，把捡到的储物袋还了回去",
+          "type": null
+        },
+        "tag": "慈悲·守正",
+        "text": "陪她把储物袋交还失主"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "gain",
+            "label": "中"
+          },
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 3
+          },
+          {
+            "axis": "慈悲",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": 2,
+            "dir": 0,
+            "id": null,
+            "key": "spiritStone",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "split_pouch",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e11_b",
+        "memory": {
+          "importance": 2,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 2,
+            "grievance": 1,
+            "trust": -1
+          },
+          "text": "是你出的主意，让我把捡到的储物袋昧下了",
+          "type": null
+        },
+        "tag": "世故·共谋",
+        "text": "「天知地知」——和她平分了"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e11_c",
+        "memory": null,
+        "tag": "置身事外",
+        "text": "你自己拿主意，别扯上我"
+      }
+    ],
+    "text": "小满把你拽到树后，摊开掌心的一只储物袋。里面叮当作响。\n山道上捡的！全是灵石。你说……怎么办？\n捡到不等于就是我们的。袋口有没有名字或记号？\n我还没查。你陪我找失主，还是……咱们把它分了？\n先别急着打开。答应陪你，我就得陪到底。",
+    "textProviderId": null,
+    "title": "小满的储物袋",
+    "guide": {
+      "chapter": "三 · 修行与归途",
+      "reason": "李青的事告一段落，小满在山道上捡到装满灵石的储物袋。袋子来路未知，不能因为拾到就当成无主之物。",
+      "objective": "回应小满，选择寻失主、平分或让她自行决定。",
+      "preparation": "这段没有骰子判定。选择会改变你与小满的共同经历，不要求先完成其他失物支线。",
+      "next": "离开镇外山道时遭遇狼群。归途需要威慑、余力绕行或物资引开。",
+      "location": "xiaozhen"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "小满把你拽到树后，摊开掌心的一只储物袋。里面叮当作响。"
+      },
+      {
+        "speaker": "qinxiaoman",
+        "text": "山道上捡的！全是灵石。你说……怎么办？"
+      },
+      {
+        "speaker": "player",
+        "text": "捡到不等于就是我们的。袋口有没有名字或记号？"
+      },
+      {
+        "speaker": "qinxiaoman",
+        "text": "我还没查。你陪我找失主，还是……咱们把它分了？"
+      },
+      {
+        "speaker": "player",
+        "text": "先别急着打开。答应陪你，我就得陪到底。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e12_yexing",
+    "isQuiz": false,
+    "npc": null,
+    "options": [
+      {
+        "check": {
+          "ability": "genGu",
+          "dc": 12,
+          "dice": "d20",
+          "fail": "狼爪撕过你小臂，你且战且退，丢下干粮才脱身——伤不重，狼心不死。",
+          "inherit": false,
+          "label": "根骨判定",
+          "success": "你一剑逼头狼，剑锋擦着它鼻尖掠过——狼群哀嚎着散入夜色。",
+          "type": null,
+          "assistLabel": "引灵蓄势",
+          "preparation": "挥剑只是威慑，不进入回合战斗。失手会受伤，仍能退走。"
+        },
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "risk",
+            "label": "高"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": -1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "fought_wolves",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [
+          {
+            "axis": "谨慎",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnSuccess": [],
+        "id": "e12_a",
+        "memory": null,
+        "tag": "冒险",
+        "text": "提剑逼退头狼 · 威慑判定"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e12_b",
+        "memory": null,
+        "tag": "谨慎",
+        "text": "绕远路摸黑回舍 · 1行动",
+        "actionPoints": 1
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "世故",
+            "delta": -2,
+            "dir": 0,
+            "id": null,
+            "key": "lingGu",
+            "kind": "resource",
+            "value": null,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e12_c",
+        "memory": null,
+        "tag": "破财免灾",
+        "text": "丢出两份灵谷引开狼群"
+      }
+    ],
+    "text": "离开镇外山道时，夜色已经落下。一双、两双绿眼睛在黑暗里亮起，狼群封住了归路。\n硬闯要有逼退头狼的把握。也能绕路，或者用两份灵谷把它们引开。\n你握紧剑柄。三条路要付的不是同一种代价。",
+    "textProviderId": null,
+    "title": "夜行遇袭",
+    "guide": {
+      "chapter": "三 · 修行与归途",
+      "reason": "你从镇外山道返宗，天色已暗。狼群挡住归途；这是新的接触，不把此前断剑崖救援重算一次。",
+      "objective": "选择逼退头狼、绕路或以灵谷引开狼群。",
+      "preparation": "威慑掷骰，绕路花一行动，诱饵花两份灵谷。资源不足时可以暂回日常补充，当前任务会保留。",
+      "next": "返宗后可继续修炼、休整和可选历练。修为圆满才开启周砚的道心之问，再由你主动闭关。",
+      "location": "qingxuan_hou"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "离开镇外山道时，夜色已经落下。一双、两双绿眼睛在黑暗里亮起，狼群封住了归路。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "硬闯要有逼退头狼的把握。也能绕路，或者用两份灵谷把它们引开。"
+      },
+      {
+        "speaker": "narrator",
+        "text": "你握紧剑柄。三条路要付的不是同一种代价。"
+      }
+    ]
+  },
+  {
+    "check": null,
+    "conditionId": null,
+    "conditionStatic": null,
+    "id": "e13_dongxin",
+    "isQuiz": false,
+    "npc": "zhouyan",
+    "options": [
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [
+          {
+            "dimension": "irreversible",
+            "label": "不可逆"
+          }
+        ],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 1
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "honest_answer",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e13_a",
+        "memory": {
+          "importance": 3,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 2,
+            "grievance": null,
+            "trust": 2
+          },
+          "text": "突破前夜，你对我直言过你所求之道",
+          "type": null
+        },
+        "tag": "坦诚",
+        "text": "坦言心中所求，无论贵贱"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 2
+          },
+          {
+            "axis": "世故",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "smooth_answer",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e13_b",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 0
+          },
+          "text": "突破前夜，你说了些体面话",
+          "type": null
+        },
+        "tag": "世故",
+        "text": "拣宗门爱听的说"
+      },
+      {
+        "check": null,
+        "conditionId": null,
+        "conditionStatic": null,
+        "ctx": [],
+        "ctxProviderId": null,
+        "effects": [
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 1,
+            "id": null,
+            "key": null,
+            "kind": "evidence",
+            "value": null,
+            "w": 0.5
+          },
+          {
+            "axis": "谨慎",
+            "delta": 0,
+            "dir": 0,
+            "id": null,
+            "key": "silent_answer",
+            "kind": "flag",
+            "value": true,
+            "w": 0
+          }
+        ],
+        "effectsOnFail": [],
+        "effectsOnSuccess": [],
+        "id": "e13_c",
+        "memory": {
+          "importance": 1,
+          "playerRelationEffect": null,
+          "relationEffect": {
+            "debt": null,
+            "familiarity": 1,
+            "grievance": null,
+            "trust": 1
+          },
+          "text": "面对道心之问，你沉默了很久",
+          "type": null
+        },
+        "tag": "内敛",
+        "text": "沉默，躬身一礼，转身离去"
+      }
+    ],
+    "text": "修为终于圆满。你来到后山崖边，周砚收起讲义，给你留了一个坐处。\n药能助你，别人也能助你。但什么时候闭关，仍由你自己定，没有人替你过这一关。\n我做过的事，都会算进准备吗？\n有些事帮了你的修行，有些只会留在心里。你自己分得清，就不用拿漂亮话遮它。\n那你还想问什么？\n那就说一句自己的话：你求道，究竟求什么？",
+    "textProviderId": null,
+    "title": "道心之问",
+    "guide": {
+      "chapter": "四 · 道心与闭关",
+      "reason": "经历没有自动替你突破。修为圆满后，你到后山与周砚谈一次，再自己决定何时闭关。",
+      "objective": "回答周砚：自己求道究竟所为何事。",
+      "preparation": "修为40是本段门槛；可在修行休整打坐或服丹。支线不用全清，心境与准备影响闭关评分，没有明日到期的限制。",
+      "next": "回答后前往修行休整 → 闭关，点击骰子结算；最后的问心依成功或失败给出结局。",
+      "location": "qingxuan_hou"
+    },
+    "dialogue": [
+      {
+        "speaker": "narrator",
+        "text": "修为终于圆满。你来到后山崖边，周砚收起讲义，给你留了一个坐处。"
+      },
+      {
+        "speaker": "zhouyan",
+        "text": "药能助你，别人也能助你。但什么时候闭关，仍由你自己定，没有人替你过这一关。"
+      },
+      {
+        "speaker": "player",
+        "text": "我做过的事，都会算进准备吗？"
+      },
+      {
+        "speaker": "zhouyan",
+        "text": "有些事帮了你的修行，有些只会留在心里。你自己分得清，就不用拿漂亮话遮它。"
+      },
+      {
+        "speaker": "player",
+        "text": "那你还想问什么？"
+      },
+      {
+        "speaker": "zhouyan",
+        "text": "那就说一句自己的话：你求道，究竟求什么？"
+      }
+    ]
+  }
+]

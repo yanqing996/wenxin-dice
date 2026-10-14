@@ -1,0 +1,401 @@
+{
+  "acceptClear": 10,
+  "breakthrough": {
+    "baseRate": 50,
+    "cultivationBonus": 3,
+    "diceMap": [
+      -15,
+      15
+    ],
+    "failMood": -15,
+    "gate": 8,
+    "moodBonus": [
+      {
+        "at": 90,
+        "bonus": 15
+      },
+      {
+        "at": 60,
+        "bonus": 0
+      },
+      {
+        "at": 30,
+        "bonus": -10
+      },
+      {
+        "at": 0,
+        "bonus": -25
+      }
+    ],
+    "tierClear": 70,
+    "tierFlaw": 40
+  },
+  "cDropBase": 5,
+  "cDropSlope": 13,
+  "conflictGateC": 45,
+  "ctxAdd": {
+    "groups": [
+      {
+        "dimension": "cost",
+        "entries": [
+          {
+            "label": "无",
+            "value": 0
+          },
+          {
+            "label": "低",
+            "value": 1
+          },
+          {
+            "label": "中",
+            "value": 2
+          },
+          {
+            "label": "高",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "dimension": "risk",
+        "entries": [
+          {
+            "label": "无",
+            "value": 0
+          },
+          {
+            "label": "中",
+            "value": 1
+          },
+          {
+            "label": "高",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "dimension": "info",
+        "entries": [
+          {
+            "label": "全",
+            "value": 0
+          },
+          {
+            "label": "不全",
+            "value": -1
+          }
+        ]
+      },
+      {
+        "dimension": "relation",
+        "entries": [
+          {
+            "label": "陌生",
+            "value": 0
+          },
+          {
+            "label": "熟人",
+            "value": 1
+          },
+          {
+            "label": "恩人",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "dimension": "social",
+        "entries": [
+          {
+            "label": "无",
+            "value": 0
+          },
+          {
+            "label": "有人",
+            "value": -1
+          },
+          {
+            "label": "权威",
+            "value": -2
+          }
+        ]
+      },
+      {
+        "dimension": "irreversible",
+        "entries": [
+          {
+            "label": "可逆",
+            "value": 0
+          },
+          {
+            "label": "不可逆",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  "demonBase": 1.5,
+  "demonSlope": 10.5,
+  "depthBase": 15,
+  "depthPerC": 0.1,
+  "doubtLen": 2,
+  "doubtMult": 1.3,
+  "eMax": 5,
+  "eMin": -5,
+  "endT1": 55,
+  "endT2": 30,
+  "establishC": 50,
+  "flipMinQuiz": 0.5,
+  "healAmt": 2,
+  "kTBase": 0.5,
+  "kTSlope": 0.3,
+  "lowE": 1,
+  "midDemon": 4,
+  "moodBase": 2,
+  "moodSlope": 8,
+  "npc": {
+    "attitudeDebtW": 0.3,
+    "attitudeGrievanceW": 0.5,
+    "attitudeTrustW": 1,
+    "keyMemoryImportance": 2
+  },
+  "npcAction": [
+    {
+      "duration": 7,
+      "effect": [
+        {
+          "key": "cultivation",
+          "textValue": null,
+          "value": 1
+        }
+      ],
+      "type": "cultivate"
+    },
+    {
+      "duration": 3,
+      "effect": [
+        {
+          "key": "lingGu",
+          "textValue": null,
+          "value": 5
+        }
+      ],
+      "type": "gather"
+    },
+    {
+      "duration": 2,
+      "effect": [
+        {
+          "key": "location",
+          "textValue": "arrived",
+          "value": 0
+        }
+      ],
+      "type": "travel"
+    },
+    {
+      "duration": 1,
+      "effect": [
+        {
+          "key": "mood",
+          "textValue": null,
+          "value": 15
+        }
+      ],
+      "type": "rest"
+    },
+    {
+      "duration": 1,
+      "effect": [],
+      "type": "visit"
+    },
+    {
+      "duration": 1,
+      "effect": [],
+      "type": "trade"
+    },
+    {
+      "duration": 1,
+      "effect": [],
+      "type": "share_info"
+    },
+    {
+      "type": "repair_canal",
+      "duration": 7,
+      "effect": []
+    },
+    {
+      "type": "learn_herbs",
+      "duration": 7,
+      "effect": []
+    },
+    {
+      "type": "teach_class",
+      "duration": 3,
+      "effect": []
+    },
+    {
+      "type": "secure_rope",
+      "duration": 1,
+      "effect": []
+    }
+  ],
+  "npcReaction": {
+    "attitudeCold": -30,
+    "attitudeWarm": 30,
+    "concealTrustHigh": 50,
+    "concealTrustLow": 0,
+    "concealTrustMid": 25,
+    "helpCompassionW": 3,
+    "helpDebtW": 0.25,
+    "helpGrievanceW": 0.45,
+    "helpMoodW": 0.1,
+    "helpThreshold": 25,
+    "helpTrustW": 0.45,
+    "refuseThreshold": -15
+  },
+  "npcSelection": {
+    "actionGoalMap": [
+      {
+        "actionType": "cultivate",
+        "goal": "cultivation"
+      },
+      {
+        "actionType": "gather",
+        "goal": "resource"
+      },
+      {
+        "actionType": "rest",
+        "goal": "recovery"
+      },
+      {
+        "actionType": "visit",
+        "goal": "social"
+      },
+      {
+        "actionType": "trade",
+        "goal": "resource"
+      },
+      {
+        "actionType": "share_info",
+        "goal": "social"
+      }
+    ],
+    "gatherResourceBonus": 3,
+    "lingGuThreshold": 10,
+    "mood": [
+      {
+        "actionType": "cultivate",
+        "value": 0.2
+      },
+      {
+        "actionType": "gather",
+        "value": 0.1
+      },
+      {
+        "actionType": "rest",
+        "value": -0.5
+      },
+      {
+        "actionType": "visit",
+        "value": 0.15
+      },
+      {
+        "actionType": "trade",
+        "value": 0.1
+      },
+      {
+        "actionType": "share_info",
+        "value": 0.1
+      }
+    ],
+    "personality": [
+      {
+        "actionType": "cultivate",
+        "weights": [
+          {
+            "axis": "谨慎",
+            "weight": 2
+          }
+        ]
+      },
+      {
+        "actionType": "gather",
+        "weights": [
+          {
+            "axis": "世故",
+            "weight": 1.5
+          }
+        ]
+      },
+      {
+        "actionType": "rest",
+        "weights": []
+      },
+      {
+        "actionType": "visit",
+        "weights": [
+          {
+            "axis": "慈悲",
+            "weight": 2
+          },
+          {
+            "axis": "世故",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "actionType": "trade",
+        "weights": [
+          {
+            "axis": "世故",
+            "weight": 2.5
+          }
+        ]
+      },
+      {
+        "actionType": "share_info",
+        "weights": [
+          {
+            "axis": "慈悲",
+            "weight": 1.5
+          },
+          {
+            "axis": "世故",
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "recentActionPenalty": 35,
+    "shareInfoTrustW": 0.5,
+    "socialFamiliarityW": 0.4,
+    "socialGoalBonus": 20,
+    "tradeDebtW": 0.2,
+    "visitTrustWeight": 0.3
+  },
+  "quizCFloor": 25,
+  "quizW": 0.6,
+  "regainCap": 20,
+  "regainPerE": 2,
+  "resolve": {
+    "accept": 0.3,
+    "dontknow": 0.8,
+    "forced": 1.2,
+    "same": 2
+  },
+  "stableE": 3,
+  "strongDemon": 9,
+  "time": {
+    "daysPerMonth": 30,
+    "daysPerYear": 360,
+    "memoryDecayFloor": 0.1,
+    "memoryDecayRate": 0.002,
+    "monthsPerYear": 12,
+    "moodRecoverPerDay": 1,
+    "npcMoodRecoverPerDay": 1
+  },
+  "wcSpan": 50
+}

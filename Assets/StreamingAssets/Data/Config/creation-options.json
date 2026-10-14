@@ -1,0 +1,24 @@
+{
+  "Origins": [
+    {"Id":"origin_farmer","Label":"山村农户","Desc":"凡俗人家，粗识耕作。无加成，无代价。","Points":0},
+    {"Id":"origin_clan","Label":"修真旁支","Desc":"家传吐纳。根骨+1、悟性+1、灵石+2。","Points":-3,"GenGu":1,"WuXing":1,"SpiritStone":2},
+    {"Id":"origin_declined","Label":"没落世家","Desc":"旧学与薄产尚存。悟性+1、灵石+6。","Points":-3,"WuXing":1,"SpiritStone":6},
+    {"Id":"origin_rogue","Label":"山野孤儿","Desc":"孤身求道。根骨−1、灵石−2、心境−5。","Points":2,"GenGu":-1,"SpiritStone":-2,"Mood":-5}
+  ],
+  "Jobs": [
+    {"Id":"job_helper","Label":"外门杂役","Desc":"初入宗门，尚无专长。无加成，无代价。","Points":0},
+    {"Id":"job_herb","Label":"药圃学徒","Desc":"学过辨药。神识+1、青灵叶×3。","Points":-2,"ShenShi":1,"Leaf":3},
+    {"Id":"job_forge","Label":"铸剑学徒","Desc":"炉火锤炼筋骨。根骨+2、玄铁碎片×2。","Points":-2,"GenGu":2,"Ore":2},
+    {"Id":"job_caravan","Label":"商队账房","Desc":"识路理账。神识+1、灵石+4。","Points":-2,"ShenShi":1,"SpiritStone":4}
+  ],
+  "Pasts": [
+    {"Id":"past_study","Label":"寒窗读道","Desc":"熟读道藏。悟性+2；与大病伤神互斥。","Points":-2,"WuXing":2,"Exclusive":"mind"},
+    {"Id":"past_caravan","Label":"游历三镇","Desc":"见过人情世故。悟性+2、神识+1。","Points":-3,"WuXing":2,"ShenShi":1},
+    {"Id":"past_gather","Label":"深山识药","Desc":"踏遍险径。根骨+1、青灵叶×3。","Points":-2,"GenGu":1,"Leaf":3},
+    {"Id":"past_guard","Label":"护送商旅","Desc":"警醒应敌。根骨+1、神识+1。","Points":-2,"GenGu":1,"ShenShi":1},
+    {"Id":"past_furnace","Label":"丹房试火","Desc":"曾随丹师试炼。悟性+1、养气丹×2。","Points":-3,"WuXing":1,"Pill":2},
+    {"Id":"past_famine","Label":"幼年饥荒","Desc":"饥寒留下弱体。根骨−2、灵谷−3。","Points":3,"GenGu":-2,"LingGu":-3},
+    {"Id":"past_ill","Label":"大病伤神","Desc":"病后记忆衰退。悟性−2；与寒窗读道互斥。","Points":2,"WuXing":-2,"Exclusive":"mind"},
+    {"Id":"past_loss","Label":"故人离散","Desc":"离愁难解。神识−1、初始心境−15。","Points":1,"ShenShi":-1,"Mood":-15}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "tool": "image_gen built-in",
+  "transparent_background": true,
+  "reference": "Assets/Resources/Art/av_zhouyan_dialogue.png",
+  "style": "原创中国修仙、墨线铅笔、水彩赛璐璐，全身站立，朝左侧，真正alpha透明，无场景无文字无框",
+  "elder": {
+    "source": "C:/Users/26592/.codex/generated_images/01a135b4-1c6f-7e00-a4ac-edb45e807bd0/exec-7f5dd707-ef27-4139-b8a0-3c4495419f09.png",
+    "destination": "Assets/Resources/Art/av_transmission_elder.png",
+    "description": "65岁银发白须、象牙白与青色长袍、竹简、传功长老"
+  },
+  "roles": {
+    "patrol": "巡山弟子，年轻男子，墨绿灰蓝短袍，竹杖与药囊",
+    "cliff": "断剑崖采矿修士，中年男子，粗布深褐练功衣，小采药锄和矿囊",
+    "field": "灵田管事，成年女性，浅青米白素衣，田务账簿",
+    "furnace": "丹房执事，中年女性，灰紫淡蓝丹师衣，陶瓷药瓶",
+    "merchant": "商队领队，成年男子，土黄深青商旅衣，小算盘钱袋"
+  },
+  "art": [
+    {
+      "role": "patrol",
+      "source": "C:\\Users\\26592\\.codex\\generated_images\\01a135b4-1c6f-7e00-a4ac-edb45e807bd0\\exec-c9254c83-405b-4a38-9bc5-7cd428945f93.png",
+      "destination": "D:/Unity6_Migration/Assets/Resources/Art/av_scene_patrol.png"
+    },
+    {
+      "role": "cliff",
+      "source": "C:\\Users\\26592\\.codex\\generated_images\\01a135b4-1c6f-7e00-a4ac-edb45e807bd0\\exec-4b576e85-5397-4d98-8602-a667c276e9a5.png",
+      "destination": "D:/Unity6_Migration/Assets/Resources/Art/av_scene_cliff.png"
+    },
+    {
+      "role": "field",
+      "source": "C:\\Users\\26592\\.codex\\generated_images\\01a135b4-1c6f-7e00-a4ac-edb45e807bd0\\exec-fe5e3811-531c-4e3d-b5e0-5ea9b3802fa6.png",
+      "destination": "D:/Unity6_Migration/Assets/Resources/Art/av_scene_field.png"
+    },
+    {
+      "role": "furnace",
+      "source": "C:\\Users\\26592\\.codex\\generated_images\\01a135b4-1c6f-7e00-a4ac-edb45e807bd0\\exec-49f309e4-9bab-46a5-b1d8-16315170ccdf.png",
+      "destination": "D:/Unity6_Migration/Assets/Resources/Art/av_scene_furnace.png"
+    },
+    {
+      "role": "merchant",
+      "source": "C:\\Users\\26592\\.codex\\generated_images\\01a135b4-1c6f-7e00-a4ac-edb45e807bd0\\exec-019b15f6-b212-4057-8357-d6d2656078a2.png",
+      "destination": "D:/Unity6_Migration/Assets/Resources/Art/av_scene_merchant.png"
+    }
+  ]
+}

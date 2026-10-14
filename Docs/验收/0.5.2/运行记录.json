@@ -1,0 +1,28 @@
+[
+  {
+    "directory": "1280x720",
+    "exitCode": 0,
+    "marker": "[任务对话验收] PASS 1280x720"
+  },
+  {
+    "directory": "1280x800",
+    "exitCode": 0,
+    "marker": "[任务对话验收] PASS 1280x800"
+  },
+  {
+    "directory": "1920x1080",
+    "exitCode": 0,
+    "marker": "[任务对话验收] PASS 1920x1080"
+  },
+  {
+    "directory": "场景人物",
+    "exitCode": 0,
+    "marker": "[场景自动剧情验收] PASS"
+  },
+  {
+    "directory": "清理后启动",
+    "exitCode": 0,
+    "mode": "--capture-only --ui-preview region-duanjianya",
+    "screenshot": "scene.png"
+  }
+]

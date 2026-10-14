@@ -1,0 +1,42 @@
+[
+  {
+    "resource": "Audio/Music/track_01",
+    "original": "SourceAssets\\Audio\\Suno _ AI Music.m4a",
+    "sha256": "9f04fc8dc4c49a1c853a0c95da6640f53593d464f9eb0acd38d6caf7552f8555"
+  },
+  {
+    "resource": "Audio/Music/track_02",
+    "original": "SourceAssets\\Audio\\Suno _ AI Music (1).m4a",
+    "sha256": "322a82605d5c35f54ab9fdc70d0532341af2b43323a5d3281d695d333547c992"
+  },
+  {
+    "resource": "Audio/Music/track_03",
+    "original": "SourceAssets\\Audio\\Suno _ AI Music (2).m4a",
+    "sha256": "294a9ae19db93f4e356496cb70878cb267bc27c504e137d51bff538b23086704"
+  },
+  {
+    "resource": "Audio/Music/track_04",
+    "original": "SourceAssets\\Audio\\Suno _ AI Music (3).m4a",
+    "sha256": "b431003391d2c0077ccdc90715490b28c72561c206d722727a19204cb7fd5755"
+  },
+  {
+    "resource": "Audio/Music/track_05",
+    "original": "SourceAssets\\Audio\\Create.m4a",
+    "sha256": "4ec0ab26d1f0dcb54cd3a2e5f3d358838ea5fcbf8238db40245a679e12dd40f0"
+  },
+  {
+    "resource": "Audio/Music/track_06",
+    "original": "SourceAssets\\Audio\\Create (1).m4a",
+    "sha256": "43f97f0683ca473db43f4e0416ff3a3dd33f8fb391eec9dcc66b997816041ceb"
+  },
+  {
+    "resource": "Audio/Battle/battle_01",
+    "original": "SourceAssets\\Audio\\MUSIC\\Suno _ AI Music.m4a",
+    "sha256": "5a5d16c5e6c59ab9d9bc62714e533d9bddaa1e60e97ad4666fc47f537dbbe0a0"
+  },
+  {
+    "resource": "Audio/Battle/battle_02",
+    "original": "SourceAssets\\Audio\\MUSIC\\Suno _ AI Music (1).m4a",
+    "sha256": "8c5e2c336c25f20a49218bb55ea61ec75267c08f253614604c7bd62b698ee1d8"
+  }
+]

@@ -1,0 +1,997 @@
+{
+  "version": 1,
+  "template": "male-three-quarter-v1",
+  "width": 1024,
+  "height": 1536,
+  "measurementStatus": "Neck05: face-specific jaw contour masks; source collar alignment; exposed-neck shadow overlay with lower-edge retirement. Anchor audit and visual checks are separate.",
+  "positionTolerance": 0.5,
+  "widthTolerance": 4.5,
+  "parts": [
+    {
+      "id": "face0",
+      "template": "male-three-quarter-v1",
+      "parent": "body",
+      "socket": "neck",
+      "plug": {
+        "name": "neck",
+        "x": 482.5,
+        "y": 478,
+        "angle": 0,
+        "width": 126
+      },
+      "sockets": [
+        {
+          "name": "origin",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "hair",
+          "x": 500,
+          "y": 200,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "eyes",
+          "x": 553,
+          "y": 303,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "brows",
+          "x": 552,
+          "y": 282,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "nose",
+          "x": 592,
+          "y": 344,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "mouth",
+          "x": 554,
+          "y": 400,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 386,
+        "y": 156,
+        "w": 243,
+        "h": 416
+      },
+      "regions": [
+        {
+          "name": "eyes",
+          "x": 470,
+          "y": 280,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "name": "brows",
+          "x": 468,
+          "y": 248,
+          "w": 182,
+          "h": 68
+        },
+        {
+          "name": "nose",
+          "x": 578,
+          "y": 312,
+          "w": 32,
+          "h": 64
+        },
+        {
+          "name": "mouth",
+          "x": 512,
+          "y": 382,
+          "w": 82,
+          "h": 40
+        }
+      ],
+      "contours": [
+        {
+          "name": "neck-skin",
+          "kind": "alpha contour in manually selected neck band; alpha > 127",
+          "points": [
+            {
+              "x": 420,
+              "y": 458
+            },
+            {
+              "x": 418,
+              "y": 462
+            },
+            {
+              "x": 417,
+              "y": 466
+            },
+            {
+              "x": 418,
+              "y": 470
+            },
+            {
+              "x": 419,
+              "y": 474
+            },
+            {
+              "x": 420,
+              "y": 478
+            },
+            {
+              "x": 421,
+              "y": 482
+            },
+            {
+              "x": 422,
+              "y": 486
+            },
+            {
+              "x": 424,
+              "y": 490
+            },
+            {
+              "x": 425,
+              "y": 494
+            },
+            {
+              "x": 427,
+              "y": 498
+            },
+            {
+              "x": 429,
+              "y": 502
+            },
+            {
+              "x": 430,
+              "y": 506
+            },
+            {
+              "x": 432,
+              "y": 510
+            },
+            {
+              "x": 434,
+              "y": 514
+            },
+            {
+              "x": 436,
+              "y": 518
+            },
+            {
+              "x": 438,
+              "y": 522
+            },
+            {
+              "x": 440,
+              "y": 526
+            },
+            {
+              "x": 442,
+              "y": 530
+            },
+            {
+              "x": 503,
+              "y": 530
+            },
+            {
+              "x": 507,
+              "y": 526
+            },
+            {
+              "x": 510,
+              "y": 522
+            },
+            {
+              "x": 513,
+              "y": 518
+            },
+            {
+              "x": 517,
+              "y": 514
+            },
+            {
+              "x": 520,
+              "y": 510
+            },
+            {
+              "x": 524,
+              "y": 506
+            },
+            {
+              "x": 527,
+              "y": 502
+            },
+            {
+              "x": 530,
+              "y": 498
+            },
+            {
+              "x": 533,
+              "y": 494
+            },
+            {
+              "x": 537,
+              "y": 490
+            },
+            {
+              "x": 540,
+              "y": 486
+            },
+            {
+              "x": 542,
+              "y": 482
+            },
+            {
+              "x": 545,
+              "y": 478
+            },
+            {
+              "x": 548,
+              "y": 474
+            },
+            {
+              "x": 550,
+              "y": 470
+            },
+            {
+              "x": 552,
+              "y": 466
+            },
+            {
+              "x": 553,
+              "y": 462
+            },
+            {
+              "x": 555,
+              "y": 458
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "face1",
+      "template": "male-three-quarter-v1",
+      "parent": "body",
+      "socket": "neck",
+      "plug": {
+        "name": "neck",
+        "x": 480.5,
+        "y": 478,
+        "angle": 0,
+        "width": 118
+      },
+      "sockets": [
+        {
+          "name": "origin",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "hair",
+          "x": 500,
+          "y": 200,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "eyes",
+          "x": 553,
+          "y": 303,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "brows",
+          "x": 552,
+          "y": 282,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "nose",
+          "x": 592,
+          "y": 344,
+          "angle": 0,
+          "width": 0
+        },
+        {
+          "name": "mouth",
+          "x": 554,
+          "y": 400,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 386,
+        "y": 156,
+        "w": 244,
+        "h": 405
+      },
+      "regions": [
+        {
+          "name": "eyes",
+          "x": 470,
+          "y": 280,
+          "w": 172,
+          "h": 48
+        },
+        {
+          "name": "brows",
+          "x": 468,
+          "y": 248,
+          "w": 182,
+          "h": 68
+        },
+        {
+          "name": "nose",
+          "x": 578,
+          "y": 312,
+          "w": 32,
+          "h": 64
+        },
+        {
+          "name": "mouth",
+          "x": 512,
+          "y": 382,
+          "w": 82,
+          "h": 40
+        }
+      ],
+      "contours": [
+        {
+          "name": "neck-skin",
+          "kind": "alpha contour in manually selected neck band; alpha > 127",
+          "points": [
+            {
+              "x": 417,
+              "y": 458
+            },
+            {
+              "x": 418,
+              "y": 462
+            },
+            {
+              "x": 418,
+              "y": 466
+            },
+            {
+              "x": 420,
+              "y": 470
+            },
+            {
+              "x": 421,
+              "y": 474
+            },
+            {
+              "x": 422,
+              "y": 478
+            },
+            {
+              "x": 424,
+              "y": 482
+            },
+            {
+              "x": 426,
+              "y": 486
+            },
+            {
+              "x": 427,
+              "y": 490
+            },
+            {
+              "x": 429,
+              "y": 494
+            },
+            {
+              "x": 431,
+              "y": 498
+            },
+            {
+              "x": 433,
+              "y": 502
+            },
+            {
+              "x": 435,
+              "y": 506
+            },
+            {
+              "x": 437,
+              "y": 510
+            },
+            {
+              "x": 439,
+              "y": 514
+            },
+            {
+              "x": 441,
+              "y": 518
+            },
+            {
+              "x": 443,
+              "y": 522
+            },
+            {
+              "x": 445,
+              "y": 526
+            },
+            {
+              "x": 447,
+              "y": 530
+            },
+            {
+              "x": 494,
+              "y": 530
+            },
+            {
+              "x": 498,
+              "y": 526
+            },
+            {
+              "x": 502,
+              "y": 522
+            },
+            {
+              "x": 505,
+              "y": 518
+            },
+            {
+              "x": 509,
+              "y": 514
+            },
+            {
+              "x": 513,
+              "y": 510
+            },
+            {
+              "x": 516,
+              "y": 506
+            },
+            {
+              "x": 520,
+              "y": 502
+            },
+            {
+              "x": 523,
+              "y": 498
+            },
+            {
+              "x": 526,
+              "y": 494
+            },
+            {
+              "x": 530,
+              "y": 490
+            },
+            {
+              "x": 533,
+              "y": 486
+            },
+            {
+              "x": 536,
+              "y": 482
+            },
+            {
+              "x": 539,
+              "y": 478
+            },
+            {
+              "x": 542,
+              "y": 474
+            },
+            {
+              "x": 545,
+              "y": 470
+            },
+            {
+              "x": 548,
+              "y": 466
+            },
+            {
+              "x": 550,
+              "y": 462
+            },
+            {
+              "x": 552,
+              "y": 458
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body0",
+      "template": "male-three-quarter-v1",
+      "parent": "",
+      "socket": "",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [
+        {
+          "name": "neck",
+          "x": 482.5,
+          "y": 446,
+          "angle": 0,
+          "width": 122
+        },
+        {
+          "name": "underlay",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 0,
+        "y": 105,
+        "w": 1012,
+        "h": 1431
+      },
+      "regions": [],
+      "contours": [],
+      "skinOwner": "head"
+    },
+    {
+      "id": "body1",
+      "template": "male-three-quarter-v1",
+      "parent": "",
+      "socket": "",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [
+        {
+          "name": "neck",
+          "x": 482.5,
+          "y": 446,
+          "angle": 0,
+          "width": 122
+        },
+        {
+          "name": "underlay",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 0,
+        "y": 37,
+        "w": 1024,
+        "h": 1499
+      },
+      "regions": [],
+      "contours": [],
+      "skinOwner": "head"
+    },
+    {
+      "id": "body2",
+      "template": "male-three-quarter-v1",
+      "parent": "",
+      "socket": "",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [
+        {
+          "name": "neck",
+          "x": 482.5,
+          "y": 446,
+          "angle": 0,
+          "width": 122
+        },
+        {
+          "name": "underlay",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 30,
+        "y": 195,
+        "w": 983,
+        "h": 1341
+      },
+      "regions": [],
+      "contours": [],
+      "skinOwner": "head"
+    },
+    {
+      "id": "body3",
+      "template": "male-three-quarter-v1",
+      "parent": "",
+      "socket": "",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [
+        {
+          "name": "neck",
+          "x": 482.5,
+          "y": 446,
+          "angle": 0,
+          "width": 122
+        },
+        {
+          "name": "underlay",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "width": 0
+        }
+      ],
+      "bounds": {
+        "name": "alpha",
+        "x": 0,
+        "y": 112,
+        "w": 1013,
+        "h": 1424
+      },
+      "regions": [],
+      "contours": [],
+      "skinOwner": "sharedBlend"
+    },
+    {
+      "id": "brows0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "brows",
+      "plug": {
+        "name": "brows",
+        "x": 552,
+        "y": 282,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 478,
+        "y": 266,
+        "w": 153,
+        "h": 31
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "eyes0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "eyes",
+      "plug": {
+        "name": "eyes",
+        "x": 553,
+        "y": 303,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 479,
+        "y": 288,
+        "w": 148,
+        "h": 29
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "mouth0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "mouth",
+      "plug": {
+        "name": "mouth",
+        "x": 554,
+        "y": 400,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 522,
+        "y": 387,
+        "w": 63,
+        "h": 8
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "brows1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "brows",
+      "plug": {
+        "name": "brows",
+        "x": 552,
+        "y": 282,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 474,
+        "y": 257,
+        "w": 167,
+        "h": 54
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "eyes1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "eyes",
+      "plug": {
+        "name": "eyes",
+        "x": 553,
+        "y": 303,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 479,
+        "y": 292,
+        "w": 149,
+        "h": 27
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "mouth1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "mouth",
+      "plug": {
+        "name": "mouth",
+        "x": 554,
+        "y": 400,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 518,
+        "y": 390,
+        "w": 66,
+        "h": 24
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "nose",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "nose",
+      "plug": {
+        "name": "nose",
+        "x": 592,
+        "y": 344,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 582,
+        "y": 316,
+        "w": 20,
+        "h": 56
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "hairBack0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "hair",
+      "plug": {
+        "name": "hair",
+        "x": 500,
+        "y": 200,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 364,
+        "y": 346,
+        "w": 65,
+        "h": 90
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "hairFront0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "hair",
+      "plug": {
+        "name": "hair",
+        "x": 500,
+        "y": 200,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 345,
+        "y": 49,
+        "w": 340,
+        "h": 416
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "hairBack1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "hair",
+      "plug": {
+        "name": "hair",
+        "x": 500,
+        "y": 200,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 338,
+        "y": 64,
+        "w": 343,
+        "h": 727
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "hairFront1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "hair",
+      "plug": {
+        "name": "hair",
+        "x": 500,
+        "y": 200,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 340,
+        "y": 64,
+        "w": 371,
+        "h": 401
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "neckBase",
+      "template": "male-three-quarter-v1",
+      "parent": "body",
+      "socket": "underlay",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 398,
+        "y": 406,
+        "w": 205,
+        "h": 367
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "faceHead0",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "origin",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 386,
+        "y": 156,
+        "w": 243,
+        "h": 288
+      },
+      "regions": [],
+      "contours": []
+    },
+    {
+      "id": "faceHead1",
+      "template": "male-three-quarter-v1",
+      "parent": "head",
+      "socket": "origin",
+      "plug": {
+        "name": "origin",
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "width": 0
+      },
+      "sockets": [],
+      "bounds": {
+        "name": "alpha",
+        "x": 386,
+        "y": 156,
+        "w": 244,
+        "h": 275
+      },
+      "regions": [],
+      "contours": []
+    }
+  ]
+}

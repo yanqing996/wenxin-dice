@@ -1,0 +1,177 @@
+[
+  {
+    "Id": "qingxuan_outer",
+    "Contacts": [
+      {
+        "Id": "elder",
+        "Name": "顾长老",
+        "Role": "传功长老",
+        "Portrait": "av_transmission_elder",
+        "Intro": "行气须稳，不必只追快。若愿来听讲，我会指点你今日的运气关窍。",
+        "Actions": [
+          "sect_lecture"
+        ],
+        "Npc": null
+      },
+      {
+        "Id": "sect_steward",
+        "Name": "吴双",
+        "Role": "宗务执事",
+        "Portrait": "av_wushuang_dialogue",
+        "Intro": "外门事务有人分担，大家才腾得出修行的工夫。灵田的孙七近日遇上漏渠，去田间便能见到他。",
+        "Actions": [
+          "sect_errand"
+        ],
+        "Npc": "wushuang"
+      },
+      {
+        "Id": "peer_xiaoman",
+        "Name": "秦小满",
+        "Role": "外门同门",
+        "Portrait": "av_qinxiaoman_dialogue",
+        "Intro": "山门中的消息各有来处，愿意交谈，便坐下来细说。",
+        "Actions": [],
+        "Npc": "qinxiaoman"
+      }
+    ]
+  },
+  {
+    "Id": "qingxuan_hou",
+    "Contacts": [
+      {
+        "Id": "patrol",
+        "Name": "沈林",
+        "Role": "巡山弟子",
+        "Portrait": "av_scene_patrol",
+        "Intro": "山路并不太平，草木也需辨清。巡山时可记下脚步情报，也可辨药采叶，为丹房带回材料。",
+        "Actions": [
+          "forest_scout",
+          "forest_herb"
+        ],
+        "Npc": null
+      }
+    ]
+  },
+  {
+    "Id": "duanjianya",
+    "Contacts": [
+      {
+        "Id": "cliff_guide",
+        "Name": "石川",
+        "Role": "采药修士",
+        "Portrait": "av_scene_cliff",
+        "Intro": "崖路要看脚下，玄铁则藏在旧剑痕里。寻药另有一条历练路线，决定前先看准备与退路。",
+        "Actions": [
+          "cliff_ore"
+        ],
+        "Npc": null
+      },
+      {
+        "Id": "cliff_training",
+        "Name": "周砚",
+        "Role": "迎风修行",
+        "Portrait": "av_zhouyan_dialogue",
+        "Intro": "山风能炼身，也会耗神。若你愿试一回，我可在旁看护，但收益与风险都应先知晓。",
+        "Actions": [
+          "cliff_train"
+        ],
+        "Npc": "zhouyan"
+      }
+    ]
+  },
+  {
+    "Id": "lingtian",
+    "Contacts": [
+      {
+        "Id": "field_steward",
+        "Name": "林禾",
+        "Role": "田务管事",
+        "Portrait": "av_scene_field",
+        "Intro": "灵谷养人，田水养谷。收割与灌溉是不同的事务，你可以挑一件接下。",
+        "Actions": [
+          "field_harvest",
+          "field_irrigate"
+        ],
+        "Npc": null
+      },
+      {
+        "Id": "field_herbs",
+        "Name": "孙七",
+        "Role": "灵田同门",
+        "Portrait": "av_sun7_dialogue",
+        "Intro": "药圃里的青灵叶需要照料。至于田渠，我自有排期；你愿参与，我们便一起商量。",
+        "Actions": [
+          "field_herb"
+        ],
+        "Npc": "sun7"
+      }
+    ]
+  },
+  {
+    "Id": "danfang",
+    "Contacts": [
+      {
+        "Id": "furnace_steward",
+        "Name": "宋丹师",
+        "Role": "丹房执事",
+        "Portrait": "av_scene_furnace",
+        "Intro": "炉火不能忽强忽弱。帮忙照料可领报酬，购买养气丹则须另备灵石。",
+        "Actions": [
+          "furnace_assist",
+          "buy_pill_sect"
+        ],
+        "Npc": null
+      },
+      {
+        "Id": "furnace_recipe",
+        "Name": "李青",
+        "Role": "配药同门",
+        "Portrait": "av_liqing_dialogue",
+        "Intro": "青灵叶二份、灵谷二份，可配一份养气丹。缺药材时先去药圃，不必白白耗掉行动。",
+        "Actions": [
+          "refine_pill"
+        ],
+        "Npc": "liqing"
+      }
+    ]
+  },
+  {
+    "Id": "xiaozhen",
+    "Contacts": [
+      {
+        "Id": "merchant",
+        "Name": "许行舟",
+        "Role": "商队领队",
+        "Portrait": "av_scene_merchant",
+        "Intro": "商队卸货需要人手，也收玄铁碎片。这里的药价与丹房不同，成交前看清本钱。",
+        "Actions": [
+          "town_job",
+          "sell_ore",
+          "buy_pill_town"
+        ],
+        "Npc": null
+      },
+      {
+        "Id": "town_materials",
+        "Name": "陆平",
+        "Role": "药材行客",
+        "Portrait": "av_luping_dialogue",
+        "Intro": "有青灵叶可与我交易。客栈也托我代办住店，若只是休息而不需疗伤，在路边歇息即可。",
+        "Actions": [
+          "sell_leaf",
+          "town_inn"
+        ],
+        "Npc": "luping"
+      },
+      {
+        "Id": "bazaar_chenmo",
+        "Name": "陈墨",
+        "Role": "坊市同门",
+        "Portrait": "av_chenmo_dialogue",
+        "Intro": "坊市的来往与材料价钱，可以慢慢谈。",
+        "Actions": [],
+        "Npc": "chenmo"
+      }
+    ]
+  }
+]
