@@ -1,0 +1,172 @@
+[
+  {
+    "OriginalPath": "Docs\\下一轮任务书.md",
+    "SHA256": "9240C0745930E232EE9CD2FCE0278155833A3203E7932818E9A8F1A95F07FCC4",
+    "Bytes": 28829
+  },
+  {
+    "OriginalPath": "Docs\\项目书.md",
+    "SHA256": "B07E169BCAB345B35D56FA764B6760838B549876254B1C101DE34FF73110FD3C",
+    "Bytes": 11270
+  },
+  {
+    "OriginalPath": "Docs\\README.md",
+    "SHA256": "212A82E741DC22B8F1DDD2FF7F4DF7E7C650BF5FB61FF782B08BE6F5647B48F0",
+    "Bytes": 1500
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\道心试炼与道途设计方案.md",
+    "SHA256": "A95566B3FADCF0EF11DC59B0DC4F7BDA3B5622975AE2711C3F0B8B755D246194",
+    "Bytes": 11472
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\剧情触发与行动内问心_设计方案_v0.2.md",
+    "SHA256": "8E04E290101F58BECC5B96D907D67FA175861237CC0C8A9554B0E6397128DB47",
+    "Bytes": 19936
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\入门至筑基_剧情走向草案_v0.1.md",
+    "SHA256": "002C831A3F62AD7ADCEC02BEB6BDDDCD2606B546CD59031ADDBEE90AD04B0F12",
+    "Bytes": 28889
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\设计手册.md",
+    "SHA256": "D93BD563D14CFC8A36A3A897760971EB31474BC83F5742FCDEA7C8DCFADA3709",
+    "Bytes": 44953
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\时间经济与选择代价_框架_v0.3.md",
+    "SHA256": "FBDFDC77BE146050144799C163058D9F1ED1BCD6F789DA3F06F5A43C3BF6DDE0",
+    "Bytes": 20908
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\世界观说明与活世界Demo改造总纲_v0.6.md",
+    "SHA256": "A3252F416D2BDC19E604B023A7F85015863EDC3F1DA58B820590D791F2A98477",
+    "Bytes": 26155
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\世界观与修行生活_设定建议_v0.4.md",
+    "SHA256": "BC8A9EA4CE6A17CF608B1BCB315CA3AA259393B88E386D9166C10C1853EC4064",
+    "Bytes": 15503
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\骰子如何影响事件_机制取舍_v0.5.md",
+    "SHA256": "5D8EDD0B522D724A3027FCFF77103DDC9C5CB1B6A49DE454E61CC71FE6D8E769",
+    "Bytes": 16896
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\问卷拆分与自由主线重构方案.md",
+    "SHA256": "D8FDEDA578101EABFA4A016CA67F60D83160A0B7D20AA74BC0798BE535B45295",
+    "Bytes": 26316
+  },
+  {
+    "OriginalPath": "Docs\\01-设计\\心境·资质·声望方案.md",
+    "SHA256": "26AC77B93CCDBCF82BB63B6C3C624E073B1185A363D1064FB1834B84252D1807",
+    "Bytes": 21815
+  },
+  {
+    "OriginalPath": "Docs\\02-规格与决策\\多Agent联合计划与实施收敛_20261014.md",
+    "SHA256": "6DE513964CECCD2C51556A0FC422812B1E55F1C5A47F6345CD4693C29A1DA517",
+    "Bytes": 48649
+  },
+  {
+    "OriginalPath": "Docs\\02-规格与决策\\多Agent协作规范.md",
+    "SHA256": "24C542A4EFDE97BB15A7B010D8679EA29D6B1EE4EAF9F1EAB4A8E36A10D0F6B8",
+    "Bytes": 9129
+  },
+  {
+    "OriginalPath": "Docs\\02-规格与决策\\框架审查与实施依据_20261014.md",
+    "SHA256": "F21ECAC67D5AC435E1A67DA632864C6829464688A061C6D5448AD3FC768BDA01",
+    "Bytes": 6326
+  },
+  {
+    "OriginalPath": "Docs\\02-规格与决策\\游戏框架决策文档.md",
+    "SHA256": "AE4CB9BB0C370035DBF272A1DB36A3BA35B80975DEBB0B1575D59B81B8B697B9",
+    "Bytes": 124911
+  },
+  {
+    "OriginalPath": "Docs\\02-规格与决策\\Unity-CSharp-迁移规格.md",
+    "SHA256": "3C47F2169FFFA1F2FFE14815CCD0A0840D0B68B408F13467D9EA53F20A1D845F",
+    "Bytes": 61702
+  },
+  {
+    "OriginalPath": "Docs\\资源来源\\README.md",
+    "SHA256": "2C97476DB0182ACCCD435751AE004ECD591D15D955C4EDECC85E854503C9D4A7",
+    "Bytes": 406
+  },
+  {
+    "OriginalPath": "Docs\\资源来源\\Backgrounds\\Regions_2026-10-11\\README-v03.md",
+    "SHA256": "10363C692A42A37F5F1A370F3F91507042C559D16588DE989511F2BBBB38959E",
+    "Bytes": 1531
+  },
+  {
+    "OriginalPath": "Docs\\验收\\0.5.2\\验收记录.md",
+    "SHA256": "AD48C4BF04A1062AC18E8A6921AE660832B83787C6007BF6676DCE3E0DE16870",
+    "Bytes": 3574
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\SKILL.md",
+    "SHA256": "B36C1D5B89E96C588E440DBADC96A8F42A7862C7D08B6C14E6862B7FD58C89F5",
+    "Bytes": 6451
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\agents\\openai.yaml",
+    "SHA256": "F34B629C6C1BE96CF4757AF746A7C39EC4BB9177E14383B0E2DCDF96A12A66C2",
+    "Bytes": 349
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\demo-review.md",
+    "SHA256": "B55587EE9F34C71859BB8977ABFA02CFB34E01AADA3B006E7449BE2FBE80E107",
+    "Bytes": 3093
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\gameplay-design.md",
+    "SHA256": "A310FAFD1AC5CE09790448A9F66E1DC23F3F3AE93D042F7DE23277D4837F27BB",
+    "Bytes": 5376
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\learning-checkpoints.md",
+    "SHA256": "AE3F76B3167EF07E12CF1FA30832BBAD7C27578600411B5D0CBB9233FF415641",
+    "Bytes": 2010
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\production-pipeline.md",
+    "SHA256": "3D633F30481A2B9AFA249D32F135AEF87B3855E5F5EE40B4AA88B6E1DD69DEF0",
+    "Bytes": 3261
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\project-map.md",
+    "SHA256": "6681FDD076E57869AEA1A31C92154331BD58EC4A8DA0E1A125FCA0E9D1AD6363",
+    "Bytes": 4451
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\sources.md",
+    "SHA256": "84402297315DA10B0575BEC32260E90D18898CD168E89CCF97CEAC864EFA66B5",
+    "Bytes": 2815
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\state-content-save.md",
+    "SHA256": "231114A0003B7018F53F81F9AA7F2C9A1BC031E46775A515058A2730F9631254",
+    "Bytes": 4975
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\thinking-playbook.md",
+    "SHA256": "8D277B2AB532AF7627517055189189369E4966354509ED26080ADEC673404553",
+    "Bytes": 4681
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\references\\ui-release.md",
+    "SHA256": "CDAEC720AD00AFEDA8ADEB256AD546A07030E0B3A1E1ACD5E9B2BE2BFA59337A",
+    "Bytes": 5386
+  },
+  {
+    "OriginalPath": ".agents\\skills\\wenxin-unity-engineering\\scripts\\d20_odds.py",
+    "SHA256": "390EED7DCFB7E293FE16868B31DA21889291393E2CF48BFAC7E8AEBA2497B4EC",
+    "Bytes": 4125
+  },
+  {
+    "OriginalPath": "AGENTS.md",
+    "SHA256": "618C486B35C4D143F96BE34189F90A13386B446127482D6F050EEC5A340382F0",
+    "Bytes": 1773
+  }
+]

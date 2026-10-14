@@ -9,15 +9,14 @@ description: 为问心骰（D:/Unity6_Migration，Unity 6000.6.5f1 修仙剧情+
 
 ## 0. 开工前必读（按顺序）
 
-1. `Docs/项目书.md` —— 0.5.2 现状与完成度（什么已实现）。
-2. `Docs/下一轮任务书.md` —— 本轮唯一执行入口：P0–P5、约束、验收、**实施记录**（上次停在哪）。
-3. `Docs/02-规格与决策/框架审查与实施依据_20261014.md` —— 源码核查与耦合点。
-4. `Docs/02-规格与决策/多Agent协作规范.md` —— 文件所有权、Unity 锁、交接格式（单 agent 也遵守其 §4/§6/§7）。
-5. 按任务读本 skill 的 references（见第 2 节）。第一次接手务必读 [thinking-playbook.md](references/thinking-playbook.md)。
-
+1. `Docs/下一轮任务书.md` —— 唯一执行入口，先看第6节最新交接；当前为2026数媒竞赛短篇计划，不能把计划当完成。
+2. `Docs/02-规格与决策/多Agent协作规范.md` —— 所有权、Unity锁、验收与交接。
+3. `Docs/项目书.md` —— 当前0.5.2实际功能和历史证据。
+4. 参赛相关工作再读 `Docs/参赛/2026数媒竞赛_参赛改写与交付计划.md` 与官方要求核对；长期与历史见 `Docs/开发记录/README.md`。
+5. 按任务读本skill的references。第一次接手读 [thinking-playbook.md](references/thinking-playbook.md)；改状态时结合源码复核框架审查，历史推断不是永久契约。
 `Docs/00-项目管理/` 已归档到根目录 `待删除_旧版与历史素材_20261014/`，**不要再去那里找需求**；它只是历史。`Docs/01-设计/` 是创作草案，与任务书冲突时以任务书为准。
 
-活动项目是 `D:/Unity6_Migration`（原团结工程 `D:/My Project` 只读参考）。Git 尚无提交、主要目录未跟踪：不能用 git 基线判断文件可随意覆盖，改前先读。
+活动项目是 `D:/Unity6_Migration`（原团结工程 `D:/My Project` 只读参考）。G0已有提交 `a6a9739`；开工仍核对git status/log，不覆盖他人未提交改动。用户要求保留全程已有开发记录：重大重写先留快照，旧实施段落只追加纠正，历史归档不得自动清理。
 
 ## 1. 已确定、不要再推翻的方向（2026-10-14）
 
@@ -37,9 +36,9 @@ description: 为问心骰（D:/Unity6_Migration，Unity 6000.6.5f1 修仙剧情+
 |---|---|
 | 定位文件、调用链、谓词清单 | [project-map.md](references/project-map.md) |
 | 突破、存档迁移、事件/剧情、行迹、判定 | [state-content-save.md](references/state-content-save.md) |
-| 新玩法、准备方式、骰子平衡、范围 | [gameplay-design.md](references/gameplay-design.md)（含 `scripts/d20_odds.py`） |
+| 新玩法、准备方式、骰子平衡、心流与竞争力 | [gameplay-design.md](references/gameplay-design.md)（含 `scripts/d20_odds.py`） |
 | UI、音乐、构建、Player 验收、分发 | [ui-release.md](references/ui-release.md) |
-| 完整度评审、排剩余工作 | [demo-review.md](references/demo-review.md) |
+| 完整度评审、参赛范围、排剩余工作、盲测情绪曲线 | [demo-review.md](references/demo-review.md) |
 | 美术/音频/效率 | [production-pipeline.md](references/production-pipeline.md) |
 | 长任务落盘与恢复 | [learning-checkpoints.md](references/learning-checkpoints.md) |
 | 怎样思考、怎样防止自欺 | [thinking-playbook.md](references/thinking-playbook.md) |
@@ -64,7 +63,7 @@ description: 为问心骰（D:/Unity6_Migration，Unity 6000.6.5f1 修仙剧情+
 ## 5. 验证与收尾
 
 - 复现失败 → 加能检出它的最小检查。纯规则用 `FaceRng`/固定种子；接线走真实按钮与生命周期；显示/音频/分辨率用独立 Player。
-- 修改 C# 后：Unity MCP `read_console` 或 batchmode 日志确认 0 错误；再跑受影响的 `HeadlessAcceptance.RunVxx`（本轮新增验收统一进 `RunV130`）；触及共享状态/存档时跑完整回归。
+- 修改 C# 后：Unity MCP `read_console` 或 batchmode 日志确认 0 错误；再跑受影响的 `HeadlessAcceptance.RunVxx`（本轮新增验收统一进 `RunV130`）；完整回归使用 `HeadlessAcceptance.RunAll`（基础+V08–V120），`Run`仅基础；V130实施后须接入RunAll。触及共享状态/存档及合并前跑完整回归，核对实际执行日志。
 - 旧测试与新设计冲突时，**改写断言并说明依据**；禁止为让旧测试通过而恢复旧行为，禁止大面积删断言，禁止把旧 PASS 转记为新 PASS。
 - 绿色编译 ≠ 流程正确；自动 PASS ≠ 好玩。真人试玩没做就写“待真人验证”。
 - 交付说明：玩家行为变化、证据（日志/截图/退出码路径）、未解决项、下一步。**更新任务书第 6 节实施记录**，写清停在哪一步、下次从哪继续。

@@ -22,7 +22,7 @@ UI 短音效使用二维 AudioSource，避免 PlayClipAtPoint 与距离衰减造
 
 同一项目同一时间只能有一个 Unity 进程（Editor 或 batchmode）；多 agent 时遵守 `Docs/02-规格与决策/多Agent协作规范.md` 的 Unity 锁。若用户 Editor 开着（MCP 可连），优先用 MCP 读 console/刷新编译，batchmode 需先请用户关闭 Editor。下面为本机参数线索。命令使用当前 Unity 实际路径、绝对项目/日志路径；以日志和退出结果为准，不以“进程启动成功”为准。
 
-Editor：`-batchmode -nographics -projectPath <project> -executeMethod WenxinMirror.EditorTools.HeadlessAcceptance.Run -logFile <log>`。不带 -quit，由验收驱动退出。专项入口为 RunV08/RunV09/RunV095/RunV100/RunV110/RunV120，按受影响系统选择。
+Editor：`-batchmode -nographics -projectPath <project> -executeMethod WenxinMirror.EditorTools.HeadlessAcceptance.RunAll -logFile <log>`。不带 -quit，由验收驱动退出。RunAll是基础加V08–V120合集，Run仅基础；待实施V130应接入RunAll。专项入口为 RunV08/RunV09/RunV095/RunV100/RunV110/RunV120，按受影响系统选择。
 
 构建：`-batchmode -projectPath <project> -executeMethod WenxinMirror.EditorTools.BuildPlayerTool.BuildWindows -logFile <log>`；工具自行退出。构建拷贝 Assets/Data → StreamingAssets/Data 并保留 meta。
 

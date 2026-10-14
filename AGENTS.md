@@ -11,6 +11,8 @@ Unity 6000.6.5f1 单机修仙剧情 + d20 骰子 Demo。当前交付 `0.5.2-ui-f
 
 `待删除_旧版与历史素材_20261014/` 是历史归档，不是需求来源，不要修改或从中恢复文件。
 
+2026-10-14参赛转向：当前目标见任务书及 `Docs/参赛/2026数媒竞赛_参赛改写与交付计划.md`。用户要求保留全程已有开发记录；旧历史目录不得因名称含“待删除”而自动清理。原计划与skill快照、证据及长期路线见 `Docs/开发记录/README.md`。参赛计划不代表功能已经实现。
+
 ## 不可违反
 
 - Render/Refresh/预览不得推进时间、扣资源、掷骰、写记忆。
@@ -24,5 +26,5 @@ Unity 6000.6.5f1 单机修仙剧情 + d20 骰子 Demo。当前交付 `0.5.2-ui-f
 ## 常用入口
 
 - 场景 `Assets/Scenes/Demo.unity`；构建 `WenxinMirror.EditorTools.BuildPlayerTool.BuildWindows`（勿用默认 Build 列表）。
-- 验收 `WenxinMirror.EditorTools.HeadlessAcceptance.Run`（完整）/ `RunV08…RunV120`（专项）；batchmode 不带 `-quit`。
+- 验收 `WenxinMirror.EditorTools.HeadlessAcceptance.RunAll`（基础+V08…V120完整合集）；`Run`仅基础，`RunV08…RunV120`为专项。待实施的V130须接入RunAll；batchmode不带 `-quit`。
 - 产物 `Builds/WenxinMirror/WenxinMirror.exe`（整目录分发）。
