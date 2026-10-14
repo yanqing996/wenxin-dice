@@ -15,6 +15,8 @@ Unity 6000.6.5f1 单机修仙剧情 + d20 骰子 Demo。当前交付 `0.5.2-ui-f
 
 ## 不可违反
 
+完整不变原则见[工程宪法](Docs/02-规格与决策/工程宪法.md)（22 条 gate，每阶段前逐条对照）；工作流见 skill `wenxin-sdd-workflow`。以下为最高频条目：
+
 - Render/Refresh/预览不得推进时间、扣资源、掷骰、写记忆。
 - 测试只用隔离内存槽位，绝不读写玩家真实存档或偏好。
 - 同一时间一个 Unity 进程；用户 Editor 开着时用 Unity MCP，不另起 batchmode。
