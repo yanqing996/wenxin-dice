@@ -28,7 +28,7 @@ p=55%时优势79.75%、劣势30.25%；两个必须都过的独立55%检定只有
 
 内容采用短事件、条件、后果与关键节点收束；保留长期后果，不让每个选项分裂整章。新机制先用最小数据/文案原型证明，再决定工具与大量内容。
 
-事实来源：[D&D 2024](https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game)、[Citizen Sleeper](https://www.fellowtraveller.games/citizen-sleeper)、[Emily Short](https://emshort.blog/2019/11/29/storylets-you-want-them/)、[Machinations资源流](https://machinations.io/docs/framework-basics)。对本项目的取舍是工程判断。旧研究档案已归档到 `待删除_旧版与历史素材_20261014/Docs/00-项目管理/研究档案_2026-10-11/`，可能被永久删除；按本参考和任务书继续，不要求重建研究。
+事实来源：[D&D 2024](https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game)、[Citizen Sleeper](https://www.fellowtraveller.games/citizen-sleeper)、[Emily Short](https://emshort.blog/2019/11/29/storylets-you-want-them/)、[Machinations资源流](https://machinations.io/docs/framework-basics)。对本项目的取舍是工程判断。旧研究档案已归档到 `旧版与历史素材_20261014/Docs/00-项目管理/研究档案_2026-10-11/`（按用户要求保留、不再清理，可作验证与溯源参考）；按本参考和任务书继续，不要求重建研究。
 
 ## 当前参赛取舍（2026-10-14）
 
